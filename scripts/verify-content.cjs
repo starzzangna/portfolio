@@ -33,7 +33,17 @@ for (const project of projects) {
   assert.ok(group.items[3].startsWith('품질 개선: '));
   assert.deepEqual(Array.from(group.items.slice(4)), Array.from(project.outcomes.map(line => `성과 : ${line}`)));
   assert.ok(!/close|대조하지 못|구분해 기록|DT-\d+|RVYN-\d+/.test(JSON.stringify(project)), '공개 설명에 내부 검토 문구를 포함하면 안 됩니다.');
-  assert.ok(!/\d+(?:\.\d+)?%/.test(JSON.stringify(project)), `측정 근거 없는 개선율 재유입: ${project.slug}`);
+  // 사용자가 비교 범위와 집계 기준을 설명한 수치만 공개 문구에 허용한다.
+  const confirmedRates = {
+    'ai-builder': ['40%'],
+    'figma-email-builder': ['15%'],
+    'package-estimate-board': ['7%'],
+    'usj-ai-chatbot-ui': ['12%'],
+    'marketing-proxy-seo': ['10%'],
+    'daum-page-build': ['60%'],
+  };
+  const rates = JSON.stringify(project).match(/\d+(?:\.\d+)?%/g) || [];
+  for (const rate of rates) assert.ok((confirmedRates[project.slug] || []).includes(rate), `집계 기준 확인이 필요한 수치: ${project.slug}/${rate}`);
   const publicCopy = [project.summary, ...Object.values(project.caseStudy).flat()].join(' ');
   assert.ok(!/HotelRoomGroup|airClassSet|wrap-bar|new-common\.js|src→dist|템플릿 ID→/.test(publicCopy), `이력서 본문에 코드 식별자 노출: ${project.slug}`);
 }
