@@ -28,10 +28,14 @@ for (const project of projects) {
   }
   project.troubleshooting.forEach(item => assert.ok(item.problem.trim() && item.solution.trim()));
   assert.equal(group.items[0], project.period, '경력과 상세 기간이 일치해야 합니다.');
-  assert.equal(group.items[1], `해결 과제: ${project.caseStudy.problem.join(' ')}`);
+  // 경력은 요약, 상세는 판단·구현 과정으로 구분하되 동일한 항목 구성을 유지한다.
+  assert.ok(group.items[1].startsWith('해결 과제: ') && group.items[1].length > 7);
   assert.ok(group.items[2].startsWith('담당 업무: '));
   assert.ok(group.items[3].startsWith('품질 개선: '));
-  assert.deepEqual(Array.from(group.items.slice(4)), Array.from(project.outcomes.map(line => `성과 : ${line}`)));
+  assert.equal(group.items.length, 5, `경력은 기간과 4개 항목으로 구성: ${project.slug}`);
+  assert.ok(group.items[4].startsWith('성과 : ') && group.items[4].length > 6);
+  const rateSet = text => [...new Set(text.match(/\d+(?:\.\d+)?%/g) || [])].sort();
+  assert.deepEqual(rateSet(group.items[4]), rateSet(project.outcomes.join(' ')), `요약·상세 성과 수치 불일치: ${project.slug}`);
   assert.ok(!/close|대조하지 못|구분해 기록|DT-\d+|RVYN-\d+/.test(JSON.stringify(project)), '공개 설명에 내부 검토 문구를 포함하면 안 됩니다.');
   // 사용자가 비교 범위와 집계 기준을 설명한 수치만 공개 문구에 허용한다.
   const confirmedRates = {
@@ -99,7 +103,7 @@ for (const project of projects) {
   const group = careers[0].responsibilities.find(item => item.title === project.title);
   assert.equal(entry.bullets.length, 3);
   assert.equal(Array.from(entry.bullets).join('\n'), Array.from(group.items.slice(1, 4)).join('\n'));
-  assert.equal(entry.outcome, project.outcomes.join(' ') || null);
+  assert.equal(entry.outcome, parser.parseProjectGroup(group).outcomes[0] ?? null);
 }
 const draftUi = fs.readFileSync(path.join(root, 'components/career-resume-workbench.tsx'), 'utf8');
 assert.ok(draftUi.includes('portfolio-v2:career-resume-draft:v1'), 'v1의 로컬 초안을 덮어쓰면 안 됩니다.');
