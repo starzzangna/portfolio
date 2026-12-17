@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${profile.name} | ${profile.role}`,
     description:
-      "프론트엔드 개발자 조정민의 배포 로그 복구, AI 페이지 빌더, 이메일 제작 자동화 사례를 소개합니다.",
+      "조정민 | Frontend Developer · AI 페이지 빌더, 배포 로그 복구, 비회원 여행 견적 서비스 개발 사례를 소개합니다.",
     images: ["/images/me.jpg"],
     type: "website",
   },

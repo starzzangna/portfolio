@@ -4,7 +4,6 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { CareerList } from '@/components/career-list';
 import { DocumentLink } from '@/components/document-link';
 import { ProjectTabs } from '@/components/project-tabs';
-import { sortProjectsByDate } from '@/lib/project-sort';
 import { withBasePath } from '@/lib/app-path';
 import { careers, getFeaturedProjects, profile, skillGroups } from '@/lib/site-data';
 import type { FeProjectItem, PublishProjectItem } from '@/lib/types';
@@ -18,10 +17,11 @@ export default async function HomePage() {
       <section id="profile" className="profile">
         <div>
           <p className="text-xs sm:text-sm font-semibold text-[var(--accent)]">
-            웹 경력 12년 7개월 <span className="mx-1">/</span> 타이드스퀘어 5년 1개월
+            <span className="inline-block">전체 웹 경력 12년 7개월</span>{' · '}
+            <span className="inline-block">타이드스퀘어 프론트엔드 개발·퍼블리싱 5년 1개월</span>
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.65rem]">
-            {profile.name} <span className="font-medium">프론트엔드 개발자</span>
+            {profile.name} <span className="inline-block font-medium">{profile.role}</span>
           </h1>
           <p className="mt-2 font-semibold tracking-wide">React · Next.js · TypeScript</p>
           <p className="mt-2 max-w-[39rem] text-[var(--muted-foreground)]">{profile.intro}</p>
@@ -47,7 +47,7 @@ export default async function HomePage() {
           </DocumentLink>
         </div>
         <div className="work-grid">
-          {projects.map(({ slug, spotlight, period }) => spotlight && (
+          {projects.slice(0, 3).map(({ slug, spotlight, period }) => spotlight && (
             <article key={slug} className="work">
               <div className="work-preview">
                 <Image src={withBasePath(spotlight.preview)} alt="" fill
@@ -73,7 +73,7 @@ export default async function HomePage() {
       <section className="home-section" aria-labelledby="other-work">
         <h2 id="other-work">서비스 개발과 퍼블리싱</h2>
         <ProjectTabs
-          feProjects={sortProjectsByDate(projects.filter(project => !project.spotlight))}
+          feProjects={projects.slice(3)}
           publishProjects={publishing}
         />
       </section>

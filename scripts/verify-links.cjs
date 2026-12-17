@@ -26,19 +26,23 @@ for (const url of paths) {
   }
 }
 assert.ok(!home.includes('aria-label="Breadcrumb"'), '홈에 불필요한 경로가 노출됩니다.');
-for (const slug of readData('featuredFeProjectSlugs')) {
-  assert.ok(home.includes('href="' + prefix + '/projects/fe/' + slug + '"'), slug);
-}
-// 홈의 성과 링크와 구분해 실제 탭에 표시되는 순서와 상세 경로를 확인한다.
-const serviceCards = [...home.matchAll(/<article\b[^>]*class="[^"]*service-case[^"]*"[^>]*>([\s\S]*?)<\/article>/g)];
-const serviceOrder = ['daum-page-build', 'tourvis-common-rerenewal', 'common-ui-design-system'];
-assert.equal(serviceCards.length, serviceOrder.length);
-serviceOrder.forEach((slug, index) => {
-  const html = serviceCards[index][1];
-  const { period, serviceCase } = projects.find(item => item.slug === slug);
+// 성과 링크만 있고 카드가 빠진 경우도 잡도록 두 섹션의 실제 카드 순서와 내용을 대조한다.
+const cards = [...home.matchAll(/<article\b[^>]*class="work\b([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)];
+const featured = readData('featuredFeProjectSlugs');
+assert.equal(cards.length, featured.length);
+featured.forEach((slug, index) => {
+  const [, classes, html] = cards[index];
+  const { period, serviceCase, spotlight } = projects.find(item => item.slug === slug);
+  const summary = index < 3 ? spotlight : serviceCase ?? spotlight;
+  assert.equal(classes.includes('service-case'), index >= 3, slug);
   assert.ok(html.includes('href="' + prefix + '/projects/fe/' + slug + '"'), slug);
-  for (const text of [period, serviceCase.result, serviceCase.problem, serviceCase.solution]) {
+  for (const text of [period, summary.name, summary.result, summary.problem, summary.solution]) {
     assert.ok(html.includes(text), slug + ' 카드 내용 누락');
+  }
+  if (index < 3) {
+    const image = prefix + spotlight.preview;
+    assert.ok(html.includes('src="' + image + '"') || html.includes('url=' + encodeURIComponent(image)), slug + ' 미리보기 경로 오류');
+    assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), spotlight.preview)), slug + ' 이미지 누락');
   }
 });
 for (const item of projects.filter(item => item.spotlight)) {

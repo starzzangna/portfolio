@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 735 300" width="735" height="300" role="img" aria-labelledby="title">
+  <title id="title">비회원 여행 견적 문의부터 답변 조회까지</title>
+  <path fill="#e6f4f1" d="M0 0h735v300H0z"/>
+  <g font-family="Malgun Gothic, sans-serif" font-weight="700" fill="#164f4c">
+    <text x="42" y="58" font-size="27">비회원 견적 문의 흐름</text>
+    <path fill="#fff" d="M42 86h176v166H42zM278 86h176v166H278zM514 86h180v166H514z"/>
+    <g fill="none" stroke="#00796f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M233 169h29l-11-11m11 11-11 11m218-11h29l-11-11m11 11-11 11"/>
+      <rect x="108" y="116" width="44" height="40" rx="6"/>
+      <path d="M108 129h44m-33-19v12m22-12v12m-19 19h15M338 118h56v38h-56zM338 118l28 21 28-21"/>
+      <rect x="584" y="126" width="40" height="31" rx="5"/>
+      <path d="M591 126v-6a13 13 0 0 1 26 0v6m-13 13v6"/>
+    </g>
+    <g text-anchor="middle" font-size="25">
+      <text x="130" y="197">여행 조건</text><text x="366" y="197">문의 접수</text><text x="604" y="197">답변 조회</text>
+      <g font-size="21" font-weight="400" fill="#476060">
+        <text x="130" y="230">일정·인원 입력</text><text x="366" y="230">비회원으로 제출</text><text x="604" y="230">비밀번호 확인</text>
+      </g>
+    </g>
+  </g>
+</svg>

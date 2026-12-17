@@ -68,9 +68,12 @@ function loadTs(relative, imports = {}) {
   return loadedModule.exports;
 }
 const featured = Array.from(featuredSlugs, slug => projects.find(item => item.slug === slug));
-const highlights = featured.filter(item => item.spotlight);
-assert.deepEqual(highlights.map(item => item.slug), ['promotion-deployment-platform', 'ai-builder', 'figma-email-builder']);
-assert.deepEqual(featured.filter(item => item.impact).map(item => item.impact.value), ['약 40%', '약 15%', '3 → 1']);
+const highlights = featured.slice(0, 3);
+assert.deepEqual(highlights.map(item => item.slug), ['ai-builder', 'promotion-deployment-platform', 'package-estimate-board']);
+assert.deepEqual(featured.filter(item => item.impact).map(item => item.impact.value), ['약 40%', '약 7%', '약 12%']);
+assert.match(highlights[2].spotlight.result, /첫 달.*견적 문의.*비회원.*7%/);
+assert.doesNotMatch(JSON.stringify([projects, careers]), /재정 여건|전담 디자이너|프론트엔드 매니저/);
+assert.equal(readData('profile').role, careers[0].role);
 assert.equal(careers[0].role, 'Frontend Developer');
 assert.equal(careers[0].period, '2021.08 - 2026.08.31');
 for (const {spotlight, impact, outcomes, detailGallery} of highlights) {
@@ -87,17 +90,19 @@ const legacy = parser.parseProjectGroup({ title: '기존 문제 해결 형식', 
 assert.equal(legacy.troubles[0].solution, '공통 배치 적용');
 assert.equal(parser.parseProjectGroup({ title: '새 경력 형식', items: ['해결 과제: 배치 충돌', '담당 업무: 공통 배치 적용', '품질 개선: 예외 보완'] }).summary.length, 3);
 const { sortProjectsByDate } = loadTs('lib/project-sort.ts');
-const services = sortProjectsByDate(featured.filter(item => !item.spotlight));
-assert.deepEqual(Array.from(services, item => item.slug), ['daum-page-build', 'tourvis-common-rerenewal', 'common-ui-design-system']);
-for (const { title, serviceCase, outcomes } of services) {
+const services = featured.slice(3);
+assert.deepEqual(services.map(item => item.slug), ['usj-ai-chatbot-ui', 'figma-email-builder', 'common-ui-design-system']);
+for (const { title, spotlight, serviceCase = spotlight, outcomes } of services) {
   assert.ok(serviceCase && title.startsWith(serviceCase.name), title);
   assert.ok(serviceCase.problem && serviceCase.solution && serviceCase.result, title);
   for (const rate of serviceCase.result.match(/\d+%/g) ?? []) {
     assert.ok(outcomes.some(text => text.includes(rate)), title);
   }
 }
-assert.match(services[0].serviceCase.result, /컴포넌트 파일 수 약 60% 감소/);
-assert.match(services[1].serviceCase.result, /3개 저장소.*위젯 1개/);
+assert.match(services[0].serviceCase.result, /고객센터 문의 약 12% 감소/);
+assert.match(services[1].spotlight.result, /4단계 → 3단계.*약 15% 단축/);
+assert.match(projects.find(item => item.slug === 'daum-page-build').serviceCase.result, /컴포넌트 파일 수 약 60% 감소/);
+assert.match(projects.find(item => item.slug === 'tourvis-common-rerenewal').serviceCase.result, /3개 저장소.*위젯 1개/);
 assert.match(services[2].serviceCase.result, /Storybook.*검수/);
 const dated = [
   { title: '날짜 없음', period: '' },

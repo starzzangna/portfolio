@@ -403,7 +403,7 @@ export const profile: Profile = {
   name: '조정민',
   englishName: 'Jeongmin Jo',
   role: 'Frontend Developer',
-  intro: '투어비스·프리비아의 여행 검색과 예약 화면을 개발했습니다. AI 페이지 빌더와 이메일 제작 도구를 직접 설계·구현해 반복 작업을 줄였습니다.',
+  intro: '투어비스·프리비아에서 여행 검색과 예약, 비회원 견적 문의 화면을 개발했습니다. AI 페이지 빌더와 이메일 제작 도구를 직접 설계해 반복 작업을 줄였습니다.',
   email: 'starzzangna@naver.com',
   github: 'https://github.com/starzzangna',
   location: '서울 노원',
@@ -693,7 +693,6 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "figma-email-builder",
-    "impact": { "value": "약 15%", "label": "이메일 제작 시간 단축" },
     "spotlight": {
       "name": "TideBuilder",
       "preview": "/images/builder/builder-6.png",
@@ -790,6 +789,18 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "package-estimate-board",
+    "impact": { "value": "약 7%", "label": "첫 달 견적 문의 중 비회원 비중" },
+    "spotlight": {
+      "name": "맞춤여행 견적 문의",
+      "preview": "/images/estimate-flow.svg",
+      "problem": "가입하지 않은 고객은 맞춤여행 견적을 요청할 수 없었습니다.",
+      "solution": "비회원은 비밀번호로 답변을 확인하고, 작성 중에는 개인정보를 제외한 여행 조건만 복구하도록 구현했습니다.",
+      "result": "첫 달 전체 견적 문의 중 비회원 약 7%"
+    },
+    "detailGalleryHeading": "비회원 접수·조회 흐름도",
+    "detailGallery": [
+      { "src": "/images/estimate-flow.svg", "alt": "비회원 견적 절차 도식. 여행 조건 입력, 문의 접수, 비밀번호 확인 후 답변 조회" }
+    ],
     "company": "Tidesquare",
     "title": "패키지 맞춤여행 견적 문의 게시판",
     "summary": "정형 상품 검색으로 해결하기 어려운 맞춤·단체 여행 요청을 접수하고 상담 답변을 확인하는 게시판입니다.",
@@ -856,6 +867,13 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "usj-ai-chatbot-ui",
+    "impact": { "value": "약 12%", "label": "도입 전후 동일 유형 고객센터 문의 감소" },
+    "serviceCase": {
+      "name": "투어비스 USJ AI 챗봇",
+      "problem": "티켓과 입장 조건을 찾아보는 고객의 질문을 정해진 FAQ만으로 다루기 어려웠습니다.",
+      "solution": "FAQ와 일치하면 바로 답하고 그 외 질문에는 SSE로 답변을 순차 표시했습니다. 응답 중에는 중복 전송을 막았습니다.",
+      "result": "도입 전후 같은 유형의 고객센터 문의 약 12% 감소"
+    },
     "company": "Tidesquare",
     "title": "투어비스 USJ AI 챗봇 UI",
     "summary": "USJ 상품을 탐색하는 고객에게 FAQ와 자유 질문을 같은 대화에서 제공하는 전용 상담 UI입니다.",
@@ -1351,7 +1369,7 @@ export const feProjects: FeProjectItem[] = [
       ],
       "learning": []
     },
-    "note": "2025년 회사 재정 여건 변화로 전담 디자이너와 자체 디자인 시스템의 지속적인 운영이 어려워지면서, AI 기반 개발 프로세스와 shadcn/ui 등 검증된 오픈소스 컴포넌트를 활용하는 방향으로 전환되었습니다."
+    "note": "2025년부터는 공통 UI를 개발할 때 shadcn/ui 등 오픈소스 컴포넌트를 활용하는 방식으로 전환했습니다."
   },
   {
     "type": "fe",
@@ -1634,11 +1652,11 @@ export async function getPortfolioProjects(): Promise<ProjectItem[]> {
 
 // 홈에서는 최근 작업뿐 아니라 설계·자동화·서비스 UI 역량을 보여 주는 사례를 선정한다.
 export const featuredFeProjectSlugs = [
-  'promotion-deployment-platform',
   'ai-builder',
+  'promotion-deployment-platform',
+  'package-estimate-board',
+  'usj-ai-chatbot-ui',
   'figma-email-builder',
-  'tourvis-common-rerenewal',
-  'daum-page-build',
   'common-ui-design-system',
 ];
 

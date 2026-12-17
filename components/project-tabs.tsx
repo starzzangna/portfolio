@@ -42,7 +42,7 @@ export function ProjectTabs({
       </div>
       <TabsContent value="fe" className="mt-5">
         <div className="grid gap-5 lg:grid-cols-3">
-          {feProjects.map(({ slug, title, company, period, skills, serviceCase }) => serviceCase && (
+          {feProjects.map(({ slug, title, company, period, skills, spotlight, serviceCase = spotlight }) => serviceCase && (
             <article key={slug} className="work work-body service-case">
               <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-medium text-[var(--muted-foreground)]">
                 <span>{company}</span>

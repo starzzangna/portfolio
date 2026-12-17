@@ -21,7 +21,7 @@ function readData(name) {
 }
 
 function resumeMarkdown(careers) {
-  return ['# 조정민 | 프론트엔드 개발자', '', careers[0].summary, '',
+  return ['# 조정민 | ' + careers[0].role, '', careers[0].summary, '',
     ...careers.flatMap(career => [
       `## ${career.company} · ${career.period}`, '',
       ...career.responsibilities.filter(group => group.title !== '구축 서비스').flatMap(group => [
