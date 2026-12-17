@@ -71,6 +71,7 @@ const featured = Array.from(featuredSlugs, slug => projects.find(item => item.sl
 const highlights = featured.filter(item => item.spotlight);
 assert.deepEqual(highlights.map(item => item.slug), ['promotion-deployment-platform', 'ai-builder', 'figma-email-builder']);
 assert.deepEqual(featured.filter(item => item.impact).map(item => item.impact.value), ['약 40%', '약 15%', '3 → 1']);
+assert.equal(careers[0].role, 'Frontend Developer');
 assert.equal(careers[0].period, '2021.08 - 2026.08.31');
 for (const {spotlight, impact, outcomes, detailGallery} of highlights) {
   assert.ok(spotlight.problem && spotlight.solution && spotlight.result);
