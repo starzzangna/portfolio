@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 
 import { DocumentLink } from '@/components/document-link';
-import { PersonalLinks } from '@/components/personal-links';
+import { ArticleLink, PersonalLinks } from '@/components/personal-links';
 import { withBasePath } from '@/lib/app-path';
 import { reduction, relay } from '@/lib/relay';
 
@@ -18,6 +18,7 @@ const decisions = [
   },
   {
     title: '4번이 먼저 도착해도 3번을 건너뛰지 않습니다',
+    article: <ArticleLink href={relay.article}>1, 2, 4, 2, 3으로 도착한 로그를 복구하는 과정</ArticleLink>,
     text: '가장 큰 순번인 4를 기준으로 재조회하면 3번이 빠집니다. 그래서 1, 2, 4, 2 순서로 받으면 4번은 보관하고 중복된 2번은 버립니다. 2번 다음부터 다시 조회해 3번을 받으면 3번과 4번을 함께 표시합니다. 마지막 로그도 앞 순번이 모두 채워져야 수신 완료로 처리합니다.',
   },
   {
@@ -56,10 +57,11 @@ export default function RelayPage() {
       <section className="mt-12 grid items-center gap-8 border-t pt-10 md:grid-cols-[1fr_15rem]">
         <div>
           <h2>로그를 잃지 않기 위한 세 가지 설계 결정</h2>
-          {decisions.map(({title, text}) => (
+          {decisions.map(({ title, text, article }) => (
             <div key={title} className="mt-6 max-w-3xl">
               <h3 className="text-lg font-bold">{title}</h3>
               <p className="mt-1">{text}</p>
+              {article}
             </div>
           ))}
           <div className="mt-3 flex flex-wrap gap-x-6">

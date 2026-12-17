@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 
 import { DocumentLink } from '@/components/document-link';
-import { PersonalLinks } from '@/components/personal-links';
+import { ArticleLink, PersonalLinks } from '@/components/personal-links';
 import { withBasePath } from '@/lib/app-path';
 import { bytes, savedPercent, studio } from '@/lib/gittrend-studio';
 
@@ -22,8 +22,7 @@ const cases = [
   {
     title: '주간 보고서가 수정돼도 같은 비교표를 복원합니다',
     body: '주차만 저장하면 같은 주의 수정본이 올라왔을 때 공유한 결과가 달라집니다. 두 주의 버전, 검색어, 언어·용도 필터, 정렬, 후보와 열린 화면을 URL에 저장했습니다. 브라우저 기록을 이용해 뒤로 가기와 새 창에서도 선택을 복원합니다.',
-    label: '비교표와 원문 근거 열기',
-    href: studio.comparison,
+    article: <ArticleLink href={studio.article}>두 주의 버전을 URL에 고정한 이유</ArticleLink>,
   },
   {
     title: '주차 전환과 통신 실패를 구분했습니다',
@@ -83,12 +82,14 @@ export default function GitTrendPage() {
       <section className="mt-12 border-t pt-9">
         <h2>링크를 받은 사람도 같은 조건으로 비교하려면</h2>
         <div className="mt-5 grid gap-5 lg:grid-cols-3">
-          {cases.map(({ title, body, label, href }, index) => (
+          {cases.map(({ title, body, label, href, article }, index) => (
             <div key={title} className="flex flex-col rounded-2xl border bg-[var(--card)] p-5 sm:p-6">
               <span aria-hidden="true" className="text-sm font-bold text-[var(--accent)]">0{index + 1}</span>
               <h3 className="mt-2 text-lg font-bold leading-snug">{title}</h3>
               <p className="mt-3 mb-2">{body}</p>
-              <a className="all-projects mt-auto" href={href}>{label} <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <div className="mt-auto">
+                {article ?? <a className="all-projects" href={href}>{label} <ArrowUpRight size={15} aria-hidden="true" /></a>}
+              </div>
             </div>
           ))}
         </div>
@@ -101,6 +102,9 @@ export default function GitTrendPage() {
             sizes="(max-width: 768px) 290px, 24vw" className="mx-auto w-full max-w-72 rounded-xl border" />
           <figcaption className="text-sm text-[var(--muted-foreground)] md:col-span-2">
             데스크톱에서는 항목별 표로, 모바일에서는 후보별로 읽을 수 있게 구성했습니다. 공개 데모에서 공유 주소를 새 창에 열어 같은 후보와 필터가 복원되고 원문을 펼칠 수 있는지 확인했습니다.
+            <div>
+              <a className="all-projects" href={studio.comparison}>비교표와 원문 근거 열기 <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
           </figcaption>
         </figure>
       </section>

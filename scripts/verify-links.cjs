@@ -19,7 +19,7 @@ for (const url of paths) {
   if (['/', '/projects/fe', detail].includes(url)) {
     const repo = 'https://github.com/starzzangna/gittrend-studio';
     const demo = 'https://starzzangna.github.io/gittrend-studio/';
-    const links = [repo, demo];
+    const links = [repo, demo, 'https://starzzangna.github.io/starzzangna/gittrend-studio/'];
     const images = ['desktop.png'];
     if (url === detail) {
       images.push('compare.png', 'mobile-compare.png');
@@ -41,7 +41,7 @@ for (const url of paths) {
   }
   if (['/', '/projects/fe', '/projects/relay'].includes(url)) {
     const repo = 'https://github.com/starzzangna/relay-deploy-monitor';
-    const links = [repo, 'https://relay-deploy-monitor.starzzangna.chatgpt.site/'];
+    const links = [repo, 'https://relay-deploy-monitor.starzzangna.chatgpt.site/', 'https://starzzangna.github.io/starzzangna/relay/'];
     if (url === '/projects/relay') {
       for (const file of ['docs/architecture.md', 'tests/dashboard.spec.ts', 'docs/benchmark.json']) {
         links.push(repo + '/blob/main/' + file);

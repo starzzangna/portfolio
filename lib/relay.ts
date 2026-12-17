@@ -3,6 +3,7 @@ const github = 'https://github.com/starzzangna/relay-deploy-monitor';
 export const relay = {
   title: 'Relay · 실시간 배포 모니터링',
   detail: '/projects/relay',
+  article: 'https://starzzangna.github.io/starzzangna/relay/',
   demo: 'https://relay-deploy-monitor.starzzangna.chatgpt.site/',
   github,
   architecture: `${github}/blob/main/docs/architecture.md`,

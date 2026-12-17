@@ -5,6 +5,7 @@ const demo = 'https://starzzangna.github.io/gittrend-studio/';
 export const studio = {
   title: 'GitTrend Studio · GitHub 주간 트렌드 비교',
   detail: '/projects/gittrend-studio',
+  article: 'https://starzzangna.github.io/starzzangna/gittrend-studio/',
   github,
   demo,
   comparison: demo + '?week=2026-12-14&v=691b0aceb439ce17&base=84223509e52c7145&pick=mksglu%2Fcontext-mode%2CRinDig%2Ficm-architect&compare=1',

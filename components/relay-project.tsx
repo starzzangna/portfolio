@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
-import { PersonalLinks } from '@/components/personal-links';
+import { ArticleLink, PersonalLinks } from '@/components/personal-links';
 import { DocumentLink } from '@/components/document-link';
 import { withBasePath } from '@/lib/app-path';
 import { reduction, relay } from '@/lib/relay';
@@ -15,8 +15,8 @@ export function RelayProject() {
           <DocumentLink href={relay.detail}>{relay.title}</DocumentLink>
         </h2>
         <p className="mt-2 text-[var(--muted-foreground)]">
-          모의 배포에서 작업 실패와 통신 지연을 구분해 표시합니다.
-          SSE 신호가 3.2초간 없으면 마지막으로 연속 수신한 로그 다음부터 다시 조회하도록 설계했습니다.
+          모의 배포에서 SSE 신호가 3.2초간 끊기면 마지막으로 연속 수신한 로그 다음부터 다시 조회합니다.
+          종료 로그가 먼저 와도 빠진 순번을 채운 뒤에 수신을 마칩니다.
         </p>
         <p className="mt-3 font-bold text-[var(--accent)]">
           합성 로그 1만 건 표시 시간 {reduction}% 단축
@@ -24,7 +24,8 @@ export function RelayProject() {
         <p className="text-sm text-[var(--muted-foreground)]">
           목록 가상화 전후 {relay.normal}ms → {relay.virtual}ms · 로컬 Chrome 각 5회 중앙값
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <ArticleLink href={relay.article}>4번 로그가 먼저 오면 어디서부터 다시 받을까?</ArticleLink>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
           <PersonalLinks project={relay} />
           <DocumentLink className="all-projects" href={relay.detail}>
             복구 설계와 성능 검증 <ArrowRight size={16} aria-hidden="true" />

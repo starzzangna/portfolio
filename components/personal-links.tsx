@@ -1,4 +1,15 @@
-import { ExternalLink, Github } from 'lucide-react';
+import { BookOpen, ExternalLink, Github } from 'lucide-react';
+
+export function ArticleLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} className="all-projects mt-1" target="_blank" rel="noopener noreferrer">
+      <BookOpen size={16} aria-hidden="true" className="shrink-0" />
+      <span>기술 글 · {children}</span>
+      <ExternalLink size={14} aria-hidden="true" className="shrink-0" />
+      <span className="sr-only"> (새 창)</span>
+    </a>
+  );
+}
 
 export function PersonalLinks({ project }: { project: { title: string; demo: string; github: string } }) {
   return (
