@@ -1,6 +1,6 @@
 # portfolio
 
-React·Next.js·TypeScript 기반 개인 포트폴리오입니다. 검토한 v2 내용을 기존 portfolio 저장소에 반영했습니다. 이전 HTML·jQuery 소스는 `beforeProject/v0/`, v2 전환 직전 Next.js 원본은 `beforeProject/v1/`에 보관합니다.
+React·Next.js·TypeScript 기반 개인 포트폴리오입니다. 검토한 v2 내용을 기존 portfolio 저장소에 반영했습니다. 이전 HTML·jQuery 소스는 `beforeProject/v0/`, v2 전환 직전 Next.js 소스와 보안 패치를 적용한 의존성은 `beforeProject/v1/`에 보관합니다.
 
 ## 실행과 검증
 
@@ -28,7 +28,7 @@ npm run start -- --port 3210
 
 저장소 루트에서 운영 의존성과 개발 도구를 포함한 전체 의존성을 각각 검사합니다. Vercel은 Next.js 서버와 이미지 최적화를 사용하고, GitHub Pages는 빌드한 정적 파일을 제공합니다. 업데이트 후 두 환경에서 빌드와 링크 검사를 실행하고 대표 이미지, 상세 갤러리, 퍼블리싱 탭, 모바일 메뉴를 확인합니다.
 
-복원용 `beforeProject/v1`은 별도 잠금 파일을 사용하며 현재 앱의 설치와 배포에서 제외됩니다. 과거 버전을 다시 실행할 때는 별도 폴더에서 의존성을 점검합니다.
+복원용 `beforeProject/v1`은 자체 잠금 파일을 사용하며 현재 앱의 설치와 배포에서 제외됩니다. 루트에서 `npm audit --prefix ./beforeProject/v1 --package-lock-only`로 별도 검사합니다. 실행할 때는 [v1 검증 방법](beforeProject/README.md)에 따라 별도 폴더를 사용합니다.
 
 ## GitHub Pages
 
@@ -48,4 +48,4 @@ node scripts/verify-links.cjs
 
 ## 원본 백업과 복원
 
-원본의 미커밋 변경까지 포함한 백업과 복원 절차는 [복원 안내](docs/rollback.md)에 기록했습니다. 현재 v2는 `codex/portfolio-v2` 브랜치에서 관리합니다.
+원본의 미커밋 변경까지 포함한 백업과 복원 절차는 [복원 안내](docs/rollback.md)에 기록했습니다. 운영 배포 브랜치는 `master`입니다.
