@@ -15,6 +15,7 @@ const segmentLabels: Record<string, string> = {
   folio: 'Folio',
   dadum: '다듬',
   projects: '프로젝트',
+  relay: 'Relay',
   fe: 'FE',
   publish: '퍼블리싱',
 };

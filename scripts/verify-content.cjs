@@ -118,6 +118,18 @@ assert.equal(sortProjectsByDate(projects)[1].slug, 'ai-builder');
 assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvement');
 const resume = loadTs('lib/career-resume.ts', { '@/lib/career-parse': parser });
 const entries = resume.buildResumeSourceItems(careers);
+// 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
+const { relay, reduction } = loadTs('lib/relay.ts');
+assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /Relay|90\.1%/);
+assert.equal(relay.github, 'https://github.com/starzzangna/relay-deploy-monitor');
+assert.equal(relay.demo, 'https://relay-deploy-monitor.starzzangna.chatgpt.site/');
+assert.equal(relay.benchmark, relay.github + '/blob/main/docs/benchmark.json');
+assert.equal(relay.detail, '/projects/relay');
+assert.ok(fs.existsSync(path.join(root, 'app', relay.detail, 'page.tsx')));
+for (const image of [relay.dashboard, relay.mobile]) {
+  assert.ok(fs.existsSync(path.join(root, 'public', image)), 'Relay 이미지 누락 ' + image);
+}
+assert.deepEqual([relay.normal, relay.virtual, reduction], [312.1, 30.9, '90.1']);
 for (const career of careers) {
   for (const group of career.responsibilities.filter(group => group.title !== '구축 서비스')) {
     const parsed = parser.parseProjectGroup(group);

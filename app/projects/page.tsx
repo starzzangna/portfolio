@@ -17,7 +17,7 @@ const projectEntries = [
     eyebrow: '프론트엔드',
     title: 'FE 프로젝트',
     description:
-      '실무 중심의 프론트엔드 개발 내역과 서비스 개선 프로젝트를 확인할 수 있습니다.',
+      '개인 프로젝트 Relay의 장애 복구 데모와 실무에서 맡은 서비스 개발·업무 자동화 사례를 확인할 수 있습니다.',
     icon: Code2,
   },
   {

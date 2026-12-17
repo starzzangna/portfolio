@@ -1,14 +1,29 @@
-# portfolio
+# 프론트엔드 개발 포트폴리오
 
-React·Next.js·TypeScript 기반 개인 포트폴리오입니다. 검토한 v2 내용을 기존 portfolio 저장소에 반영했습니다. 이전 HTML·jQuery 소스는 `beforeProject/v0/`, v2 전환 직전 Next.js 소스와 보안 패치를 적용한 의존성은 `beforeProject/v1/`에 보관합니다.
+React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 서비스와 운영 도구를 개발하면서 해결한 문제, 기술을 선택한 이유, 검증 결과를 프로젝트별로 정리했습니다.
 
-## 실행과 검증
+[포트폴리오 보기](https://portfolio-haseon.vercel.app/) · [GitHub Pages에서 보기](https://starzzangna.github.io/portfolio/)
+
+## Relay · 실시간 배포 모니터링
+
+배포 로그가 끊겼을 때 작업 실패와 통신 지연을 구분하는 개인 프로젝트입니다. 합성 데이터를 사용하며, 데모에서 **연결 중단**과 **연결 복구**를 차례로 선택하면 실시간 연결이 끊긴 동안 새 로그를 어떻게 가져오는지 확인하실 수 있습니다.
+
+[복구 설계와 성능 측정](https://portfolio-haseon.vercel.app/projects/relay) · [데모 실행](https://relay-deploy-monitor.starzzangna.chatgpt.site/) · [GitHub 저장소](https://github.com/starzzangna/relay-deploy-monitor)
+
+## 로컬 실행
 
 ```bash
 npm ci
+npm run dev -- --port 3210
+```
+
+개발 서버를 실행한 후 [로컬 포트폴리오](http://localhost:3210/)를 열어 주세요. 아래 명령으로 검증할 때는 같은 포트를 사용하는 개발 서버를 먼저 종료해 주세요.
+
+## 검증과 프로덕션 빌드
+
+```bash
 npm audit --omit=dev
 npm audit
-npm run dev -- --port 3210
 npm run typecheck
 npm run lint
 npm run test:content
@@ -18,7 +33,7 @@ npm run start -- --port 3210
 ```
 
 - 홈은 운영 도구와 고객 서비스 개발 경험을 함께 보여 주기 위해 AI Builder·프로모션 배포 관리자·맞춤여행 견적 문의를 먼저 소개합니다. 아래 프론트엔드 탭에는 USJ AI 챗봇·TideBuilder·공통 UI 디자인 시스템을 배치합니다. 두 영역은 `featuredFeProjectSlugs`의 지정 순서를 따릅니다. 퍼블리싱 탭과 전체 목록은 시작일이 최근인 순으로 정렬하고 시작일이 같으면 종료일을 비교합니다.
-- 경력 주요 업무는 시작일·종료일 순으로 최신순 정렬합니다.
+- 경력별 주요 업무는 시작일이 최근인 순서로 표시합니다. 시작일이 같으면 종료일을 비교합니다.
 - 경력과 `/lab/resume`, `docs/resume-v2.md`는 해결 과제·담당 업무·품질 개선·성과 구성을 공유합니다. 문서 갱신은 `npm run resume:export`로 실행합니다.
 - Engineering Lab 메뉴·홈 버튼은 제거했습니다. `/lab/resume` 내부 이력서 편집 도구는 유지합니다.
 - 이력서 편집 도구는 일반 로컬 실행에서 제공하며 기존 설정대로 GitHub Pages 정적 배포에서는 숨깁니다.
@@ -32,7 +47,7 @@ npm run start -- --port 3210
 
 ## GitHub Pages
 
-기존 저장소 주소 `https://starzzangna.github.io/portfolio/`와 `/portfolio` 기본 경로를 유지합니다. 환경 변수를 새로 추가하지 않았습니다.
+GitHub Pages에서는 `/portfolio`를 기본 경로로 사용합니다. PowerShell에서 다음과 같이 설정하면 배포 환경과 같은 경로로 빌드하고 링크를 확인할 수 있습니다.
 
 ```powershell
 $env:GITHUB_PAGES='1'
@@ -42,10 +57,10 @@ npm run build
 node scripts/verify-links.cjs
 ```
 
-일반 배포는 루트 경로를 사용합니다. 초기 HTML이 잘못된 `/index/projects` 주소를 만들지 않도록 현재 URL에서 경로를 추측하지 않고, 빌드 설정에 지정한 접두 경로만 내부 링크와 이미지에 붙입니다. 빌드와 같은 환경에서 `node scripts/verify-links.cjs`로 홈·목록·FE 상세의 초기 링크 및 섹션 이동을 확인합니다.
+일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세, Relay 상세 페이지의 내부 링크와 섹션 이동을 검사합니다. Relay의 외부 링크 주소와 이미지 경로도 함께 확인합니다.
 
 정적 산출물은 `out/`에 생성합니다. `.github/workflows/deploy-github-pages.yml`은 main/master push 시 빌드 후 GitHub Pages에 배포합니다. 실제 배포 결과는 GitHub Actions 실행 내역에서 확인합니다.
 
 ## 원본 백업과 복원
 
-원본의 미커밋 변경까지 포함한 백업과 복원 절차는 [복원 안내](docs/rollback.md)에 기록했습니다. 운영 배포 브랜치는 `master`입니다.
+이전 HTML·jQuery 소스는 `beforeProject/v0/`에, v2 전환 직전의 Next.js 소스와 보안 패치를 적용한 의존성은 `beforeProject/v1/`에 보관합니다. 커밋 전 변경 사항을 포함한 백업과 복원 절차는 [복원 안내](docs/rollback.md)에서 확인하실 수 있습니다. 운영 배포 브랜치는 `master`입니다.

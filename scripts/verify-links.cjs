@@ -10,11 +10,30 @@ const dir = path.join(root, pages ? 'out' : '.next/server/app');
 const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html' : url + '.html');
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
-const paths = ['/', '/projects', '/projects/fe', '/projects/publish',
+const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/relay',
   ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
+  if (['/', '/projects/fe', '/projects/relay'].includes(url)) {
+    const repo = 'https://github.com/starzzangna/relay-deploy-monitor';
+    const links = [repo, 'https://relay-deploy-monitor.starzzangna.chatgpt.site/'];
+    if (url === '/projects/relay') {
+      for (const file of ['docs/architecture.md', 'tests/dashboard.spec.ts', 'docs/benchmark.json']) {
+        links.push(repo + '/blob/main/' + file);
+      }
+    } else {
+      links.push(prefix + '/projects/relay');
+    }
+    for (const link of links) {
+      assert.ok(html.includes('href="' + link + '"'), url + '에서 Relay 링크 누락 ' + link);
+    }
+    for (const file of url === '/projects/relay' ? ['dashboard.png', 'mobile.png'] : ['dashboard.png']) {
+      const src = '/images/relay/' + file;
+      assert.ok(html.includes('src="' + prefix + src + '"') || html.includes('url=' + encodeURIComponent(prefix + src)), url + ' 이미지 경로 오류 ' + src);
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src + ' 누락');
+    }
+  }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
     if (!/^[/#]/.test(href) || href.startsWith('//')) continue;
     const [pathname, anchor] = href.split('#');

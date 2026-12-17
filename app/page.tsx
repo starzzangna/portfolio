@@ -4,6 +4,7 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { CareerList } from '@/components/career-list';
 import { DocumentLink } from '@/components/document-link';
 import { ProjectTabs } from '@/components/project-tabs';
+import { RelayProject } from '@/components/relay-project';
 import { withBasePath } from '@/lib/app-path';
 import { careers, getFeaturedProjects, profile, skillGroups } from '@/lib/site-data';
 import type { FeProjectItem, PublishProjectItem } from '@/lib/types';
@@ -25,6 +26,9 @@ export default async function HomePage() {
           </h1>
           <p className="mt-2 font-semibold tracking-wide">React · Next.js · TypeScript</p>
           <p className="mt-2 max-w-[39rem] text-[var(--muted-foreground)]">{profile.intro}</p>
+          <a className="all-projects" href="#relay">
+            개인 프로젝트 · Relay 장애 복구 데모 보기 <ArrowRight size={16} aria-hidden="true" />
+          </a>
         </div>
         <ul className="impact">
           {projects.map(({ slug, impact }) => impact && (
@@ -69,6 +73,10 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      <div id="relay" tabIndex={-1} className="mt-7">
+        <RelayProject />
+      </div>
 
       <section className="home-section" aria-labelledby="other-work">
         <h2 id="other-work">서비스 개발과 퍼블리싱</h2>
