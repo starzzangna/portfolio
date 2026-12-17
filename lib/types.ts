@@ -11,17 +11,6 @@ export interface Profile {
   image: string;
 }
 
-export interface Strength {
-  title: string;
-  description: string;
-  icon: 'layout' | 'sparkles' | 'users';
-  /** 강점을 실제로 적용한 대표 프로젝트 */
-  evidence: {
-    label: string;
-    href: string;
-  };
-}
-
 export interface SkillGroup {
   category: string;
   items: string[];
@@ -64,6 +53,14 @@ interface BaseProjectItem {
 
 export interface FeProjectItem extends BaseProjectItem {
   type: 'fe';
+  impact?: { value: string; label: string };
+  spotlight?: {
+    name: string;
+    preview: string;
+    problem: string;
+    solution: string;
+    result: string;
+  };
   caseStudy: {
     problem: string[];
     choice: string[];

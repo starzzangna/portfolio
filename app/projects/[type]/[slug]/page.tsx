@@ -78,18 +78,7 @@ export default async function ProjectDetailPage({
   }
 
   return (
-    <section className="section-shell py-12 sm:py-16">
-      <div className="mb-8 flex flex-wrap items-center gap-3">
-        <Badge className="bg-[color:color-mix(in_oklab,var(--surface)_88%,white)] text-[var(--foreground)]">
-          {project.company}
-        </Badge>
-        <Badge>{project.period}</Badge>
-        {project.type === 'fe' ? <Badge>{project.teamSize}</Badge> : null}
-        {project.type === 'publish' ? (
-          <Badge>기여도 {project.contribution}</Badge>
-        ) : null}
-      </div>
-
+    <section className="section-shell max-w-5xl py-8">
       <article className="space-y-8">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)] sm:text-sm sm:tracking-[0.28em]">
@@ -104,7 +93,7 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
             <div>
               <p className="text-xs font-semibold text-[var(--muted-foreground)] sm:text-sm">
                 개발 기간
@@ -124,6 +113,14 @@ export default async function ProjectDetailPage({
           </div>
         </div>
 
+        {project.type === 'fe' && project.spotlight && (
+          <section className="case-summary">
+            <h2>{project.spotlight.result}</h2>
+            <p>{project.spotlight.problem} {project.spotlight.solution}</p>
+            <a href="#troubleshooting">기술적 문제와 해결 과정 보기 ↓</a>
+          </section>
+        )}
+
         {project.type === 'fe' && project.detailGallery?.length ? (
           <ProjectDetailGallery
             images={project.detailGallery}
@@ -134,9 +131,9 @@ export default async function ProjectDetailPage({
 
         {(project.type === 'fe'
           ? [
-              { title: '문제: 추진 배경과 해결 과제', lines: project.caseStudy.problem },
-              { title: '기술적 선택: 채택한 방식과 이유', lines: project.caseStudy.choice },
-              { title: '구현: 문제 해결 방식', lines: project.caseStudy.implementation },
+              { title: '해결 과제', lines: project.caseStudy.problem },
+              { title: '기술 선택과 이유', lines: project.caseStudy.choice },
+              { title: '구현 과정', lines: project.caseStudy.implementation },
               { title: '결과와 성과', lines: project.caseStudy.results },
             ]
           : [{ title: '프로젝트 내용', lines: [project.summary] }]
@@ -167,7 +164,7 @@ export default async function ProjectDetailPage({
               ))}
               {project.type === 'fe' && index === 2 && project.troubleshooting.length > 0 ? (
                 <div className="space-y-5 border-t border-[var(--border)] pt-6">
-                  <h3 className="text-base font-semibold">기술적 문제와 해결</h3>
+                  <h3 id="troubleshooting" tabIndex={-1} className="text-base font-semibold">기술적 문제와 해결</h3>
                   {project.troubleshooting.map((item, caseIndex) => (
                     <article key={item.problem} className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5">
                       <p className="mb-4 text-xs font-semibold text-[var(--accent)]">사례 {caseIndex + 1}</p>

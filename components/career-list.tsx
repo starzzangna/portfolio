@@ -20,60 +20,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   isServiceGroup,
   parseProjectGroup,
-  slugifyTitle,
 } from '@/lib/career-parse';
 import type { CareerItem } from '@/lib/types';
 import { feProjects } from '@/lib/site-data';
 
-const feProjectLinkMap: Record<string, string> = {
-  [slugifyTitle(
-    '프로모션 템플릿·배포 관리자 — 멀티브랜드 정적 UI·QA 운영',
-  )]: '/projects/fe/promotion-deployment-platform',
-  [slugifyTitle(
-    '멀티브랜드 프로모션 프론트 통합 — v0 · SEO 시트 · slug 라우팅',
-  )]: '/projects/fe/marketing-v0-seo-routing',
-  [slugifyTitle('AI Builder — 내부 프로모션 페이지 빌더 설계·구현')]:
-    '/projects/fe/ai-builder',
-  [slugifyTitle('TideBuilder — Figma to Email HTML 제작 자동화')]:
-    '/projects/fe/figma-email-builder',
-  [slugifyTitle('패키지 맞춤여행 견적 문의 게시판')]:
-    '/projects/fe/package-estimate-board',
-  [slugifyTitle('투어비스 USJ AI 챗봇 UI')]:
-    '/projects/fe/usj-ai-chatbot-ui',
-  [slugifyTitle('마케팅 Vercel 앱 프록시 연동 및 AI 기반 SEO 강화')]:
-    '/projects/fe/marketing-proxy-seo',
-  [slugifyTitle(
-    '투어비스 고객센터 (Zendesk Guide) — API 연동 및 챗봇/셀프서비스 고도화',
-  )]: '/projects/fe/zendesk-request-integration',
-  [slugifyTitle('다음 쇼핑 제휴 랜딩 — CMS 템플릿 섹션 시스템')]:
-    '/projects/fe/daum-page-build',
-  [slugifyTitle('투어비스 항공 공통 셸 연동 — GNB · 푸터 · 하단 탭바')]:
-    '/projects/fe/air-common-shell-integration',
-  [slugifyTitle('airspot 백오피스 리뉴얼 UI/UX 안정화')]:
-    '/projects/fe/airspot-backoffice-ui-backup',
-  [slugifyTitle(
-    '투어비스 마이페이지 리뉴얼 — 내여행 · 쿠폰함 · 이용권',
-  )]: '/projects/fe/tourvis-mypage-renewal',
-  [slugifyTitle('투어비스 공통 메인 · GNB 리뉴얼')]:
-    '/projects/fe/tourvis-common-rerenewal',
-  [slugifyTitle('투어비스 호텔 메인 UI 리뉴얼')]:
-    '/projects/fe/tourvis-hotel-main-ui',
-  [slugifyTitle('투어비스 Publish — Gulp 빌드 환경 도입 및 표준화')]:
-    '/projects/fe/publishing-team-gulp-automation',
-  [slugifyTitle('공통 UI 디자인 시스템 구축')]:
-    '/projects/fe/common-ui-design-system',
-};
-
 function resolveProjectHref(title: string) {
   const project = feProjects.find((item) => item.title === title);
-  if (project) return `/projects/fe/${project.slug}`;
-  const normalizedTitle = slugifyTitle(title);
-
-  if (feProjectLinkMap[normalizedTitle]) {
-    return feProjectLinkMap[normalizedTitle];
-  }
-
-  return null;
+  return project ? `/projects/fe/${project.slug}` : null;
 }
 
 export function CareerList({ items }: { items: CareerItem[] }) {
@@ -114,7 +67,7 @@ export function CareerList({ items }: { items: CareerItem[] }) {
                     </div>
                   ) : null}
                 </div>
-                <CollapsibleTrigger className="mx-auto inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 py-2 text-sm font-bold transition-all hover:bg-[var(--surface)] md:mx-0">
+                <CollapsibleTrigger aria-label={`${item.company} 상세 업무 내역`} className="mx-auto inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 py-2 text-sm font-bold transition-all hover:bg-[var(--surface)] md:mx-0">
                   상세 업무 내역
                   <ChevronDown className="size-4 transition-transform group-data-[state=open]:rotate-180" />
                 </CollapsibleTrigger>

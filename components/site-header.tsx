@@ -1,9 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { Github, Menu } from 'lucide-react';
+import { useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { useEffect, type MouseEvent } from 'react';
 
 import { DocumentLink } from '@/components/document-link';
 
@@ -13,6 +12,7 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetDescription,
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
@@ -25,61 +25,16 @@ const homeLinks = [
   { target: 'skills', label: '기술' },
 ];
 
-const PENDING_SECTION_KEY = 'portfolio-pending-section';
-
 export function SiteHeader() {
-  const pathname = usePathname();
-  const onHome = isAppHomePathname(pathname);
-
-  useEffect(() => {
-    if (!onHome) {
-      return;
-    }
-
-    const pendingTarget = window.sessionStorage.getItem(PENDING_SECTION_KEY);
-    const hashTarget = decodeURIComponent(window.location.hash.slice(1));
-    const target = pendingTarget || hashTarget;
-
-    window.sessionStorage.removeItem(PENDING_SECTION_KEY);
-
-    if (window.location.hash) {
-      window.history.replaceState(
-        window.history.state,
-        '',
-        `${window.location.pathname}${window.location.search}`,
-      );
-    }
-
-    if (target) {
-      window.requestAnimationFrame(() => {
-        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
-      });
-    }
-  }, [onHome]);
-
-  const handleSectionClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-    target: string,
-  ) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-      return;
-    }
-
-    if (onHome) {
-      event.preventDefault();
-      document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-
-    window.sessionStorage.setItem(PENDING_SECTION_KEY, target);
-  };
+  const menuTarget = useRef<string | null>(null);
+  const onHome = isAppHomePathname(usePathname());
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[color:color-mix(in_oklab,var(--background)_82%,transparent)] backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-4">
           <DocumentLink href="/" className="flex min-w-0">
-            <p className="min-w-0 text-xs font-semibold uppercase tracking-[0.3em] text-[var(--muted-foreground)] line-clamp-2 md:line-clamp-none">
+            <p className="min-w-0 text-sm font-bold uppercase tracking-[0.16em] text-[var(--foreground)] line-clamp-2 md:line-clamp-none">
               {profile.englishName}
             </p>
           </DocumentLink>
@@ -88,12 +43,9 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-2 md:flex">
           {homeLinks.map((link) => (
             <Button key={link.target} asChild variant="ghost" size="sm">
-              <Link
-                href="/"
-                onClick={(event) => handleSectionClick(event, link.target)}
-              >
+              <DocumentLink href={`/#${link.target}`}>
                 {link.label}
-              </Link>
+              </DocumentLink>
             </Button>
           ))}
           {!onHome ? (
@@ -123,28 +75,41 @@ export function SiteHeader() {
                 <Menu className="size-4" />
               </Button>
             </SheetTrigger>
-            <SheetContent>
+            <SheetContent
+              className="overflow-y-auto"
+              onCloseAutoFocus={(event) => {
+                // 메뉴를 닫기만 한 경우에는 기존처럼 열기 버튼으로 복귀한다.
+                const target = menuTarget.current;
+                menuTarget.current = null;
+                if (target && onHome) {
+                  event.preventDefault();
+                  document.getElementById(target)?.focus({ preventScroll: true });
+                }
+              }}
+            >
               <SheetTitle className="sr-only">모바일 메뉴</SheetTitle>
               <div className="mt-12 flex flex-col gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
                     빠른 이동
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">
+                  <SheetDescription className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">
                     보고 싶은 섹션과 프로젝트 페이지로 바로 이동할 수 있습니다.
-                  </p>
+                  </SheetDescription>
                 </div>
                 {homeLinks.map((link) => (
                   <SheetClose asChild key={link.target}>
-                    <Link
-                      href="/"
-                      onClick={(event) =>
-                        handleSectionClick(event, link.target)
-                      }
+                    <DocumentLink
+                      href={`/#${link.target}`}
+                      onClick={(event) => {
+                        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                          menuTarget.current = link.target;
+                        }
+                      }}
                       className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] px-4 py-3.5 text-base font-medium"
                     >
                       {link.label}
-                    </Link>
+                    </DocumentLink>
                   </SheetClose>
                 ))}
                 <SheetClose asChild>

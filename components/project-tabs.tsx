@@ -27,7 +27,7 @@ export function ProjectTabs({
     >
       <div className="flex items-center justify-between gap-3 md:flex-row md:items-center md:justify-between">
         <TabsList className="w-fit self-start">
-          <TabsTrigger value="fe">FE</TabsTrigger>
+          <TabsTrigger value="fe">프론트엔드</TabsTrigger>
           <TabsTrigger value="publish">퍼블리싱</TabsTrigger>
         </TabsList>
         <Button
@@ -40,7 +40,7 @@ export function ProjectTabs({
         </Button>
       </div>
       <TabsContent value="fe">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-3">
           {feProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}

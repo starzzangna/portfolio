@@ -162,6 +162,7 @@ export function ProjectCard({
             {project.type === 'publish' && project.externalUrl && (
               <DocumentLink
                 href={project.externalUrl}
+                aria-label={`${project.title} 원본 사이트 열기`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-1 inline-flex p-1 rounded-full hover:bg-[var(--accent)]/10 text-[var(--muted-foreground)] hover:text-[var(--accent)] transition-all"

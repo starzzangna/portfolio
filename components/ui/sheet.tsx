@@ -10,6 +10,7 @@ export const Sheet = Dialog.Root;
 export const SheetTrigger = Dialog.Trigger;
 export const SheetClose = Dialog.Close;
 export const SheetTitle = Dialog.Title;
+export const SheetDescription = Dialog.Description;
 
 export function SheetContent({
   className,

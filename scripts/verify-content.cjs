@@ -67,6 +67,20 @@ function loadTs(relative, imports = {}) {
   } });
   return loadedModule.exports;
 }
+const featured = Array.from(featuredSlugs, slug => projects.find(item => item.slug === slug));
+const highlights = featured.filter(item => item.spotlight);
+assert.deepEqual(highlights.map(item => item.slug), ['promotion-deployment-platform', 'ai-builder', 'figma-email-builder']);
+assert.deepEqual(featured.filter(item => item.impact).map(item => item.impact.value), ['약 40%', '약 15%', '3 → 1']);
+assert.equal(careers[0].period, '2021.08 - 2026.08.31');
+for (const {spotlight, impact, outcomes, detailGallery} of highlights) {
+  assert.ok(spotlight.problem && spotlight.solution && spotlight.result);
+  assert.ok(detailGallery.some(image => image.src === spotlight.preview));
+  assert.ok(fs.existsSync(path.join(root, 'public', spotlight.preview)));
+  if (impact) {
+    assert.ok(spotlight.result.includes(impact.value));
+    assert.ok(outcomes.some(text => text.includes(impact.value)));
+  }
+}
 const parser = loadTs('lib/career-parse.ts');
 const legacy = parser.parseProjectGroup({ title: '기존 문제 해결 형식', items: ['이슈 : 배치 충돌', '해결 : 공통 배치 적용', '성과 : 화면 일관성 개선'] });
 assert.equal(legacy.troubles[0].solution, '공통 배치 적용');

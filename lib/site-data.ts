@@ -1,5 +1,4 @@
 import { sortProjectsByDate } from '@/lib/project-sort';
-import { Boxes, Sparkles, Users, type LucideIcon } from 'lucide-react';
 
 import type {
   CareerItem,
@@ -9,188 +8,24 @@ import type {
   ProjectType,
   PublishProjectItem,
   SkillGroup,
-  Strength,
 } from '@/lib/types';
 
 const PUBLISH_SHEET_URL =
   'https://opensheet.elk.sh/1_W3Sq6tNaoEUo1b-rsP6vrx7mWbPzvFjXDmRUL3KyiA/sheet1';
 
-const TIDE_SQUARE_COMPANY = '타이드스퀘어';
-
-function parseCareerBoundary(
-  token: string,
-  fallback: Date,
-  boundary: 'start' | 'end',
-): Date {
-  const trimmed = token.trim();
-
-  if (!trimmed || /재직/.test(trimmed)) {
-    return fallback;
-  }
-
-  const match = trimmed.match(/(\d{4})\.(\d{1,2})/);
-
-  if (!match) {
-    return fallback;
-  }
-
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = boundary === 'start' ? 1 : 0;
-
-  return boundary === 'start'
-    ? new Date(year, month - 1, day)
-    : new Date(year, month, day);
-}
-
-function parseCareerPeriod(period: string, now = new Date()) {
-  const [startToken = '', endToken = '재직중'] = period.split(/\s*-\s*/);
-
-  return {
-    start: parseCareerBoundary(startToken, now, 'start'),
-    end: parseCareerBoundary(endToken, now, 'end'),
-  };
-}
-
-function monthsBetween(start: Date, end: Date) {
-  return Math.max(
-    0,
-    (end.getFullYear() - start.getFullYear()) * 12 +
-      (end.getMonth() - start.getMonth()),
-  );
-}
-
-function toYears(months: number, round: 'floor' | 'ceil') {
-  if (months <= 0) {
-    return 0;
-  }
-
-  const years = months / 12;
-
-  return round === 'ceil' ? Math.ceil(years) : Math.floor(years);
-}
-
-/** total: 첫 경력 시작부터 현재까지의 만 년, frontend: 타이드스퀘어 근속(만 년) + 1 */
-export function getCareerExperienceYears(
-  items: CareerItem[],
-  now = new Date(),
-) {
-  const ranges = items.map((item) => parseCareerPeriod(item.period, now));
-  const tideIndex = items.findIndex((item) =>
-    item.company.includes(TIDE_SQUARE_COMPANY),
-  );
-  const tideMonths =
-    tideIndex >= 0
-      ? monthsBetween(ranges[tideIndex].start, ranges[tideIndex].end)
-      : 0;
-  const totalMonths = ranges.length
-    ? monthsBetween(
-        new Date(Math.min(...ranges.map((range) => range.start.getTime()))),
-        new Date(Math.max(...ranges.map((range) => range.end.getTime()))),
-      )
-    : 0;
-
-  return {
-    total: toYears(totalMonths, 'floor'),
-    frontend: toYears(tideMonths, 'floor') + 1,
-  };
-}
-
-export const strengths: Strength[] = [
-  {
-    title: '변경과 확장을 고려해 구조를 설계합니다',
-    description:
-      '요구사항을 UI·데이터·상태 단위로 나누고 공통 영역과 개별 차이를 구분합니다. 처음 만드는 속도뿐 아니라 이후 변경과 확장까지 고려합니다.',
-    icon: 'layout',
-    evidence: {
-      label: '적용 사례 · 다음 쇼핑 제휴 랜딩',
-      href: '/projects/fe/daum-page-build',
-    },
-  },
-  {
-    title: '반복 작업을 안정적인 흐름으로 바꿉니다',
-    description:
-      '반복되는 제작·검증·반영 작업을 도구와 파이프라인으로 옮깁니다. 자동화 이후의 검증과 복구 과정까지 설계해 운영 안정성을 지킵니다.',
-    icon: 'sparkles',
-    evidence: {
-      label: '적용 사례 · AI Builder',
-      href: '/projects/fe/ai-builder',
-    },
-  },
-  {
-    title: '요구사항과 역할을 맞춰 완성합니다',
-    description:
-      '함께 일하는 직군의 요구를 구현 가능한 조건으로 정리하고, 역할과 인터페이스를 명확히 맞춥니다. 우선순위와 완료 기준을 공유하며 실제 도입까지 책임집니다.',
-    icon: 'users',
-    evidence: {
-      label: '적용 사례 · 프로모션 배포 관리자',
-      href: '/projects/fe/promotion-deployment-platform',
-    },
-  },
-];
-
-export const strengthIcons: Record<Strength['icon'], LucideIcon> = {
-  users: Users,
-  layout: Boxes,
-  sparkles: Sparkles,
-};
-
 export const skillGroups: SkillGroup[] = [
-  {
-    category: '프론트엔드',
-    items: [
-      'React',
-      'Next.js',
-      'TypeScript',
-      'JavaScript',
-      'Tailwind CSS',
-      'SCSS Modules',
-    ],
-  },
-  {
-    category: 'UI·아키텍처',
-    items: [
-      'Storybook',
-      'Radix UI',
-      'Zustand',
-      'TanStack Query',
-      'Zod',
-      'CMS',
-    ],
-  },
-  {
-    category: '플랫폼·품질',
-    items: [
-      'Node.js',
-      'REST API',
-      'Server Action',
-      'SSE',
-      'PostgreSQL',
-      'Supabase',
-      'SEO',
-      'Sitemap',
-      'Playwright',
-    ],
-  },
-  {
-    category: 'AI 자동화·협업',
-    items: [
-      'LLM 기반 코드 생성',
-      'AI 검증 자동화',
-      'Git',
-      'GitHub',
-      'Figma',
-      'Vercel',
-    ],
-  },
+  { category: '프론트엔드', items: ['TypeScript', 'JavaScript', 'React', 'Next.js App Router', 'HTML5', 'CSS3', 'Tailwind CSS'] },
+  { category: '서버 연동과 상태', items: ['TanStack Query', 'Zustand', 'REST API', 'SSE', 'React Hook Form', 'Zod'] },
+  { category: 'UI 및 품질 관리', items: ['Storybook', 'SCSS Modules', 'Playwright', 'Git', 'Figma'] },
+  { category: '제작 자동화', items: ['Node.js', 'Express', 'OpenAI Responses API', 'Sandpack', 'Figma REST API'] },
 ];
 
 export const careers: CareerItem[] = [
   {
-    "role": "Frontend Developer / Web Publisher",
+    "role": "프론트엔드 매니저",
     "company": "(주)타이드스퀘어",
-    "period": "2021.08 - 2026.08",
-    "summary": "투어비스·프리비아의 검색·예약·상품 상세 UI와 공통 내비게이션을 개발·운영했습니다. 퍼블리싱과 Next.js 기반 프로모션 통합, SEO 시트 연동, 제작·배포 도구의 프론트엔드 구현을 담당했습니다. 기획·디자인·CS·백엔드와 화면 정책·API 계약·검수 기준을 조율했습니다.",
+    "period": "2021.08 - 2026.08.31",
+    "summary": "입사 초기부터 프론트엔드 개발과 퍼블리싱을 병행했습니다. 투어비스·프리비아의 검색·예약·상품 상세와 공통 내비게이션을 개발하고, 프로모션 제작·검수·배포 도구를 구축했습니다. 기획·디자인·마케팅·CS·백엔드와 화면 정책과 API 계약, 검수 기준을 조율했습니다.",
     "skills": [
       "Next.js",
       "React",
@@ -563,13 +398,12 @@ export const careers: CareerItem[] = [
   }
 ];
 
-const experienceYears = getCareerExperienceYears(careers);
 
 export const profile: Profile = {
   name: '조정민',
   englishName: 'Jeongmin Jo',
   role: 'Frontend Developer',
-  intro: `React·Next.js·TypeScript 기반 여행 서비스의 UI와 멀티브랜드 프로모션 프론트엔드를 개발·운영했습니다. 공통 컴포넌트와 반응형 화면을 구현하고, AI 기반 초안 생성·이메일 제작 자동화·SEO 운영 시트·배포 관리 화면으로 반복 작업을 도구화했습니다. 기획·디자인·마케팅·CS·백엔드와 UI 정책·API 계약·검수 기준을 맞추며 구현부터 운영 개선까지 담당했습니다.`,
+  intro: '투어비스·프리비아의 여행 검색과 예약 화면을 개발했습니다. AI 페이지 빌더와 이메일 제작 도구를 직접 설계·구현해 반복 작업을 줄였습니다.',
   email: 'starzzangna@naver.com',
   github: 'https://github.com/starzzangna',
   location: '서울 노원',
@@ -580,6 +414,13 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "promotion-deployment-platform",
+    "spotlight": {
+      "name": "프로모션 배포 관리자",
+      "preview": "/images/promotion/01-admin-dashboard.png",
+      "problem": "SSE 연결이 끊기면 배포가 멈춘 것처럼 보였습니다.",
+      "solution": "12초간 신호가 없으면 마지막 ID 이후의 로그만 조회하고, SSE가 복구되면 폴링을 멈췄습니다.",
+      "result": "두 브랜드의 배포 상태 추적 자동화"
+    },
     "company": "Tidesquare",
     "title": "프로모션 템플릿·배포 관리자 — 멀티브랜드 정적 UI·QA 운영",
     "summary": "투어비스·프리비아 프로모션의 제작물 전달과 배포 운영을 연결한 템플릿·관리 화면 프로젝트입니다.",
@@ -610,7 +451,7 @@ export const feProjects: FeProjectItem[] = [
     "troubleshooting": [
       {
         "problem": "이력 조회와 실시간 스트림 사이에 로그가 겹치거나 프록시 버퍼링·연결 오류로 새 이벤트가 늦게 도착하면, 실제 작업은 진행 중이어도 콘솔이 멈춘 것처럼 보일 수 있었습니다.",
-        "solution": "마지막 로그 ID를 기준으로 SSE와 증분 폴링를 연결했습니다. 12초 무신호 또는 오류 시 진행 중 작업만 1초 간격으로 폴링하고, 새 SSE와 조회 결과는 최신 캐시에서 ID 중복 제거·정렬해 합쳤습니다. 정상 신호가 돌아오거나 작업이 더 이상 진행 중이 아니면 폴링을 멈췄습니다."
+        "solution": "마지막 로그 ID를 기준으로 SSE와 증분 폴링을 연결했습니다. 12초 무신호 또는 오류 시 진행 중 작업만 1초 간격으로 폴링하고, 새 SSE와 조회 결과는 최신 캐시에서 ID 중복 제거·정렬해 합쳤습니다. 정상 신호가 돌아오거나 작업이 더 이상 진행 중이 아니면 폴링을 멈췄습니다."
       },
       {
         "problem": "네이티브 파일 입력의 선택 초기화와 OS별 압축 파일 필터 동작이 달랐고, 경로를 직접 입력하면 압축 파일 안의 실제 경로와 어긋날 수 있었습니다.",
@@ -704,9 +545,17 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "ai-builder",
+    "impact": { "value": "약 40%", "label": "프로모션 제작 시간 단축" },
+    "spotlight": {
+      "name": "AI Builder",
+      "preview": "/images/ai-builder/ai-builder-4.png",
+      "problem": "AI 초안이 검토 없이 운영 파일을 덮어쓸 위험이 있었습니다.",
+      "solution": "미리보기와 코드 비교, 빌드 검증을 거쳐야 변경 사항을 반영하도록 설계했습니다.",
+      "result": "기획 요청부터 검토까지 약 40% 단축"
+    },
     "company": "Tidesquare",
     "title": "AI Builder — 내부 프로모션 페이지 빌더 설계·구현",
-    "summary": "마케팅 요청과 디자인 시안을 프로모션 초안으로 바꾸고, 검토 후 브랜드 앱에 반영하는 내부 제작 도구입니다.",
+    "summary": "디자인 시안으로 초안을 생성하고 변경 사항을 검토한 뒤 브랜드 앱에 반영하는 도구를 직접 설계·구현했습니다.",
     "period": "2026.04 - 2026.05",
     "teamSize": "프론트엔드 개발 (본인)",
     "skills": [
@@ -844,9 +693,17 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "figma-email-builder",
+    "impact": { "value": "약 15%", "label": "이메일 제작 시간 단축" },
+    "spotlight": {
+      "name": "TideBuilder",
+      "preview": "/images/builder/builder-6.png",
+      "problem": "이미지 분할과 링크 배치를 자동화하던 중 Figma API 호출 한도에 부딪혔습니다.",
+      "solution": "플러그인으로도 시안을 받아 같은 HTML 변환 로직을 재사용했습니다.",
+      "result": "제작 4단계 → 3단계 · 시간 약 15% 단축"
+    },
     "company": "Tidesquare",
     "title": "TideBuilder — Figma to Email HTML 제작 자동화",
-    "summary": "Figma 시안을 브랜드별 마케팅 이메일로 변환하는 반복 제작 자동화 도구입니다.",
+    "summary": "Figma 시안을 브랜드별 마케팅 이메일 HTML로 변환하는 도구를 직접 설계·구현했습니다.",
     "period": "2026.01 - 2026.02",
     "teamSize": "프론트엔드 개발 (본인)",
     "skills": [
@@ -1358,6 +1215,7 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "tourvis-common-rerenewal",
+    "impact": { "value": "3 → 1", "label": "공통 메뉴 위젯 통합" },
     "company": "Tidesquare",
     "title": "투어비스 공통 메인 · GNB 리뉴얼",
     "summary": "여러 여행 상품군을 연결하는 공통 홈과 내비게이션을 재구성한 프로젝트입니다.",
@@ -1760,9 +1618,9 @@ export async function getPortfolioProjects(): Promise<ProjectItem[]> {
 export const featuredFeProjectSlugs = [
   'promotion-deployment-platform',
   'ai-builder',
-  'marketing-v0-seo-routing',
   'figma-email-builder',
-  'tourvis-mypage-renewal',
+  'tourvis-common-rerenewal',
+  'daum-page-build',
   'common-ui-design-system',
 ];
 

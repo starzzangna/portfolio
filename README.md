@@ -11,10 +11,11 @@ npm run typecheck
 npm run lint
 npm run test:content
 npm run build
+node scripts/verify-links.cjs
 npm run start -- --port 3210
 ```
 
-- FE 상세 16건과 홈 대표 6건을 제공합니다. 전체 프로젝트 목록은 시작일·종료일 순으로 최신순 정렬합니다.
+- FE 상세 16건 중 홈에 배포 관리자·AI Builder·TideBuilder 3건과 공통 UI·서비스 개발 3건을 소개합니다. 전체 프로젝트 목록은 시작일·종료일 순으로 최신순 정렬합니다.
 - 경력 주요 업무는 시작일·종료일 순으로 최신순 정렬합니다.
 - 경력과 `/lab/resume`, `docs/resume-v2.md`는 해결 과제·담당 업무·품질 개선·성과 구성을 공유합니다. 문서 갱신은 `npm run resume:export`로 실행합니다.
 - Engineering Lab 메뉴·홈 버튼은 제거했습니다. `/lab/resume` 내부 이력서 편집 도구는 유지합니다.
@@ -30,7 +31,10 @@ $env:GITHUB_PAGES='1'
 $env:NEXT_PUBLIC_BASE_PATH='/portfolio'
 $env:NEXT_PUBLIC_SITE_URL='https://starzzangna.github.io/portfolio'
 npm run build
+node scripts/verify-links.cjs
 ```
+
+일반 배포는 루트 경로를 사용합니다. 초기 HTML이 잘못된 `/index/projects` 주소를 만들지 않도록 현재 URL에서 경로를 추측하지 않고, 빌드 설정에 지정한 접두 경로만 내부 링크와 이미지에 붙입니다. 빌드와 같은 환경에서 `node scripts/verify-links.cjs`로 홈·목록·FE 상세의 초기 링크 및 섹션 이동을 확인합니다.
 
 정적 산출물은 `out/`에 생성합니다. `.github/workflows/deploy-github-pages.yml`은 main/master push 시 빌드 후 GitHub Pages에 배포합니다. 실제 배포 결과는 GitHub Actions 실행 내역에서 확인합니다.
 
