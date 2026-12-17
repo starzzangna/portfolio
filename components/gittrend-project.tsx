@@ -15,8 +15,8 @@ export function GitTrendProject() {
           <DocumentLink href={studio.detail}>{studio.title}</DocumentLink>
         </h2>
         <p className="mt-2 text-[var(--muted-foreground)]">
-          개발 도구를 고른 뒤 동료도 같은 조건으로 비교할 수 있도록 주차별 기록을 보관하고,
-          두 주의 데이터 버전과 검색 조건, 후보를 공유 URL에 담았습니다.
+          언어와 용도로 검색한 도구 2~3개를 나란히 비교하고, 모바일에서는 후보별로 살펴볼 수 있습니다.
+          공유한 비교표를 그대로 열 수 있도록 두 주의 데이터 버전과 검색 조건, 후보를 URL에 담았습니다.
         </p>
         <p className="mt-3 font-bold text-[var(--accent)]">첫 화면 JSON 조회량 {savedPercent}% 절감</p>
         <p className="text-sm text-[var(--muted-foreground)]">
@@ -24,6 +24,7 @@ export function GitTrendProject() {
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
           <PersonalLinks project={studio} />
+          <a className="all-projects" href={studio.comparison}>두 도구 비교 예시 <ArrowRight size={16} aria-hidden="true" /></a>
           <DocumentLink className="all-projects" href={studio.detail}>
             조회 최적화와 상태 복원 <ArrowRight size={16} aria-hidden="true" />
           </DocumentLink>

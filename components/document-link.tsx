@@ -1,11 +1,16 @@
+'use client';
+
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 
+import { usePortfolioFocus } from '@/components/portfolio-focus';
+import { withFocus } from '@/lib/portfolio-focus';
 import { withBasePath } from '@/lib/app-path';
 
-/** 초기 HTML과 브라우저에서 같은 주소를 사용하는 일반 문서 링크. */
+/** 배포 경로를 붙이기 전에 내부 링크에만 선택한 분야를 유지한다. */
 export const DocumentLink = forwardRef<
   HTMLAnchorElement,
   ComponentPropsWithoutRef<'a'> & { href: string }
 >(function DocumentLink({ href, ...rest }, ref) {
-  return <a ref={ref} href={withBasePath(href)} {...rest} />;
+  const focus = usePortfolioFocus();
+  return <a ref={ref} href={withBasePath(withFocus(href, focus))} {...rest} />;
 });

@@ -61,7 +61,7 @@ function loadTs(relative, imports = {}) {
   const text = fs.readFileSync(path.join(root, relative), 'utf8');
   const { outputText } = ts.transpileModule(text, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017 } });
   const loadedModule = { exports: {} };
-  vm.runInNewContext(outputText, { module: loadedModule, exports: loadedModule.exports, require: name => {
+  vm.runInNewContext(outputText, { module: loadedModule, exports: loadedModule.exports, URLSearchParams, require: name => {
     if (!(name in imports)) throw new Error(`허용되지 않은 import: ${name}`);
     return imports[name];
   } });
@@ -99,7 +99,38 @@ for (const { title, spotlight, serviceCase = spotlight, outcomes } of services) 
     assert.ok(outcomes.some(text => text.includes(rate)), title);
   }
 }
-assert.match(services[0].serviceCase.result, /고객센터 문의 약 12% 감소/);
+assert.match(services[0].spotlight.result, /고객센터 문의 약 12% 감소/);
+const { readFocus, withFocus } = loadTs('lib/portfolio-focus.ts');
+const selections = readData('focusSelections');
+for (const search of ['', '?focus=', '?focus=unknown', '?focus=platform&focus=commerce', '?focus=constructor']) {
+  assert.equal(readFocus(search), 'all');
+}
+for (const key of ['platform', 'commerce']) {
+  const { featured, more, metrics } = selections[key];
+  assert.equal(readFocus('?via=resume&focus=' + key), key);
+  assert.equal(withFocus('/#projects', key), '/?focus=' + key + '#projects');
+  assert.equal(withFocus('/projects/fe', key), '/projects/fe?focus=' + key);
+  for (const path of ['#relay', '/images/test.png', '//host/projects', 'https://example.com/?q=1', '/?focus=platform']) {
+    assert.equal(withFocus(path, key), path);
+  }
+  assert.deepEqual(Array.from(featured), key === 'platform'
+    ? ['promotion-deployment-platform', 'ai-builder', 'figma-email-builder']
+    : ['package-estimate-board', 'usj-ai-chatbot-ui', 'hotel-room-review-improvement']);
+  assert.equal(new Set([...featured, ...more]).size, 6);
+  assert.equal(metrics.length, 3);
+  featured.forEach((slug, i) => {
+    const p = projects.find(item => item.slug === slug);
+    assert.ok(p.detailGallery.some(image => image.src === p.spotlight.preview));
+    assert.ok(fs.existsSync(path.join(root, 'public', p.spotlight.preview)));
+    if (metrics[i].value.includes('%')) {
+      assert.ok(p.outcomes.some(outcome => outcome.includes(metrics[i].value)), slug);
+    }
+  });
+  for (const slug of more) {
+    const item = projects.find(p => p.slug === slug);
+    assert.ok(item.serviceCase || item.spotlight, slug);
+  }
+}
 assert.match(services[1].spotlight.result, /4단계 → 3단계.*약 15% 단축/);
 assert.match(projects.find(item => item.slug === 'daum-page-build').serviceCase.result, /컴포넌트 파일 수 약 60% 감소/);
 assert.match(projects.find(item => item.slug === 'tourvis-common-rerenewal').serviceCase.result, /3개 저장소.*위젯 1개/);

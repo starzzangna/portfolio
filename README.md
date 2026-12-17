@@ -4,6 +4,17 @@ React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 
 
 [포트폴리오 보기](https://portfolio-haseon.vercel.app/) · [GitHub Pages에서 보기](https://starzzangna.github.io/portfolio/)
 
+## 분야별 포트폴리오
+
+| 분야 | 이력서 연결 주소 | 대표 실무 프로젝트 | 먼저 소개하는 개인 프로젝트 |
+| --- | --- | --- | --- |
+| 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, TideBuilder | Relay |
+| 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 맞춤여행 견적, USJ 상담, 프리비아 호텔 객실 비교 | GitTrend Studio |
+
+상단에서 분야를 전환할 수 있습니다. 주소의 `focus` 값은 홈, 프로젝트 목록, 상세 화면 사이를 이동할 때 유지됩니다. 별도 설정이 없거나 값이 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
+
+GitHub Pages 정적 배포와 기존 상세 주소를 함께 지원하기 위해 브라우저에서 URL을 읽습니다. 초기 HTML은 종합 화면이며 자바스크립트 실행 후 선택한 분야를 반영합니다. 이전 방문의 선택이 다른 이력서에 영향을 주지 않도록 쿠키나 로컬 저장소에는 저장하지 않습니다. 로컬에서는 `/?focus=platform`과 `/?focus=commerce`를 각각 열고 대표 카드, 상세 페이지의 홈 링크, 새로고침과 뒤로 가기를 확인합니다.
+
 ## GitTrend Studio · GitHub 주간 트렌드 비교
 
 GitHub 인기 프로젝트의 도입 조건을 비교하고, 두 주의 데이터 버전과 필터·후보를 URL로 공유하는 개인 프로젝트입니다. 주간 합계는 색인에서 읽고 비교할 두 주의 상세 자료만 불러옵니다. 6주치 전체를 읽을 때보다 첫 화면에 필요한 압축 전 JSON 용량이 212,079바이트에서 49,036바이트로 76.9% 줄었습니다.

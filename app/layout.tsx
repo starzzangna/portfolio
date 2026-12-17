@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/site-shell";
 import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/lib/site-data";
+import { withBasePath } from "@/lib/app-path";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
+  icons: { icon: withBasePath('/mark.svg') },
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-haseon.vercel.app",
   ),

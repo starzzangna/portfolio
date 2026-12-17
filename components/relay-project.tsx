@@ -15,8 +15,8 @@ export function RelayProject() {
           <DocumentLink href={relay.detail}>{relay.title}</DocumentLink>
         </h2>
         <p className="mt-2 text-[var(--muted-foreground)]">
-          배포가 멈춘 걸까요, 로그만 끊긴 걸까요? 배포 결과와 연결 상태를 분리하고,
-          SSE 신호가 끊기면 마지막으로 연속 수신한 로그 다음부터 다시 조회하도록 설계했습니다.
+          모의 배포에서 작업 실패와 통신 지연을 구분해 표시합니다.
+          SSE 신호가 3.2초간 없으면 마지막으로 연속 수신한 로그 다음부터 다시 조회하도록 설계했습니다.
         </p>
         <p className="mt-3 font-bold text-[var(--accent)]">
           합성 로그 1만 건 표시 시간 {reduction}% 단축

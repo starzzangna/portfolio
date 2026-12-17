@@ -417,8 +417,8 @@ export const feProjects: FeProjectItem[] = [
     "spotlight": {
       "name": "프로모션 배포 관리자",
       "preview": "/images/promotion/01-admin-dashboard.png",
-      "problem": "SSE 연결이 끊기면 배포가 멈춘 것처럼 보였습니다.",
-      "solution": "12초간 신호가 없으면 마지막 ID 이후의 로그만 조회하고, SSE가 복구되면 폴링을 멈췄습니다.",
+      "problem": "실시간 로그가 끊기면 배포가 멈춘 것처럼 보였습니다.",
+      "solution": "백엔드 개발자와 API 규격을 조율해 SSE 신호가 12초간 없으면 새 로그만 조회하고, 복구되면 폴링을 멈췄습니다.",
       "result": "두 브랜드의 배포 상태 추적 자동화"
     },
     "company": "Tidesquare",
@@ -550,7 +550,7 @@ export const feProjects: FeProjectItem[] = [
       "name": "AI Builder",
       "preview": "/images/ai-builder/ai-builder-4.png",
       "problem": "AI 초안이 검토 없이 운영 파일을 덮어쓸 위험이 있었습니다.",
-      "solution": "미리보기와 코드 비교, 빌드 검증을 거쳐야 변경 사항을 반영하도록 설계했습니다.",
+      "solution": "생성과 반영을 분리하고 미리보기·코드 비교·빌드 검증 후 원본을 백업하는 절차를 직접 설계했습니다.",
       "result": "기획 요청부터 검토까지 약 40% 단축"
     },
     "company": "Tidesquare",
@@ -696,8 +696,8 @@ export const feProjects: FeProjectItem[] = [
     "spotlight": {
       "name": "TideBuilder",
       "preview": "/images/builder/builder-6.png",
-      "problem": "이미지 분할과 링크 배치를 자동화하던 중 Figma API 호출 한도에 부딪혔습니다.",
-      "solution": "플러그인으로도 시안을 받아 같은 HTML 변환 로직을 재사용했습니다.",
+      "problem": "이메일마다 이미지 분할과 링크 배치에 수작업이 필요했습니다.",
+      "solution": "디자이너·마케터와 레이어 이름 규칙을 정해 변환을 자동화하고, Figma API 한도에 대비해 플러그인 입력도 지원했습니다.",
       "result": "제작 4단계 → 3단계 · 시간 약 15% 단축"
     },
     "company": "Tidesquare",
@@ -793,7 +793,7 @@ export const feProjects: FeProjectItem[] = [
     "spotlight": {
       "name": "맞춤여행 견적 문의",
       "preview": "/images/estimate-flow.svg",
-      "problem": "가입하지 않은 고객은 맞춤여행 견적을 요청할 수 없었습니다.",
+      "problem": "기획자와 함께 회원 전용 견적 게시판을 비회원에게 개방했습니다.",
       "solution": "비회원은 비밀번호로 답변을 확인하고, 작성 중에는 개인정보를 제외한 여행 조건만 복구하도록 구현했습니다.",
       "result": "첫 달 전체 견적 문의 중 비회원 약 7%"
     },
@@ -868,7 +868,8 @@ export const feProjects: FeProjectItem[] = [
     "type": "fe",
     "slug": "usj-ai-chatbot-ui",
     "impact": { "value": "약 12%", "label": "도입 전후 동일 유형 고객센터 문의 감소" },
-    "serviceCase": {
+    "spotlight": {
+      "preview": "/images/chatbot/chatbot-1.png",
       "name": "투어비스 USJ AI 챗봇",
       "problem": "티켓과 입장 조건을 찾아보는 고객의 질문을 정해진 FAQ만으로 다루기 어려웠습니다.",
       "solution": "FAQ와 일치하면 바로 답하고 그 외 질문에는 SSE로 답변을 순차 표시했습니다. 응답 중에는 중복 전송을 막았습니다.",
@@ -1177,6 +1178,12 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "tourvis-mypage-renewal",
+    "serviceCase": {
+      "name": "투어비스 마이페이지",
+      "result": "PC와 모바일 쿠폰함을 반응형 화면으로 통합",
+      "problem": "쿠폰함과 결제 화면에서 혜택 표시가 다르고 기기별로 수정이 필요했습니다.",
+      "solution": "기획·디자인과 협업해 잔여 수량과 마감 안내를 통일하고 쿠폰함을 하나의 화면으로 합쳤습니다."
+    },
     "company": "Tidesquare",
     "title": "투어비스 마이페이지 리뉴얼 — 내여행 · 쿠폰함 · 이용권",
     "summary": "예약과 사용 가능한 혜택을 확인하는 내여행·쿠폰함·이용권 화면을 개편한 프로젝트입니다.",
@@ -1498,6 +1505,17 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "hotel-room-review-improvement",
+    "spotlight": {
+      "name": "프리비아 호텔 객실 비교",
+      "preview": "/images/hotel-compare.svg",
+      "result": "PC는 나란히, 모바일은 세로 카드로 비교",
+      "problem": "객실마다 사진과 혜택 정보가 달라 빈 항목이 비교를 방해했습니다.",
+      "solution": "기획·개발·QA와 함께 누락된 항목만 숨기고, 그룹별로 최대 3개 객실을 먼저 보여 주도록 개선했습니다."
+    },
+    "detailGalleryHeading": "기기별 객실 배치 예시",
+    "detailGallery": [
+      { "src": "/images/hotel-compare.svg", "alt": "객실 비교 구성도. PC는 요금과 혜택을 나란히 배치하고 모바일은 세로로 정렬" }
+    ],
     "company": "Tidesquare",
     "title": "프리비아 호텔 상세 — 그룹 객실 · 이용후기 UX 개선",
     "summary": "호텔 상세에서 객실별 이미지·혜택·후기를 비교하는 탐색 흐름을 개선한 프로젝트입니다.",
@@ -1660,20 +1678,30 @@ export const featuredFeProjectSlugs = [
   'common-ui-design-system',
 ];
 
-export async function getFeaturedProjects(
-  type: ProjectType,
-  limit = 4,
-): Promise<ProjectItem[]> {
-  if (type === 'fe') {
-    return featuredFeProjectSlugs
-      .map(slug => feProjects.find(project => project.slug === slug))
-      .filter((project): project is FeProjectItem => Boolean(project))
-      .slice(0, limit);
-  }
-
-  const publishProjects = await getPublishProjects();
-  return publishProjects.slice(0, limit);
-}
+export const focusSelections = {
+  platform: {
+    label: '플랫폼·자동화',
+    intro: '두 브랜드의 프로모션 검수와 배포를 한 화면에 모았습니다. 페이지 초안 생성기와 Figma 이메일 제작 도구를 직접 설계해 수작업을 줄였습니다.',
+    featured: ['promotion-deployment-platform', 'ai-builder', 'figma-email-builder'],
+    more: ['daum-page-build', 'tourvis-common-rerenewal', 'common-ui-design-system'],
+    metrics: [
+      { value: '2개 브랜드', label: '검수·승인·게시 통합 관리' },
+      { value: '약 40%', label: '기획 요청부터 검토까지 시간 단축' },
+      { value: '약 15%', label: '이메일 제작 시간 단축' },
+    ],
+  },
+  commerce: {
+    label: '여행·커머스',
+    intro: '투어비스와 프리비아에서 여행 상품을 비교하고 문의하는 화면을 개발했습니다. 가입 없이 견적을 요청하고 상품 화면에서 바로 상담할 수 있게 했습니다.',
+    featured: ['package-estimate-board', 'usj-ai-chatbot-ui', 'hotel-room-review-improvement'],
+    more: ['tourvis-mypage-renewal', 'daum-page-build', 'tourvis-common-rerenewal'],
+    metrics: [
+      { value: '약 7%', label: '첫 달 견적 문의 중 비회원 비중' },
+      { value: '약 12%', label: '상담 도입 전후 같은 유형의 고객센터 문의 감소' },
+      { value: 'PC·모바일', label: '기기별 객실 요금·혜택 비교' },
+    ],
+  },
+};
 
 export async function getProjectsByType(
   type: ProjectType,

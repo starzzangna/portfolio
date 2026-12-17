@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 735 300" width="735" height="300" role="img" aria-labelledby="title">
+  <title id="title">객실 요금과 혜택을 비교하는 PC와 모바일 배치도</title>
+  <rect width="735" height="300" fill="#e8f2fb"/>
+  <g font-family="Malgun Gothic, sans-serif" fill="#174979" font-weight="700">
+    <text x="39" y="51" font-size="26">객실별 요금과 혜택 비교</text>
+    <text x="690" y="49" text-anchor="end" font-size="20">화면 구성도</text>
+    <g stroke="#4374a4" stroke-width="3" fill="#fff">
+      <rect x="40" y="77" width="380" height="167" rx="13"/>
+      <path d="M230 245v17m-49 0h98"/>
+      <rect x="490" y="73" width="188" height="195" rx="17"/>
+    </g>
+    <g fill="#dceafa"><rect x="58" y="94" width="160" height="55" rx="7"/><rect x="241" y="94" width="160" height="55" rx="7"/></g>
+    <g stroke="#95b4d1" fill="none" stroke-width="7" stroke-linecap="round">
+      <path d="M80 207h114m68 0h114m139-67h107m-107 87h107"/>
+      <path d="M513 168h142" stroke-width="2"/>
+    </g>
+    <g font-size="22" text-anchor="middle">
+      <text x="138" y="130">객실 A</text><text x="321" y="130">객실 B</text>
+      <text x="138" y="183">요금 · 혜택</text><text x="321" y="183">요금 · 혜택</text>
+      <text x="584" y="118">객실 A</text><text x="584" y="207">객실 B</text>
+    </g>
+  </g>
+</svg>

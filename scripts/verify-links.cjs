@@ -60,7 +60,9 @@ for (const url of paths) {
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
     if (!/^[/#]/.test(href) || href.startsWith('//')) continue;
-    const [pathname, anchor] = href.split('#');
+    const [address, anchor] = href.split('#');
+    const [pathname, query] = address.split('?');
+    if (query) assert.match(query, /^focus=(platform|commerce)$/);
     if (pathname) assert.ok(pathname.startsWith(prefix + '/'), href);
     const target = pathname ? pathname.slice(prefix.length).replace(/\/$/, '') || '/' : url;
     assert.ok(paths.includes(target), url + ' → ' + href);
@@ -88,8 +90,12 @@ featured.forEach((slug, index) => {
     assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), spotlight.preview)), slug + ' 이미지 누락');
   }
 });
+for (const key of ['platform', 'commerce']) {
+  assert.ok(home.includes('href="' + prefix + '/?focus=' + key + '"'));
+}
 for (const item of projects.filter(item => item.spotlight)) {
-  assert.ok(home.includes(item.spotlight.result));
+  if (featured.includes(item.slug)) assert.ok(home.includes(item.spotlight.result));
+  assert.ok(fs.readFileSync(fileFor('/projects/fe/' + item.slug), 'utf8').includes(item.spotlight.result));
   assert.ok(fs.readFileSync(fileFor('/projects/fe/' + item.slug), 'utf8').includes('href="#troubleshooting"'));
 }
 console.log('초기 HTML ' + paths.length + '개, 내부 링크 ' + checked + '개 검증 통과 (' + (prefix || '/') + ')');
