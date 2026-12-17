@@ -4,6 +4,12 @@ React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 
 
 [포트폴리오 보기](https://portfolio-haseon.vercel.app/) · [GitHub Pages에서 보기](https://starzzangna.github.io/portfolio/)
 
+## GitTrend Studio · GitHub 주간 트렌드 비교
+
+GitHub 인기 프로젝트의 도입 조건을 비교하고, 두 주의 데이터 버전과 필터·후보를 URL로 공유하는 개인 프로젝트입니다. 주간 합계는 색인에서 읽고 비교할 두 주의 상세 자료만 불러옵니다. 6주치 전체를 읽을 때보다 첫 화면에 필요한 압축 전 JSON 용량이 212,079바이트에서 49,036바이트로 76.9% 줄었습니다.
+
+[데모 실행](https://starzzangna.github.io/gittrend-studio/) · [두 도구 비교](https://starzzangna.github.io/gittrend-studio/?week=2026-12-14&v=691b0aceb439ce17&base=84223509e52c7145&pick=mksglu%2Fcontext-mode%2CRinDig%2Ficm-architect&compare=1) · [GitHub 저장소](https://github.com/starzzangna/gittrend-studio) · [측정 근거](https://github.com/starzzangna/gittrend-studio/blob/d7efb868569768fb0532a77d6808486f2b065de9/docs/verification.md)
+
 ## Relay · 실시간 배포 모니터링
 
 배포 로그가 끊겼을 때 작업 실패와 통신 지연을 구분하는 개인 프로젝트입니다. 합성 데이터를 사용하며, 데모에서 **연결 중단**과 **연결 복구**를 차례로 선택하면 실시간 연결이 끊긴 동안 새 로그를 어떻게 가져오는지 확인하실 수 있습니다.
@@ -57,7 +63,7 @@ npm run build
 node scripts/verify-links.cjs
 ```
 
-일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세, Relay 상세 페이지의 내부 링크와 섹션 이동을 검사합니다. Relay의 외부 링크 주소와 이미지 경로도 함께 확인합니다.
+일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세, GitTrend Studio와 Relay 상세 페이지의 내부 링크와 섹션 이동을 검사합니다. 두 개인 프로젝트의 외부 링크 주소와 이미지 경로도 함께 확인합니다.
 
 정적 산출물은 `out/`에 생성합니다. `.github/workflows/deploy-github-pages.yml`은 main/master push 시 빌드 후 GitHub Pages에 배포합니다. 실제 배포 결과는 GitHub Actions 실행 내역에서 확인합니다.
 

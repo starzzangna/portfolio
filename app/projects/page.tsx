@@ -17,7 +17,7 @@ const projectEntries = [
     eyebrow: '프론트엔드',
     title: 'FE 프로젝트',
     description:
-      '개인 프로젝트 Relay의 장애 복구 데모와 실무에서 맡은 서비스 개발·업무 자동화 사례를 확인할 수 있습니다.',
+      'GitTrend Studio의 데이터 조회 최적화와 Relay의 장애 복구를 데모로 확인하고, 실무에서 맡은 여행 서비스와 업무 자동화 사례를 살펴볼 수 있습니다.',
     icon: Code2,
   },
   {

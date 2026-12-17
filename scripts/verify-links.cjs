@@ -10,11 +10,35 @@ const dir = path.join(root, pages ? 'out' : '.next/server/app');
 const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html' : url + '.html');
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
-const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/relay',
+const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/relay', '/projects/gittrend-studio',
   ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
+  const detail = '/projects/gittrend-studio';
+  if (['/', '/projects/fe', detail].includes(url)) {
+    const repo = 'https://github.com/starzzangna/gittrend-studio';
+    const demo = 'https://starzzangna.github.io/gittrend-studio/';
+    const links = [repo, demo];
+    const images = ['desktop.png'];
+    if (url === detail) {
+      images.push('compare.png', 'mobile-compare.png');
+      links.push(repo + '/actions/runs/50026677954', repo + '/blob/main/tests/studio.spec.ts',
+        repo + '/blob/main/docs/architecture.md',
+        repo + '/blob/d7efb868569768fb0532a77d6808486f2b065de9/scripts/measure.ts',
+        repo + '/blob/d7efb868569768fb0532a77d6808486f2b065de9/docs/verification.md',
+        demo + '?week=2026-12-14&v=691b0aceb439ce17&base=84223509e52c7145&pick=mksglu%2Fcontext-mode%2CRinDig%2Ficm-architect&compare=1');
+    } else links.push(prefix + detail);
+    for (const text of ['76.9', '212,079 B', '49,036 B', '압축 전']) assert.ok(html.includes(text), url + ' 근거 누락 ' + text);
+    for (const link of links) {
+      assert.ok(html.includes('href="' + link.replaceAll('&', '&amp;') + '"'), url + '에서 GitTrend Studio 링크 누락 ' + link);
+    }
+    for (const file of images) {
+      const src = '/images/gittrend-studio/' + file;
+      assert.ok(html.includes('src="' + prefix + src + '"') || html.includes('url=' + encodeURIComponent(prefix + src)), src);
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src + ' 누락');
+    }
+  }
   if (['/', '/projects/fe', '/projects/relay'].includes(url)) {
     const repo = 'https://github.com/starzzangna/relay-deploy-monitor';
     const links = [repo, 'https://relay-deploy-monitor.starzzangna.chatgpt.site/'];

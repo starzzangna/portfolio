@@ -1,26 +1,14 @@
 import Image from 'next/image';
-import { ArrowRight, ExternalLink, Github } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
+import { PersonalLinks } from '@/components/personal-links';
 import { DocumentLink } from '@/components/document-link';
 import { withBasePath } from '@/lib/app-path';
 import { reduction, relay } from '@/lib/relay';
 
-export function RelayLinks() {
-  return (
-    <div className="relay-links">
-      <a href={relay.demo} target="_blank" rel="noopener noreferrer">
-        데모 실행 <ExternalLink size={16} aria-hidden="true" />
-      </a>
-      <a href={relay.github} target="_blank" rel="noopener noreferrer">
-        <Github size={17} aria-hidden="true" /> GitHub
-      </a>
-    </div>
-  );
-}
-
 export function RelayProject() {
   return (
-    <article className="relay-project" aria-labelledby="relay-title">
+    <article className="personal-project" aria-labelledby="relay-title">
       <div>
         <p className="text-sm font-semibold text-[var(--accent)]">개인 프로젝트 · 2026.12</p>
         <h2 id="relay-title" className="mt-1 text-2xl font-bold">
@@ -37,7 +25,7 @@ export function RelayProject() {
           목록 가상화 전후 {relay.normal}ms → {relay.virtual}ms · 로컬 Chrome 각 5회 중앙값
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
-          <RelayLinks />
+          <PersonalLinks project={relay} />
           <DocumentLink className="all-projects" href={relay.detail}>
             복구 설계와 성능 검증 <ArrowRight size={16} aria-hidden="true" />
           </DocumentLink>

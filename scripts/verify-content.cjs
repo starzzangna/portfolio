@@ -119,6 +119,19 @@ assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvemen
 const resume = loadTs('lib/career-resume.ts', { '@/lib/career-parse': parser });
 const entries = resume.buildResumeSourceItems(careers);
 // 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
+const { studio, savedPercent } = loadTs('lib/gittrend-studio.ts');
+assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /GitTrend Studio|76\.9%/);
+assert.equal(studio.github, 'https://github.com/starzzangna/gittrend-studio');
+assert.equal(studio.demo, 'https://starzzangna.github.io/gittrend-studio/');
+assert.equal(studio.detail, '/projects/gittrend-studio');
+assert.deepEqual([studio.archiveBytes, studio.initialBytes, savedPercent], [212079, 49036, '76.9']);
+const shared = new URL(studio.comparison);
+assert.equal(shared.origin + shared.pathname, studio.demo);
+assert.deepEqual(['week','v','base','pick','compare'].map(field => shared.searchParams.get(field)),
+  ['2026-12-14', '691b0aceb439ce17', '84223509e52c7145', 'mksglu/context-mode,RinDig/icm-architect', '1']);
+for (const image of [studio.desktop, studio.mobile, studio.comparisonImage]) {
+  assert.ok(fs.existsSync(path.join(root, 'public', image)), 'GitTrend Studio 이미지 누락 ' + image);
+}
 const { relay, reduction } = loadTs('lib/relay.ts');
 assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /Relay|90\.1%/);
 assert.equal(relay.github, 'https://github.com/starzzangna/relay-deploy-monitor');

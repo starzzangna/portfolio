@@ -4,7 +4,9 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { CareerList } from '@/components/career-list';
 import { DocumentLink } from '@/components/document-link';
 import { ProjectTabs } from '@/components/project-tabs';
+import { GitTrendProject } from '@/components/gittrend-project';
 import { RelayProject } from '@/components/relay-project';
+import { savedPercent } from '@/lib/gittrend-studio';
 import { withBasePath } from '@/lib/app-path';
 import { careers, getFeaturedProjects, profile, skillGroups } from '@/lib/site-data';
 import type { FeProjectItem, PublishProjectItem } from '@/lib/types';
@@ -26,9 +28,14 @@ export default async function HomePage() {
           </h1>
           <p className="mt-2 font-semibold tracking-wide">React · Next.js · TypeScript</p>
           <p className="mt-2 max-w-[39rem] text-[var(--muted-foreground)]">{profile.intro}</p>
-          <a className="all-projects" href="#relay">
-            개인 프로젝트 · Relay 장애 복구 데모 보기 <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          <nav aria-label="개인 프로젝트 바로가기" className="mt-1 flex flex-wrap gap-x-5">
+            <a className="all-projects" href="#gittrend-studio">
+              GitTrend Studio · 첫 화면 JSON {savedPercent}% 절감 <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a className="all-projects" href="#relay">
+              Relay · 장애 복구 데모 <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </nav>
         </div>
         <ul className="impact">
           {projects.map(({ slug, impact }) => impact && (
@@ -74,6 +81,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <div className="mt-7"><GitTrendProject /></div>
       <div id="relay" tabIndex={-1} className="mt-7">
         <RelayProject />
       </div>

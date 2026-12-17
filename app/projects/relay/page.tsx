@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 
 import { DocumentLink } from '@/components/document-link';
-import { RelayLinks } from '@/components/relay-project';
+import { PersonalLinks } from '@/components/personal-links';
 import { withBasePath } from '@/lib/app-path';
 import { reduction, relay } from '@/lib/relay';
 
@@ -28,7 +28,7 @@ const decisions = [
 
 export default function RelayPage() {
   return (
-    <article className="section-shell relay-case py-8 sm:py-12">
+    <article className="section-shell personal-case py-8 sm:py-12">
       <p className="font-semibold text-[var(--accent)]">개인 프로젝트 · 2026.12 · 1인 설계 및 개발</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{relay.title}</h1>
       <p className="mt-3 max-w-3xl">
@@ -36,7 +36,7 @@ export default function RelayPage() {
         배포의 성공·실패와 로그 연결 상태를 따로 표시해 운영자가 통신 지연을 배포 실패로 오인하지 않도록 했습니다.
       </p>
       <p className="mt-3 mb-5 text-sm font-semibold">React · TypeScript · SSE · Cloudflare Workers · D1 · Playwright</p>
-      <RelayLinks />
+      <PersonalLinks project={relay} />
 
       <section className="mt-9 grid items-center gap-7 lg:grid-cols-[1.65fr_1fr]">
         <Image src={withBasePath(relay.dashboard)} alt="배포 목록에서 한 작업의 단계와 실시간 로그를 확인하는 화면"
@@ -101,7 +101,7 @@ export default function RelayPage() {
       </section>
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
         <DocumentLink href="/projects/fe" className="all-projects">FE 프로젝트 목록</DocumentLink>
-        <RelayLinks />
+        <PersonalLinks project={relay} />
       </div>
     </article>
   );

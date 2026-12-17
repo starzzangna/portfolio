@@ -5,6 +5,7 @@ import { DocumentLink } from '@/components/document-link';
 
 import { PublishProjectTabs } from '@/components/publish-project-tabs';
 import { ProjectCard } from '@/components/project-card';
+import { GitTrendProject } from '@/components/gittrend-project';
 import { RelayProject } from '@/components/relay-project';
 import { SectionHeading } from '@/components/section-heading';
 import { Button } from '@/components/ui/button';
@@ -101,7 +102,10 @@ export default async function ProjectTypePage({
         </div>
       ) : (
         <div className="mt-8">
-          <RelayProject />
+          <div className="grid gap-6">
+            <GitTrendProject />
+            <RelayProject />
+          </div>
           <h2 className="mt-10 text-2xl font-bold">실무 프로젝트</h2>
           <div className="mt-5 grid gap-6 md:grid-cols-2">
             {projects.map((project) => (

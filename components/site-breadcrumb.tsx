@@ -16,6 +16,7 @@ const segmentLabels: Record<string, string> = {
   dadum: '다듬',
   projects: '프로젝트',
   relay: 'Relay',
+  'gittrend-studio': 'GitTrend Studio',
   fe: 'FE',
   publish: '퍼블리싱',
 };
