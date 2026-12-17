@@ -87,6 +87,18 @@ const legacy = parser.parseProjectGroup({ title: '기존 문제 해결 형식', 
 assert.equal(legacy.troubles[0].solution, '공통 배치 적용');
 assert.equal(parser.parseProjectGroup({ title: '새 경력 형식', items: ['해결 과제: 배치 충돌', '담당 업무: 공통 배치 적용', '품질 개선: 예외 보완'] }).summary.length, 3);
 const { sortProjectsByDate } = loadTs('lib/project-sort.ts');
+const services = sortProjectsByDate(featured.filter(item => !item.spotlight));
+assert.deepEqual(Array.from(services, item => item.slug), ['daum-page-build', 'tourvis-common-rerenewal', 'common-ui-design-system']);
+for (const { title, serviceCase, outcomes } of services) {
+  assert.ok(serviceCase && title.startsWith(serviceCase.name), title);
+  assert.ok(serviceCase.problem && serviceCase.solution && serviceCase.result, title);
+  for (const rate of serviceCase.result.match(/\d+%/g) ?? []) {
+    assert.ok(outcomes.some(text => text.includes(rate)), title);
+  }
+}
+assert.match(services[0].serviceCase.result, /컴포넌트 파일 수 약 60% 감소/);
+assert.match(services[1].serviceCase.result, /3개 저장소.*위젯 1개/);
+assert.match(services[2].serviceCase.result, /Storybook.*검수/);
 const dated = [
   { title: '날짜 없음', period: '' },
   { title: '먼저 시작', period: '2026.01 - 2026.06' },

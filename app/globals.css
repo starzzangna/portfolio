@@ -239,6 +239,15 @@ header nav a { font-size: 0.9rem; }
   font-size: 0.92rem;
   color: var(--muted-foreground);
 }
+.work.service-case {
+  display: flex;
+  flex-direction: column;
+}
+.service-case h3 a {
+  font-size: clamp(1.1rem, 1.55vw, 1.25rem);
+  margin: 0.65rem 0 0.35rem;
+}
+.service-case .work-result { font-size: 0.95rem; }
 .case-summary {
   border-left: 3px solid var(--accent);
   padding: 1rem 1.35rem 0.45rem;

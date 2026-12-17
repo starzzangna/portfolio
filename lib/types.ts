@@ -51,16 +51,16 @@ interface BaseProjectItem {
   image: string;
 }
 
+interface ProjectHighlight extends TroubleshootingItem {
+  name: string;
+  result: string;
+}
+
 export interface FeProjectItem extends BaseProjectItem {
   type: 'fe';
   impact?: { value: string; label: string };
-  spotlight?: {
-    name: string;
-    preview: string;
-    problem: string;
-    solution: string;
-    result: string;
-  };
+  spotlight?: ProjectHighlight & { preview: string };
+  serviceCase?: ProjectHighlight;
   caseStudy: {
     problem: string[];
     choice: string[];

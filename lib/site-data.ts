@@ -1042,6 +1042,12 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "daum-page-build",
+    "serviceCase": {
+      "name": "다음 쇼핑 제휴 랜딩",
+      "result": "관련 컴포넌트 파일 수 약 60% 감소",
+      "problem": "캠페인마다 상품 카드 코드가 중복되고, 전시 순서만 바꿔도 재배포가 필요했습니다.",
+      "solution": "상품 카드를 공통 컴포넌트로 통합하고 전시 섹션을 CMS에 연결했습니다. 운영자가 기존 템플릿에서 상품과 섹션 순서를 직접 바꿀 수 있습니다."
+    },
     "company": "Tidesquare",
     "title": "다음 쇼핑 제휴 랜딩 — CMS 템플릿 섹션 시스템",
     "summary": "운영 콘텐츠를 조합해 여행 상품을 전시하는 다음 쇼핑 제휴 전용 랜딩입니다.",
@@ -1215,6 +1221,12 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "tourvis-common-rerenewal",
+    "serviceCase": {
+      "name": "투어비스 공통 메인 · GNB 리뉴얼",
+      "result": "3개 저장소의 GNB를 위젯 1개로 통합",
+      "problem": "서비스마다 메뉴를 따로 수정해야 했고, 환경별로 CMS 응답 형식도 달랐습니다.",
+      "solution": "CMS 응답을 공통 메뉴 모델로 변환해 PC와 모바일에서 공유했습니다. 상품군에 따라 드롭다운과 다단 메뉴로 표시 방식을 나눴습니다."
+    },
     "impact": { "value": "3 → 1", "label": "공통 메뉴 위젯 통합" },
     "company": "Tidesquare",
     "title": "투어비스 공통 메인 · GNB 리뉴얼",
@@ -1278,6 +1290,12 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "common-ui-design-system",
+    "serviceCase": {
+      "name": "공통 UI 디자인 시스템 구축",
+      "result": "화면 연동 전 Storybook에서 공동 검수",
+      "problem": "상품 카드를 실제 화면에 연결해야 가격·배지·평점 조합에 빠진 항목이 있는지 확인할 수 있었습니다.",
+      "solution": "카드 입력값을 TypeScript로 정의하고 조합별 예시를 Storybook에 등록했습니다. 디자이너와 개발자가 같은 상태를 재현해 검수할 수 있습니다."
+    },
     "company": "Tidesquare",
     "title": "공통 UI 디자인 시스템 구축",
     "summary": "컬러 기준과 공통 UI를 정의하고, Storybook에서 컴포넌트의 상태·조합을 확인하도록 구축한 프로젝트입니다.",

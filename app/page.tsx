@@ -4,6 +4,7 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { CareerList } from '@/components/career-list';
 import { DocumentLink } from '@/components/document-link';
 import { ProjectTabs } from '@/components/project-tabs';
+import { sortProjectsByDate } from '@/lib/project-sort';
 import { withBasePath } from '@/lib/app-path';
 import { careers, getFeaturedProjects, profile, skillGroups } from '@/lib/site-data';
 import type { FeProjectItem, PublishProjectItem } from '@/lib/types';
@@ -71,8 +72,10 @@ export default async function HomePage() {
 
       <section className="home-section" aria-labelledby="other-work">
         <h2 id="other-work">서비스 개발과 퍼블리싱</h2>
-        <ProjectTabs feProjects={projects.filter(project => !project.spotlight)}
-          publishProjects={publishing} />
+        <ProjectTabs
+          feProjects={sortProjectsByDate(projects.filter(project => !project.spotlight))}
+          publishProjects={publishing}
+        />
       </section>
 
       <section id="careers" tabIndex={-1} className="home-section">

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 
 import { DocumentLink } from "@/components/document-link";
@@ -39,10 +40,33 @@ export function ProjectTabs({
           <DocumentLink href={moreHref}>더 보기</DocumentLink>
         </Button>
       </div>
-      <TabsContent value="fe">
-        <div className="grid gap-6 lg:grid-cols-3">
-          {feProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+      <TabsContent value="fe" className="mt-5">
+        <div className="grid gap-5 lg:grid-cols-3">
+          {feProjects.map(({ slug, title, company, period, skills, serviceCase }) => serviceCase && (
+            <article key={slug} className="work work-body service-case">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-medium text-[var(--muted-foreground)]">
+                <span>{company}</span>
+                <span className="tabular-nums">{period}</span>
+              </div>
+              <h3>
+                <DocumentLink href={`/projects/fe/${slug}`} aria-label={`${title} 상세 보기`}>
+                  {serviceCase.name}
+                  <ArrowUpRight aria-hidden="true" className="shrink-0" size={20} />
+                </DocumentLink>
+              </h3>
+              <p className="work-result"><span className="sr-only">성과 </span>{serviceCase.result}</p>
+              <dl className="my-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-3 border-t border-[var(--border)] pt-4 text-[0.92rem]">
+                <dt className="font-semibold">문제</dt>
+                <dd className="text-[var(--muted-foreground)]">{serviceCase.problem}</dd>
+                <dt className="font-semibold">해결</dt>
+                <dd>{serviceCase.solution}</dd>
+              </dl>
+              <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="사용 기술">
+                {skills.slice(0, 4).map(skill => (
+                  <li key={skill} className="rounded-md bg-[var(--surface)] px-2 py-1 text-xs text-[var(--muted-foreground)]">{skill}</li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </TabsContent>

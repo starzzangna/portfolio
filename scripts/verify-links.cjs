@@ -29,6 +29,18 @@ assert.ok(!home.includes('aria-label="Breadcrumb"'), '홈에 불필요한 경로
 for (const slug of readData('featuredFeProjectSlugs')) {
   assert.ok(home.includes('href="' + prefix + '/projects/fe/' + slug + '"'), slug);
 }
+// 홈의 성과 링크와 구분해 실제 탭에 표시되는 순서와 상세 경로를 확인한다.
+const serviceCards = [...home.matchAll(/<article\b[^>]*class="[^"]*service-case[^"]*"[^>]*>([\s\S]*?)<\/article>/g)];
+const serviceOrder = ['daum-page-build', 'tourvis-common-rerenewal', 'common-ui-design-system'];
+assert.equal(serviceCards.length, serviceOrder.length);
+serviceOrder.forEach((slug, index) => {
+  const html = serviceCards[index][1];
+  const { period, serviceCase } = projects.find(item => item.slug === slug);
+  assert.ok(html.includes('href="' + prefix + '/projects/fe/' + slug + '"'), slug);
+  for (const text of [period, serviceCase.result, serviceCase.problem, serviceCase.solution]) {
+    assert.ok(html.includes(text), slug + ' 카드 내용 누락');
+  }
+});
 for (const item of projects.filter(item => item.spotlight)) {
   assert.ok(home.includes(item.spotlight.result));
   assert.ok(fs.readFileSync(fileFor('/projects/fe/' + item.slug), 'utf8').includes('href="#troubleshooting"'));
