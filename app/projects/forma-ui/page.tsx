@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
+import { CaseOverview } from '@/components/case-overview';
 import { DocumentLink } from '@/components/document-link';
 import { PersonalLinks } from '@/components/personal-links';
 import { withBasePath } from '@/lib/app-path';
@@ -23,15 +24,19 @@ export default function FormaPage() {
       <p className="font-semibold text-[var(--accent)]">개인 프로젝트 · 2026.12 · 1인 설계 및 개발</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Forma UI · React 디자인 시스템</h1>
       <p className="mt-4 max-w-3xl">
-        예약자가 객실을 고를 때와 디자이너가 화면 크기를 고를 때, 선택지는 달라도 키보드 조작은 같아야 합니다.
-        두 화면에서 함께 쓸 React 컴포넌트 12종을 만들고 Storybook에 상태별 예시 20개를 작성했습니다.
+        숙소 예약과 시안 편집에서 같은 키보드 조작을 지원하는 React 디자인 시스템입니다.
       </p>
       <div className="my-5"><PersonalLinks project={forma} /></div>
+      <CaseOverview
+        problem="숙소 예약과 시안 편집에서 입력창을 따로 만들면 같은 오류에도 키보드 초점이 다른 곳으로 이동할 수 있었습니다."
+        decision="브랜드는 달라도 입력 오류를 고치고 요청을 다시 보내는 조작은 같아야 합니다."
+        action="색상과 모서리 모양은 CSS 변수로 바꾸고 오류 설명과 초점 처리는 React 컴포넌트에 모았습니다."
+        effect="공통 컴포넌트 12종 중 StayFlow에 8종, Canvas Studio에 9종을 적용했습니다. Storybook 예시 20건을 포함한 브라우저 테스트 33건을 통과했습니다."
+      />
       <section className="border-t pt-7">
         <h2>브랜드가 바뀌어도 같은 방식으로 조작하려면</h2>
         <p className="mt-3 max-w-4xl">
-          제품마다 컴포넌트를 복사하면 입력 오류를 알리는 방식도 따로 수정해야 합니다.
-          그래서 색상과 모서리 반경은 CSS 변수로, 입력과 초점 처리는 React와 TypeScript로 분리했습니다.
+          컴포넌트는 입력과 초점 이동을 담당합니다.
           제품은 레이블과 선택지, 제출 규칙을 정합니다. 같은 화면에서 브랜드와 라이트·다크·고대비 모드를 바꿀 수 있습니다.
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">

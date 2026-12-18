@@ -171,8 +171,9 @@ export function ProjectCard({
               </DocumentLink>
             )}
           </div>
+          {project.type === 'fe' && <p className="text-sm font-semibold text-[var(--accent)]">담당 · {project.scope}</p>}
           <p className="line-clamp-3 text-sm leading-relaxed text-[var(--muted-foreground)]">
-            {project.summary}
+            {project.type === 'fe' ? project.caseStudy.effect : project.summary}
           </p>
         </div>
 

@@ -42,7 +42,7 @@ export function ProjectTabs({
       </div>
       <TabsContent value="fe" className="mt-5">
         <div className="grid gap-5 lg:grid-cols-3">
-          {feProjects.map(({ slug, title, company, period, skills, spotlight, serviceCase = spotlight }) => serviceCase && (
+          {feProjects.map(({ slug, title, company, period, skills, scope, spotlight, serviceCase = spotlight }) => serviceCase && (
             <article key={slug} className="work work-body service-case">
               <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-medium text-[var(--muted-foreground)]">
                 <span>{company}</span>
@@ -56,6 +56,8 @@ export function ProjectTabs({
               </h3>
               <p className="work-result"><span className="sr-only">성과 </span>{serviceCase.result}</p>
               <dl className="my-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-3 border-t border-[var(--border)] pt-4 text-[0.92rem]">
+                <dt className="font-semibold">담당</dt>
+                <dd>{scope}</dd>
                 <dt className="font-semibold">문제</dt>
                 <dd className="text-[var(--muted-foreground)]">{serviceCase.problem}</dd>
                 <dt className="font-semibold">해결</dt>

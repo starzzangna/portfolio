@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
+import { CaseOverview } from '@/components/case-overview';
 import { DocumentLink } from '@/components/document-link';
 import { PersonalLinks } from '@/components/personal-links';
 import { withBasePath } from '@/lib/app-path';
@@ -20,7 +21,6 @@ export default function CanvasStudioPage() {
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Canvas Studio · 배너 편집기</h1>
           <p className="mt-4">
             여행 기획전 포스터의 문구와 사진을 바꾸고 PNG·SVG로 내려받는 도구입니다.
-            레이어를 한 번 옮기면 실행 취소도 한 번이면 되고, 두 탭에서 수정해도 양쪽 시안을 살릴 수 있도록 설계했습니다.
           </p>
           <p className="my-4 text-sm">React · TypeScript · SVG · IndexedDB · Forma UI · Playwright</p>
           <PersonalLinks project={studio} />
@@ -29,6 +29,12 @@ export default function CanvasStudioPage() {
           alt="제주 여행 포스터의 부제목을 수정하고 오른쪽 속성 패널에서 좌표를 확인하는 모습"
           sizes="(max-width: 1023px) 95vw, 580px" className="w-full rounded-xl border" />
       </header>
+      <CaseOverview
+        problem="한 번의 드래그가 여러 편집 기록으로 남을 수 있고, 두 탭에서 작업하면 늦게 저장한 시안이 먼저 저장한 내용을 덮어쓸 수 있었습니다."
+        decision="화면 갱신과 편집 확정을 분리하고, 마지막으로 읽은 버전이 달라지면 저장을 멈추기로 했습니다."
+        action="SVG에 임시 좌표를 표시하다가 포인터를 놓을 때 이력을 확정했습니다. IndexedDB에서 버전을 대조하고 충돌한 시안은 JSON으로 내보낼 수 있게 했습니다."
+        effect="Chrome에서 5회 모두 이동 이벤트 60건이 자동 저장 1회와 실행 취소 1단계로 남았습니다. 저장 충돌 후 백업 파일을 다시 열어 다른 탭의 수정 내용도 복원했습니다."
+      />
       <section className="border-t py-8">
         <h2>드래그 한 번을 편집 한 단계로 기록했습니다</h2>
         <dl className="my-5 grid grid-cols-3 divide-x rounded-xl border py-4 text-center">

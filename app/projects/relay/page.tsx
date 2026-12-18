@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
+import { CaseOverview } from '@/components/case-overview';
 import { DocumentLink } from '@/components/document-link';
 import { ArticleLink, PersonalLinks } from '@/components/personal-links';
 import { withBasePath } from '@/lib/app-path';
@@ -33,12 +34,17 @@ export default function RelayPage() {
       <p className="font-semibold text-[var(--accent)]">개인 프로젝트 · 2026.12 · 1인 설계 및 개발</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{relay.title}</h1>
       <p className="mt-3 max-w-3xl">
-        실무에서 배포 상태를 추적하며 겪은 문제를 합성 데이터로 재현했습니다.
-        배포의 성공·실패와 로그 연결 상태를 따로 표시해 운영자가 통신 지연을 배포 실패로 오인하지 않도록 했습니다.
+        실무에서 겪은 통신 지연과 로그 누락을 합성 데이터로 재현하는 모의 배포 대시보드입니다.
       </p>
       <p className="mt-3 mb-5 text-sm font-semibold">React · TypeScript · SSE · Cloudflare Workers · D1 · Playwright</p>
       <PersonalLinks project={relay} />
 
+      <CaseOverview
+        problem="로그가 늦거나 순서가 바뀌면 진행 중인 배포가 멈춘 것처럼 보이고, 긴 목록에서는 화면 갱신도 느려졌습니다."
+        decision="배포 상태와 로그 연결 상태를 분리했습니다. 검색에는 전체 이력이 필요하지만 화면에는 보이는 행만 있으면 됩니다."
+        action="연속으로 받은 마지막 순번부터 누락을 채우고 중복을 걸렀습니다. 100행을 넘으면 화면 주변의 행만 그렸습니다."
+        effect={`합성 로그 1만 건의 표시 시간이 ${relay.normal}ms에서 ${relay.virtual}ms로 ${reduction}% 줄었습니다. 로컬 Chrome에서 5회씩 측정한 중앙값이며 전송과 병합 시간은 제외했습니다.`}
+      />
       <section className="mt-9 grid items-center gap-7 lg:grid-cols-[1.65fr_1fr]">
         <Image src={withBasePath(relay.dashboard)} alt="배포 목록에서 한 작업의 단계와 실시간 로그를 확인하는 화면"
           width={1440} height={915} sizes="(max-width: 1024px) 95vw, 740px" className="w-full rounded-xl border" />

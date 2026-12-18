@@ -1,23 +1,15 @@
 import type { Metadata } from 'next';
-import { ExternalLink } from 'lucide-react';
+import { ArrowDown, ExternalLink } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
+import { CaseOverview } from '@/components/case-overview';
+import { MetricText } from '@/components/metric-text';
 import { DocumentLink } from '@/components/document-link';
 import { ProjectDetailGallery } from '@/components/project-detail-gallery';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getProjectDetail, getProjectsByType } from '@/lib/site-data';
 import type { ProjectType } from '@/lib/types';
-
-function highlightOutcomeText(text: string) {
-  const parts = text.split(/(\d+(?:\.\d+)?%|\d+(?:\.\d+)?초|\d+(?:\.\d+)?줄|\d+(?:\.\d+)?개|\d+(?:\.\d+)?시간|\d+(?:\.\d+)?건|\d+(?:\.\d+)?회)/g);
-  return parts.map((part, index) => {
-    const isHighlight = /^(?:\d+(?:\.\d+)?%|\d+(?:\.\d+)?초|\d+(?:\.\d+)?줄|\d+(?:\.\d+)?개|\d+(?:\.\d+)?시간|\d+(?:\.\d+)?건|\d+(?:\.\d+)?회)$/.test(part);
-    return isHighlight ? (
-      <span key={index} className="font-semibold text-[var(--accent)]">{part}</span>
-    ) : <span key={index}>{part}</span>;
-  });
-}
 
 function isProjectType(value: string): value is ProjectType {
   return value === 'fe' || value === 'publish';
@@ -77,164 +69,106 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const study = project.type === 'fe' ? project.caseStudy : null;
+  const highlight = project.type === 'fe' ? project.spotlight ?? project.serviceCase : null;
+
   return (
-    <section className="section-shell max-w-5xl py-8">
-      <article className="space-y-8">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)] sm:text-sm sm:tracking-[0.28em]">
-            [{project.company}]
-          </p>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight leading-[125%] sm:mt-4 sm:text-4xl sm:leading-[120%]">
-            {project.title}
-          </h1>
-          <p className="mt-3 text-[13px] leading-6 text-[var(--muted-foreground)] sm:mt-4 sm:text-base sm:leading-7">
-            {project.summary}
-          </p>
-        </div>
-
-        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
-          <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
-            <div>
-              <p className="text-xs font-semibold text-[var(--muted-foreground)] sm:text-sm">
-                개발 기간
-              </p>
-              <p className="mt-2 text-sm sm:text-base">{project.period}</p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-[var(--muted-foreground)] sm:text-sm">
-                담당 역할 · 협업
-              </p>
-              <p className="mt-2 text-sm sm:text-base">
-                {project.type === 'fe'
-                  ? project.teamSize
-                  : project.contribution}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {project.type === 'fe' && project.spotlight && (
-          <section className="case-summary">
-            <h2>{project.spotlight.result}</h2>
-            <p>{project.spotlight.problem} {project.spotlight.solution}</p>
-            <a href="#troubleshooting">기술적 문제와 해결 과정 보기 ↓</a>
-          </section>
+    <article className="section-shell work-detail py-7 sm:py-10">
+      <div className="case-heading">
+        <p className="font-semibold text-[var(--accent)]">{project.company} · {project.period}</p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-4xl">{highlight?.name ?? project.title}</h1>
+        {project.type === 'fe' ? (
+          <>
+            <dl className="case-role">
+              <div><dt>담당 범위</dt><dd>{project.scope}</dd></div>
+              <div><dt>역할·협업</dt><dd>{project.teamSize}</dd></div>
+            </dl>
+            {highlight && <p className="case-lead">{highlight.result}</p>}
+          </>
+        ) : (
+          <>
+            <p className="mt-4">{project.summary}</p>
+            {project.contribution !== 'N/A' && <p className="mt-2 font-semibold">퍼블리싱 기여도 {project.contribution}</p>}
+          </>
         )}
+      </div>
 
-        {project.type === 'fe' && project.detailGallery?.length ? (
+      {study && <CaseOverview {...study} />}
+      {project.type === 'fe' && (
+        <nav aria-label="사례 바로가기" className="flex flex-wrap gap-x-6">
+          <a className="all-projects" href="#troubleshooting">기술적 문제와 해결 과정 보기 <ArrowDown size={16} aria-hidden="true" /></a>
+          {project.detailGallery?.length ? (
+            <a className="all-projects" href="#gallery">화면 자료 보기 <ArrowDown size={16} aria-hidden="true" /></a>
+          ) : null}
+        </nav>
+      )}
+
+      {study && project.type === 'fe' && (
+        <section aria-labelledby="troubleshooting">
+          <h2 id="troubleshooting" tabIndex={-1}>기술적 문제와 해결</h2>
+          {project.troubleshooting.map(item => (
+            <div className="case-issue" key={item.problem}>
+              <h3>{item.problem}</h3>
+              <p><MetricText text={item.solution} /></p>
+            </div>
+          ))}
+          <details className="case-extra">
+            <summary>기술 선택과 이유</summary>
+            {study.choice.map((choice, i) => (
+              <div className="case-issue" key={choice}>
+                <h3>{choice}</h3>
+                <p>{study.choiceReasons[i]}</p>
+              </div>
+            ))}
+          </details>
+          <details className="case-extra">
+            <summary>세부 구현과 적용 범위</summary>
+            {study.implementation.map(line => {
+              const [label, ...body] = line.split(': ');
+              return (
+                <div key={line} className="case-issue">
+                  {body.length > 0 && <h3>{label}</h3>}
+                  <p><MetricText text={body.length ? body.join(': ') : line} /></p>
+                </div>
+              );
+            })}
+            {study.results.map(line => <p className="my-4" key={line}>{line}</p>)}
+          </details>
+        </section>
+      )}
+
+      {project.type === 'fe' && project.detailGallery?.length ? (
+        <div id="gallery" tabIndex={-1}>
           <ProjectDetailGallery
             images={project.detailGallery}
             heading={project.detailGalleryHeading}
             dialogTitle={`${project.title} — 화면 갤러리`}
           />
-        ) : null}
-
-        {(project.type === 'fe'
-          ? [
-              { title: '해결 과제', lines: project.caseStudy.problem },
-              { title: '기술 선택과 이유', lines: project.caseStudy.choice },
-              { title: '구현 과정', lines: project.caseStudy.implementation },
-              { title: '결과와 성과', lines: project.caseStudy.results },
-            ]
-          : [{ title: '프로젝트 내용', lines: [project.summary] }]
-        ).map((section, index) => (
-          <section key={section.title} aria-labelledby={`case-section-${index}`} className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7">
-            <h2 id={`case-section-${index}`} className="text-base font-semibold sm:text-lg">{section.title}</h2>
-            <div className="mt-5 space-y-4 border-t border-[var(--border)] pt-5">
-              {project.type === 'fe' && index === 3 ? (
-                <h3 className="text-sm font-semibold">구현 결과</h3>
-              ) : null}
-              {section.lines.map((line, lineIndex) => (
-                project.type === 'fe' && index === 1 ? (
-                  <dl key={line} className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 text-[13px] leading-7 sm:p-5 sm:text-sm">
-                    <div>
-                      <dt className="font-semibold text-[var(--foreground)]">선택한 방식</dt>
-                      <dd className="mt-1 text-[var(--muted-foreground)]">{line}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-[var(--foreground)]">선택 이유</dt>
-                      <dd className="mt-1 text-[var(--muted-foreground)]">{project.caseStudy.choiceReasons[lineIndex]}</dd>
-                    </div>
-                  </dl>
-                ) : (
-                  <p key={line} className="text-[13px] leading-7 text-[var(--muted-foreground)] sm:text-sm">
-                    {highlightOutcomeText(line)}
-                  </p>
-                )
-              ))}
-              {project.type === 'fe' && index === 2 && project.troubleshooting.length > 0 ? (
-                <div className="space-y-5 border-t border-[var(--border)] pt-6">
-                  <h3 id="troubleshooting" tabIndex={-1} className="text-base font-semibold">기술적 문제와 해결</h3>
-                  {project.troubleshooting.map((item, caseIndex) => (
-                    <article key={item.problem} className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5">
-                      <p className="mb-4 text-xs font-semibold text-[var(--accent)]">사례 {caseIndex + 1}</p>
-                      <dl className="space-y-4 text-[13px] leading-7 sm:text-sm">
-                        <div>
-                          <dt className="font-semibold text-[var(--foreground)]">문제 상황</dt>
-                          <dd className="mt-1 text-[var(--muted-foreground)]">{item.problem}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-semibold text-[var(--foreground)]">해결 방식</dt>
-                          <dd className="mt-1 text-[var(--muted-foreground)]">{highlightOutcomeText(item.solution)}</dd>
-                        </div>
-                      </dl>
-                    </article>
-                  ))}
-                </div>
-              ) : null}
-              {project.type === 'fe' && index === 3 ? (
-                [
-                  { title: '성과 · 개선 효과', lines: project.caseStudy.effects },
-                  { title: '배운 점', lines: project.caseStudy.learning },
-                ].filter(group => group.lines.length > 0).map(group => (
-                  <div key={group.title} className="space-y-3 border-t border-[var(--border)] pt-5">
-                    <h3 className="text-sm font-semibold">{group.title}</h3>
-                    {group.lines.map(line => (
-                      <p key={line} className="text-[13px] leading-7 text-[var(--muted-foreground)] sm:text-sm">{highlightOutcomeText(line)}</p>
-                    ))}
-                  </div>
-                ))
-              ) : null}
-            </div>
-          </section>
-        ))}
-
-        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
-          <h2 className="text-xl font-semibold sm:text-2xl">사용 기술</h2>
-          <div className="mt-5 flex flex-wrap gap-2 border-t border-[var(--border)] pt-5">
-            {project.skills.map((skill) => (
-              <Badge key={skill}>{skill}</Badge>
-            ))}
-          </div>
         </div>
+      ) : null}
 
-        {project.type === 'fe' && project.note ? (
-          <p className="text-[13px] leading-6 text-[var(--muted-foreground)] sm:text-sm sm:leading-7">
-            * {project.note}
-          </p>
-        ) : null}
-
-        <div className="flex flex-wrap justify-end gap-3">
-          <Button
-            asChild
-            variant="outline"
-            className="bg-[var(--soft-button-bg)] text-[var(--foreground)] hover:bg-[var(--soft-button-hover-bg)]"
-          >
-            <DocumentLink href={`/projects/${project.type}`}>목록으로</DocumentLink>
+      <section>
+        <h2>사용 기술</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {project.skills.map(skill => <Badge key={skill}>{skill}</Badge>)}
+        </div>
+        {project.type === 'fe' && project.note && (
+          <p className="mt-4 text-sm text-[var(--muted-foreground)]">{project.note}</p>
+        )}
+      </section>
+      <div className="flex flex-wrap justify-between gap-3 border-t pt-5">
+        <DocumentLink className="all-projects" href="/#projects">대표 실무 프로젝트로 돌아가기</DocumentLink>
+        <Button asChild variant="outline">
+          <DocumentLink href={`/projects/${project.type}`}>목록으로</DocumentLink>
+        </Button>
+        {project.type === 'publish' && project.externalUrl && (
+          <Button asChild>
+            <DocumentLink href={project.externalUrl} target="_blank" rel="noopener noreferrer">
+              원본 사이트 보기 <ExternalLink className="size-4" />
+            </DocumentLink>
           </Button>
-          {project.type === 'publish' && project.externalUrl ? (
-            <Button
-              asChild
-              className="border-[var(--cta-border)] bg-[var(--cta-bg)] !text-white hover:border-[var(--cta-hover-border)] hover:bg-[var(--cta-hover-bg)] hover:!text-white"
-            >
-              <DocumentLink href={project.externalUrl} target="_blank" rel="noopener noreferrer">
-                원본 사이트 보기
-                <ExternalLink className="size-4" />
-              </DocumentLink>
-            </Button>
-          ) : null}
-        </div>
-      </article>
-    </section>
+        )}
+      </div>
+    </article>
   );
 }

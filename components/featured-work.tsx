@@ -41,69 +41,63 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
   const impacts = featured.flatMap(({ slug, impact }) => {
     // 디자인 시스템은 설계 과정 링크로 소개하고, 인증 실적은 실제 사례로 연결한다.
     if (isPublishing && slug === 'common-ui-design-system') {
-      return [{ value: '인증 2건', label: '웹 접근성 심사 대응', href: '#accessibility' }];
+      return [{ value: '인증 2건', label: '기업·기관 사이트 마크업과 웹 접근성 심사 대응', href: '#accessibility' }];
     }
     return impact ? [{ ...impact, href: `/projects/fe/${slug}` }] : [];
   });
+  const sideProject = focus === 'platform' ? { href: canvasStudio.detail, title: 'Canvas Studio' }
+    : focus === 'commerce' ? { href: stayflow.detail, title: 'StayFlow' }
+    : isPublishing ? { href: forma.detail, title: 'Forma UI' } : null;
   const personal = focus === 'platform' ? ['relay', 'gittrend-studio'] : ['gittrend-studio', 'relay'];
 
   return (
     <div data-focus={focus}>
       <section id="profile" className="profile">
-        <div>
-          <nav className="focus-nav" aria-label="포트폴리오 분야">
-            {portfolioFocuses.map(key => (
-              <a key={key} href={withBasePath(withFocus('/', key))} aria-current={focus === key ? 'page' : undefined}>
-                {key === 'all' ? '종합' : focusSelections[key].label}
-              </a>
-            ))}
-          </nav>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.65rem]">
-            {profile.name} <span className="inline-block font-medium">{isPublishing ? '시니어 웹퍼블리셔 · UI 개발자' : profile.role}</span>
-          </h1>
-          <p className="mt-1 font-semibold text-[var(--accent)]">
+        <nav className="focus-nav" aria-label="포트폴리오 분야">
+          {portfolioFocuses.map(key => (
+            <a key={key} href={withBasePath(withFocus('/', key))} aria-current={focus === key ? 'page' : undefined}>
+              {key === 'all' ? '종합' : focusSelections[key].label}
+            </a>
+          ))}
+        </nav>
+        <div className="profile-copy">
+          <h1>{profile.name} <span>{isPublishing ? '시니어 웹퍼블리셔 · UI 개발자' : profile.role}</span></h1>
+          <p className="profile-experience">
+            <span>전체 웹 경력 12년 7개월</span>
+            <span>타이드스퀘어 개발·퍼블리싱 병행 5년 1개월 포함</span>
+          </p>
+          <h2><span>담당 범위</span>{selection?.headline ?? '여행 서비스 개발과 제작 자동화'}</h2>
+          <p>{selection?.intro ?? profile.intro}</p>
+          <p className="profile-stack">
             {isPublishing ? 'HTML · SCSS · React · Storybook' : 'React · Next.js · TypeScript'}
           </p>
-          <p className="mt-2 max-w-[39rem]">{selection?.intro ?? profile.intro}</p>
-          <p className="mt-2 text-xs sm:text-sm text-[var(--muted-foreground)]">
-            <span className="inline-block">타이드스퀘어 개발·퍼블리싱 병행 5년 1개월</span>{' · '}
-            <span className="inline-block">전체 웹 경력 12년 7개월</span>
-          </p>
-          <div className="mt-1 flex flex-wrap gap-x-5">
-            {primary?.spotlight && (
-              <DocumentLink className="all-projects" href={`/projects/fe/${primary.slug}`}>
-                {primary.spotlight.name} 설계 과정 보기
-                <ArrowRight size={16} aria-hidden="true" />
-              </DocumentLink>
-            )}
-            {focus === 'platform' && (
-              <DocumentLink className="all-projects" href={canvasStudio.detail}>
-                개인 프로젝트 · Canvas Studio 편집 이력과 복구 <ArrowRight size={16} aria-hidden="true" />
-              </DocumentLink>
-            )}
-            {focus === 'commerce' && (
-              <DocumentLink className="all-projects" href={stayflow.detail}>
-                개인 프로젝트 · StayFlow 예약 오류 해결 <ArrowRight size={16} aria-hidden="true" />
-              </DocumentLink>
-            )}
-            {isPublishing && (
-              <DocumentLink className="all-projects" href={forma.detail}>
-                개인 프로젝트 · Forma UI 접근성 검증 <ArrowRight size={16} aria-hidden="true" />
-              </DocumentLink>
-            )}
-          </div>
         </div>
-        <ul className="impact" aria-label="주요 실무 성과">
-          {impacts.map(({ href, value, label }) => (
-            <li key={href}>
-              <DocumentLink href={href}>
-                <strong>{value}</strong>
-                <span>{label}</span>
-                <ArrowUpRight aria-hidden="true" size={17} />
-              </DocumentLink>
-            </li>
-          ))}
-        </ul>
+        <div className="impact">
+          <h2 id="impact-title">주요 실무 성과</h2>
+          <ul aria-labelledby="impact-title">
+            {impacts.map(({ href, value, label }) => (
+              <li key={href}>
+                <DocumentLink href={href}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                  <ArrowUpRight aria-hidden="true" size={17} />
+                </DocumentLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="profile-links">
+          {primary?.spotlight && (
+            <DocumentLink className="all-projects" href={`/projects/fe/${primary.slug}`}>
+              {primary.spotlight.name} 설계 과정 보기 <ArrowRight size={16} aria-hidden="true" />
+            </DocumentLink>
+          )}
+          {sideProject && (
+            <DocumentLink className="all-projects" href={sideProject.href}>
+              개인 프로젝트 · {sideProject.title} <ArrowRight size={16} aria-hidden="true" />
+            </DocumentLink>
+          )}
+        </div>
       </section>
 
       <section id="projects" aria-labelledby="selected-work" tabIndex={-1}>
@@ -114,7 +108,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
           </DocumentLink>
         </div>
         <div className="work-grid">
-          {featured.map(({ slug, spotlight, period }) => spotlight && (
+          {featured.map(({ slug, spotlight, period, scope }) => spotlight && (
             <article key={slug} className="work">
               <div className="work-preview">
                 <Image src={withBasePath(spotlight.preview)} alt="" fill
@@ -122,15 +116,16 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
                   className={spotlight.preview.endsWith('.svg') ? 'object-contain' : 'object-cover object-top'} />
               </div>
               <div className="work-body">
-                <p className="text-xs tabular-nums text-[var(--muted-foreground)]">{period}</p>
+                <p className="text-xs tabular-nums text-[var(--muted-foreground)]">타이드스퀘어 · {period}</p>
                 <h3>
                   <DocumentLink href={`/projects/fe/${slug}`}>
                     {spotlight.name}
                     <ArrowUpRight aria-hidden="true" size={21} />
                   </DocumentLink>
                 </h3>
-                <p className="work-result">{spotlight.result}</p>
-                <p>{spotlight.problem} {spotlight.solution}</p>
+                <p className="work-result"><span className="sr-only">성과 </span>{spotlight.result}</p>
+                <p className="work-scope"><strong>담당</strong> {scope}</p>
+                <p className="work-story">{spotlight.problem} {spotlight.solution}</p>
               </div>
             </article>
           ))}

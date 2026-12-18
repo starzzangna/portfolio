@@ -20,7 +20,7 @@ const segmentLabels: Record<string, string> = {
   stayflow: 'StayFlow',
   'forma-ui': 'Forma UI',
   'gittrend-studio': 'GitTrend Studio',
-  fe: 'FE',
+  fe: '프론트엔드',
   publish: '퍼블리싱',
 };
 
@@ -37,13 +37,16 @@ export function SiteBreadcrumb() {
   }
 
   const segments = appPath.split('/').filter(Boolean);
+  const detailLabel = segments[0] === 'projects' && segments.length === 3
+    ? { fe: '실무 사례', publish: '작업 상세' }[segments[1]]
+    : undefined;
   const items = segments.map((segment, index) => {
     const href = `/${segments.slice(0, index + 1).join('/')}`;
     const isLast = index === segments.length - 1;
 
     return {
       href,
-      label: formatSegment(segment),
+      label: isLast && detailLabel ? detailLabel : formatSegment(segment),
       isLast,
     };
   });
@@ -54,8 +57,8 @@ export function SiteBreadcrumb() {
         aria-label="Breadcrumb"
         className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] px-4 py-3 shadow-[0_12px_24px_rgba(36,48,68,0.04)]"
       >
-        <ol className="flex flex-wrap items-center gap-2 text-sm">
-          <li className="flex items-center gap-2">
+        <ol className="flex flex-wrap items-center gap-1 text-xs sm:gap-2 sm:text-sm">
+          <li className="flex items-center gap-1 sm:gap-2">
             <DocumentLink
               href="/"
               className="inline-flex items-center gap-2 text-[var(--muted-foreground)] transition hover:text-[var(--foreground)]"
@@ -65,10 +68,10 @@ export function SiteBreadcrumb() {
             </DocumentLink>
           </li>
           {items.map((item) => (
-            <li key={item.href} className="flex items-center gap-2">
+            <li key={item.href} className="flex items-center gap-1 sm:gap-2">
               <ChevronRight className="size-4 text-[var(--border)]" />
               {item.isLast ? (
-                <span className="font-medium text-[var(--foreground)]">{item.label}</span>
+                <span aria-current="page" className="font-medium text-[var(--foreground)]">{item.label}</span>
               ) : (
                 <DocumentLink
                   href={item.href}

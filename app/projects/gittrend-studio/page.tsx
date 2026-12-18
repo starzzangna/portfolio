@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 
+import { CaseOverview } from '@/components/case-overview';
 import { DocumentLink } from '@/components/document-link';
 import { ArticleLink, PersonalLinks } from '@/components/personal-links';
 import { withBasePath } from '@/lib/app-path';
@@ -39,7 +40,6 @@ export default function GitTrendPage() {
       <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{studio.title}</h1>
       <p className="mt-3 max-w-3xl">
         GitHub 인기 목록에서 고른 개발 도구 2~3개의 입출력과 도입 조건을 공식 문서와 함께 비교하는 서비스입니다.
-        GitHub Trend Journal에 최신 보고서만 남아 지난주와 비교하기 어렵고, 공유한 뒤에는 원본이 바뀔 수 있다는 문제를 해결했습니다.
       </p>
       <p className="mt-3 mb-5 text-sm font-semibold">React · TypeScript · Vite · Node.js · GitHub Actions · Playwright</p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -48,6 +48,12 @@ export default function GitTrendPage() {
           두 도구 비교 예시 <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
+      <CaseOverview
+        problem="첫 화면에서 6주치 상세 문서를 모두 읽었고, 주간 보고서가 수정되면 공유한 비교표의 내용도 달라질 수 있었습니다."
+        decision="추이 차트에는 주간 합계만 필요합니다. 비교에 사용한 두 주는 각각 정확한 버전을 보관해야 합니다."
+        action="합계는 색인에 넣고 선택한 주와 직전 주의 상세 파일만 요청했습니다. 버전과 필터를 URL에 담고 주간 수집과 배포를 자동화했습니다."
+        effect={`6주 60건 기준으로 첫 화면의 압축 전 JSON 조회량을 ${bytes(studio.archiveBytes)} B에서 ${bytes(studio.initialBytes)} B로 ${savedPercent}% 줄였습니다. 공유 주소로 당시 비교표를 다시 열 수 있습니다.`}
+      />
       <section className="mt-9 grid items-center gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
         <Image src={withBasePath(studio.desktop)} width={1440} height={960}
           sizes="(max-width: 1024px) 94vw, 620px" className="w-full rounded-xl border"

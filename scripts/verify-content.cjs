@@ -15,13 +15,16 @@ assert.equal(new Set(projects.map(project => project.slug)).size, projects.lengt
 for (const project of projects) {
   const group = careers[0].responsibilities.find(item => item.title === project.title);
   assert.ok(group, `경력 연결 누락: ${project.slug}`);
-  for (const field of ['problem', 'choice', 'implementation', 'results']) {
-    assert.ok(project.caseStudy[field].length > 0, `4단계 누락: ${project.slug}/${field}`);
+  assert.ok(project.scope.trim(), '담당 범위 누락 ' + project.slug);
+  const overview = ['problem', 'decision', 'action', 'effect'].map(field => project.caseStudy[field]);
+  assert.ok(overview.every(text => typeof text === 'string' && text.trim()), '4단계 요약 누락 ' + project.slug);
+  assert.equal(new Set(overview).size, 4, '같은 문장을 다른 단계에 재사용 ' + project.slug);
+  for (const field of ['choice', 'implementation', 'results']) {
+    assert.ok(project.caseStudy[field].length > 0, '세부 기술 근거 누락 ' + project.slug);
   }
   assert.equal(project.caseStudy.choiceReasons.length, project.caseStudy.choice.length, `선택 이유 연결 누락: ${project.slug}`);
   assert.ok(project.caseStudy.choiceReasons.every(reason => reason.trim()), `빈 선택 이유: ${project.slug}`);
-  if (project.outcomes.length > 0) assert.ok(project.caseStudy.effects.length > 0, `상세 개선 효과 누락: ${project.slug}`);
-  project.caseStudy.effects.forEach(effect => assert.ok(!project.caseStudy.results.includes(effect), `결과·효과의 동일 문장 반복: ${project.slug}`));
+  assert.ok(!project.caseStudy.results.includes(project.caseStudy.effect), '결과·효과의 동일 문장 반복 ' + project.slug);
   if (project.slug !== 'common-ui-design-system') {
     assert.ok(project.caseStudy.implementation.length >= 2, `상세 구현 보강 누락: ${project.slug}`);
     assert.ok(project.troubleshooting.length > 0, `문제 해결 사례 누락: ${project.slug}`);
@@ -45,7 +48,7 @@ for (const project of projects) {
 const deployment = projects.find(project => project.slug === 'promotion-deployment-platform');
 const logDetails = deployment.troubleshooting.map(item => item.solution).join(' ');
 for (const term of ['SSE', '12초', '1초', '증분', '중복', 'ID']) assert.ok(logDetails.includes(term), `로그 보완 동작 누락: ${term}`);
-assert.ok(!/12초|1초|증분 조회|중복 제거/.test(deployment.caseStudy.implementation.join(' ')), '로그 복구 절차는 문제 해결 사례에서만 설명해야 합니다.');
+assert.ok(!/12초|1초|증분 조회|중복 제거/.test(deployment.caseStudy.implementation.join(' ')), '세부 구현 목록에 로그 복구 요약을 반복하지 않습니다.');
 assert.equal(fs.readFileSync(path.join(root, 'docs/resume-v2.md'), 'utf8').replace(/\r\n/g, '\n'), resumeMarkdown(careers), '이력서 파일을 다시 생성해야 합니다.');
 // 실제 웹 이력서 변환 경로가 4단계와 성과를 누락하지 않는지 검증한다.
 function loadTs(relative, imports = {}) {
@@ -62,7 +65,9 @@ const featured = Array.from(featuredSlugs, slug => projects.find(item => item.sl
 const highlights = featured.slice(0, 3);
 assert.deepEqual(highlights.map(item => item.slug), ['promotion-deployment-platform', 'ai-builder', 'hotel-room-review-improvement']);
 assert.deepEqual(highlights.map(item => item.impact.value), ['2개 브랜드', '빌드 검증', '객실 비교']);
-assert.match(highlights[0].body.join(' '), /두 브랜드/);
+assert.match(highlights[0].caseStudy.effect, /투어비스와 프리비아/);
+assert.match(highlights[0].caseStudy.action, /12초.*1초.*중복/);
+assert.match(highlights[2].caseStudy.decision, /요금.*그룹만 제외/);
 assert.match(highlights[1].spotlight.solution, /생성과 반영.*빌드 검증/);
 assert.match(highlights[2].spotlight.solution, /누락된 항목.*3개 객실/);
 assert.doesNotMatch(JSON.stringify([projects, careers]), /재정 여건|전담 디자이너|프론트엔드 매니저/);
@@ -102,7 +107,8 @@ for (const search of ['', '?focus=', '?focus=unknown', '?focus=platform&focus=co
   assert.equal(readFocus(search), 'all');
 }
 for (const key of Object.keys(expectedFeatured)) {
-  const { featured, more } = selections[key];
+  const { featured, more, headline, intro } = selections[key];
+  assert.ok(headline && intro && !/개인 프로젝트|%/.test(intro), '실무 소개 누락 또는 실험 수치 혼입 ' + key);
   assert.equal(readFocus('?via=resume&focus=' + key), key);
   assert.equal(withFocus('/#projects', key), '/?focus=' + key + '#projects');
   assert.equal(withFocus('/projects/fe', key), '/projects/fe?focus=' + key);

@@ -15,6 +15,19 @@ const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
+  if (url.startsWith('/projects/') && !['/projects/fe', '/projects/publish'].includes(url)) {
+    const overview = html.match(/<dl class="case-overview"[^>]*>([\s\S]*?)<\/dl>/)?.[1];
+    assert.ok(overview, '문제 해결 과정 누락 ' + url);
+    assert.deepEqual([...overview.matchAll(/<dt>(.*?)<\/dt>/g)].map(x => x[1]), ['문제','판단','구현','성과'], url);
+    const project = projects.find(p => '/projects/fe/' + p.slug === url);
+    if (project) {
+      assert.ok(html.includes(project.scope) && html.includes(project.teamSize), '담당·협업 누락 ' + url);
+      const content = overview.replace(/<[^>]+>/g, '');
+      for (const key of ['problem','decision','action','effect']) assert.ok(content.includes(project.caseStudy[key]), url + ' ' + key);
+      assert.ok(html.includes('<summary>기술 선택과 이유</summary>') && html.includes('href="#troubleshooting"'), url);
+      if (project.detailGallery?.length) assert.ok(html.includes('href="#gallery"'), url);
+    }
+  }
   if (url === '/' || url === '/projects/fe') {
     const work = html.lastIndexOf('href="' + prefix + '/projects/fe/');
     const personal = html.indexOf('class="personal-project"');
@@ -148,11 +161,11 @@ const featured = readData('featuredFeProjectSlugs');
 assert.equal(cards.length, featured.length);
 featured.forEach((slug, index) => {
   const [, classes, html] = cards[index];
-  const { period, serviceCase, spotlight } = projects.find(item => item.slug === slug);
+  const { period, serviceCase, spotlight, scope } = projects.find(item => item.slug === slug);
   const summary = index < 3 ? spotlight : serviceCase ?? spotlight;
   assert.equal(classes.includes('service-case'), index >= 3, slug);
   assert.ok(html.includes('href="' + prefix + '/projects/fe/' + slug + '"'), slug);
-  for (const text of [period, summary.name, summary.result, summary.problem, summary.solution]) {
+  for (const text of [period, scope, summary.name, summary.result, summary.problem, summary.solution]) {
     assert.ok(html.includes(text), slug + ' 카드 내용 누락');
   }
   if (index < 3) {

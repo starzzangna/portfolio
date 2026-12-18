@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
+import { CaseOverview } from '@/components/case-overview';
 import { DocumentLink } from '@/components/document-link';
 import { PersonalLinks } from '@/components/personal-links';
 import { withBasePath } from '@/lib/app-path';
@@ -36,25 +37,19 @@ export default function StayFlowPage() {
           alt="지역과 숙박 일정, 인원을 선택하고 객실별 평균 요금과 전체 요금을 확인하는 검색 결과"
           sizes="(max-width: 1023px) 95vw, 580px" className="w-full rounded-xl border" />
       </header>
+      <CaseOverview
+        problem="같은 브라우저의 두 탭에서 마지막 객실을 동시에 신청하자 양쪽 모두 예약 완료를 표시했습니다."
+        decision="잠금을 얻은 뒤에도 최신 재고를 읽는다는 보장이 없어 재고 확인과 예약 저장을 한 번에 처리하기로 했습니다."
+        action="IndexedDB 트랜잭션에서 잔여 수량을 계산하고 예약을 저장했습니다. 응답이 사라지면 같은 요청 번호의 결과만 조회합니다."
+        effect="로컬 Chrome에서 동시 예약을 10회 반복해 매번 한 탭만 확정되고 다른 탭은 품절로 표시되는 것을 확인했습니다. 실제 결제나 외부 숙소 연동은 없습니다."
+      />
       <section className="border-t py-8">
-        <h2>남은 객실은 하나인데 두 탭 모두 예약 완료를 표시했습니다</h2>
-        <div className="mt-4 grid gap-5 md:grid-cols-3">
-          <div>
-            <h3 className="font-bold">발견 · 두 탭에서 동시 확정</h3>
-            <p className="mt-2">GitHub Actions의 Chromium 테스트에서 두 탭이 같은 날짜의 마지막 패밀리 스위트를 동시에 요청했습니다.
-              Web Locks로 localStorage 접근 순서를 정했지만 양쪽 모두 예약 완료를 표시했습니다.</p>
-          </div>
-          <div>
-            <h3 className="font-bold">수정 · 한 번에 재고 확인과 저장</h3>
-            <p className="mt-2">잠금을 얻으면 최신 내역을 읽을 수 있다는 가정을 없앴습니다.
-              IndexedDB의 한 트랜잭션에서 날짜별 잔여 수량을 다시 계산하고 예약을 저장한 뒤, 트랜잭션이 완료돼야 성공을 표시했습니다.</p>
-          </div>
-          <div>
-            <h3 className="font-bold text-[var(--accent)]">재검증 · 10회 모두 한 건만 확정</h3>
-            <p className="mt-2">로컬 Chrome에서 같은 상황을 10회 반복했습니다. 매번 한 탭은 확정, 다른 탭은 품절이었고
-              내역은 한 건이었습니다. 취소 후 같은 객실을 다시 선택할 수 있었습니다.</p>
-          </div>
-        </div>
+        <h2>동시 예약 오류를 재현한 조건</h2>
+        <p className="mt-3 max-w-4xl">
+          GitHub Actions의 Chromium 테스트에서 두 탭이 같은 날짜의 마지막 패밀리 스위트를 요청했습니다.
+          Web Locks로 localStorage 접근 순서를 정한 상태에서도 중복 확정이 발생했습니다.
+          수정 후에는 두 탭의 완료 표시와 저장된 예약 건수를 대조하고, 취소 후 같은 객실을 다시 선택할 수 있는지도 확인했습니다.
+        </p>
         <div className="mt-3 flex flex-wrap gap-x-6">
           <a className="all-projects" href={stayflow.fix}>수정 커밋</a>
           <a className="all-projects" href={stayflow.tests}>동시 예약 테스트 코드</a>
