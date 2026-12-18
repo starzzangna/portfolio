@@ -10,10 +10,13 @@ React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 
 | --- | --- | --- | --- |
 | 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, TideBuilder | Relay |
 | 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 프리비아 호텔 객실 비교, 맞춤여행 견적, USJ 상담 | GitTrend Studio |
+| 퍼블리싱·UI | [C형](https://portfolio-haseon.vercel.app/?focus=publishing) | 공통 UI 디자인 시스템, 투어비스 공통 메뉴, TideBuilder | GitTrend Studio |
+
+C형은 웹 접근성 인증을 받은 두 사이트와 배포 관리자의 키보드 탐색 개선을 구분해 소개합니다. 첫 화면에서 인증 성과를 선택하면 해당 사례로 이동합니다. 상품 카드와 공통 메뉴 그림은 구현 내용을 설명하기 위한 예시와 구조도입니다. C형 이력서의 개별 프로젝트 링크에도 `?focus=publishing`을 붙여 상세 페이지에서 C형 홈으로 돌아올 수 있습니다.
 
 홈 상단의 설계 과정 링크는 각 분야의 첫 번째 실무 프로젝트로 연결됩니다. 홈과 FE 목록은 실무 사례를 먼저 보여 주며, 개인 프로젝트에는 데모와 기술 글을 함께 제공합니다. 상단에서 분야를 전환할 수 있습니다. 주소의 `focus` 값은 홈, 프로젝트 목록, 상세 화면 사이를 이동할 때 유지됩니다. 별도 설정이 없거나 값이 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
 
-GitHub Pages 정적 배포와 기존 상세 주소를 함께 지원하기 위해 브라우저에서 URL을 읽습니다. 초기 HTML은 종합 화면이며 자바스크립트 실행 후 선택한 분야를 반영합니다. 이전 방문의 선택이 다른 이력서에 영향을 주지 않도록 쿠키나 로컬 저장소에는 저장하지 않습니다. 로컬에서는 `/?focus=platform`과 `/?focus=commerce`를 각각 열고 대표 카드, 상세 페이지의 홈 링크, 새로고침과 뒤로 가기를 확인합니다.
+GitHub Pages 정적 배포와 기존 상세 주소를 함께 지원하기 위해 브라우저에서 URL을 읽습니다. 초기 HTML은 종합 화면이며 자바스크립트 실행 후 선택한 분야를 반영합니다. 이전 방문의 선택이 다른 이력서에 영향을 주지 않도록 쿠키나 로컬 저장소에는 저장하지 않습니다. 로컬에서는 `/?focus=platform`, `/?focus=commerce`, `/?focus=publishing`을 각각 열고 대표 카드, 상세 페이지의 홈 링크, 새로고침과 뒤로 가기를 확인합니다.
 
 ## GitTrend Studio · GitHub 주간 트렌드 비교
 

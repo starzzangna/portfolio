@@ -1,9 +1,10 @@
-export type PortfolioFocus = 'all' | 'platform' | 'commerce';
+export const portfolioFocuses = ['all', 'platform', 'commerce', 'publishing'] as const;
+export type PortfolioFocus = typeof portfolioFocuses[number];
 
 export function readFocus(search: string): PortfolioFocus {
   const values = new URLSearchParams(search).getAll('focus');
-  const value = values[0];
-  return values.length === 1 && (value === 'platform' || value === 'commerce') ? value : 'all';
+  if (values.length !== 1) return 'all';
+  return portfolioFocuses.find(key => key === values[0]) ?? 'all';
 }
 
 // 사이트 내부 문서에만 분야를 전달한다. 해시, 외부 데모, 파일 URL은 변경하지 않는다.

@@ -9,7 +9,7 @@ import { usePortfolioFocus } from '@/components/portfolio-focus';
 import { ProjectTabs } from '@/components/project-tabs';
 import { RelayProject } from '@/components/relay-project';
 import { withBasePath } from '@/lib/app-path';
-import { withFocus } from '@/lib/portfolio-focus';
+import { portfolioFocuses, withFocus } from '@/lib/portfolio-focus';
 import { featuredFeProjectSlugs, feProjects, focusSelections, profile } from '@/lib/site-data';
 import type { FeProjectItem, PublishProjectItem } from '@/lib/types';
 
@@ -21,6 +21,14 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
     .filter((item): item is FeProjectItem => !!item);
   const featured = projects.slice(0, 3);
   const primary = featured[0];
+  const isPublishing = focus === 'publishing';
+  const impacts = featured.flatMap(({ slug, impact }) => {
+    // 디자인 시스템은 설계 과정 링크로 소개하고, 인증 실적은 실제 사례로 연결한다.
+    if (isPublishing && slug === 'common-ui-design-system') {
+      return [{ value: '인증 2건', label: '웹 접근성 심사 대응', href: '#accessibility' }];
+    }
+    return impact ? [{ ...impact, href: `/projects/fe/${slug}` }] : [];
+  });
   const personal = focus === 'platform' ? ['relay', 'gittrend-studio'] : ['gittrend-studio', 'relay'];
 
   return (
@@ -28,16 +36,18 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
       <section id="profile" className="profile">
         <div>
           <nav className="focus-nav" aria-label="포트폴리오 분야">
-            {(['all', 'platform', 'commerce'] as const).map(key => (
+            {portfolioFocuses.map(key => (
               <a key={key} href={withBasePath(withFocus('/', key))} aria-current={focus === key ? 'page' : undefined}>
                 {key === 'all' ? '종합' : focusSelections[key].label}
               </a>
             ))}
           </nav>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.65rem]">
-            {profile.name} <span className="inline-block font-medium">{profile.role}</span>
+            {profile.name} <span className="inline-block font-medium">{isPublishing ? '시니어 웹퍼블리셔 · UI 개발자' : profile.role}</span>
           </h1>
-          <p className="mt-1 font-semibold text-[var(--accent)]">React · Next.js · TypeScript</p>
+          <p className="mt-1 font-semibold text-[var(--accent)]">
+            {isPublishing ? 'HTML · SCSS · React · Storybook' : 'React · Next.js · TypeScript'}
+          </p>
           <p className="mt-2 max-w-[39rem]">{selection?.intro ?? profile.intro}</p>
           <p className="mt-2 text-xs sm:text-sm text-[var(--muted-foreground)]">
             <span className="inline-block">타이드스퀘어 개발·퍼블리싱 병행 5년 1개월</span>{' · '}
@@ -51,11 +61,11 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
           )}
         </div>
         <ul className="impact" aria-label="주요 실무 성과">
-          {featured.map(({ slug, impact }) => impact && (
-            <li key={slug}>
-              <DocumentLink href={`/projects/fe/${slug}`}>
-                <strong>{impact.value}</strong>
-                <span>{impact.label}</span>
+          {impacts.map(({ href, value, label }) => (
+            <li key={href}>
+              <DocumentLink href={href}>
+                <strong>{value}</strong>
+                <span>{label}</span>
                 <ArrowUpRight aria-hidden="true" size={17} />
               </DocumentLink>
             </li>
@@ -93,6 +103,24 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
           ))}
         </div>
       </section>
+
+      {isPublishing && (
+        <section id="accessibility" tabIndex={-1} aria-labelledby="accessibility-title" className="home-section scroll-mt-24">
+          <h2 id="accessibility-title">웹 접근성 실무 사례</h2>
+          <div className="grid gap-6 border-y py-6 md:grid-cols-2">
+            <div>
+              <h3 className="mb-2 font-bold">비엔피이십일 · 웹 접근성 인증 2건</h3>
+              <p>현대자동차그룹 글로벌 경영연구소와 KISDI 방송뉴미디어 통계정보시스템의 마크업을 담당하고 심사 요구사항을 반영해 두 사이트 모두 웹 접근성 인증 마크를 받았습니다.</p>
+              <DocumentLink href="/projects/publish" className="all-projects">퍼블리싱 작업 모아 보기 <ArrowRight size={16} aria-hidden="true" /></DocumentLink>
+            </div>
+            <div>
+              <h3 className="mb-2 font-bold">타이드스퀘어 · 배포 관리자 키보드 탐색</h3>
+              <p>PC에서는 표로, 모바일에서는 카드로 배포 목록을 구성했습니다. 키보드로 작업 버튼을 찾을 수 있도록 포커스를 표시하고 사용자의 동작 줄이기 설정을 반영했습니다.</p>
+              <DocumentLink href="/projects/fe/promotion-deployment-platform" className="all-projects">배포 관리자 구현 과정 보기 <ArrowRight size={16} aria-hidden="true" /></DocumentLink>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="home-section" aria-labelledby="other-work">
         <h2 id="other-work">서비스 개발과 퍼블리싱</h2>

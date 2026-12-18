@@ -90,12 +90,18 @@ for (const { title, spotlight, serviceCase = spotlight, outcomes } of services) 
   }
 }
 assert.match(services[0].spotlight.result, /상품 화면.*티켓 조건/);
-const { readFocus, withFocus } = loadTs('lib/portfolio-focus.ts');
+const { portfolioFocuses, readFocus, withFocus } = loadTs('lib/portfolio-focus.ts');
 const selections = readData('focusSelections');
-for (const search of ['', '?focus=', '?focus=unknown', '?focus=platform&focus=commerce', '?focus=constructor']) {
+const expectedFeatured = {
+  platform: ['promotion-deployment-platform', 'ai-builder', 'figma-email-builder'],
+  commerce: ['hotel-room-review-improvement', 'package-estimate-board', 'usj-ai-chatbot-ui'],
+  publishing: ['common-ui-design-system', 'tourvis-common-rerenewal', 'figma-email-builder'],
+};
+assert.deepEqual(Array.from(portfolioFocuses), ['all', ...Object.keys(expectedFeatured)]);
+for (const search of ['', '?focus=', '?focus=unknown', '?focus=platform&focus=commerce', '?focus=publishing&focus=publishing', '?focus=constructor']) {
   assert.equal(readFocus(search), 'all');
 }
-for (const key of ['platform', 'commerce']) {
+for (const key of Object.keys(expectedFeatured)) {
   const { featured, more } = selections[key];
   assert.equal(readFocus('?via=resume&focus=' + key), key);
   assert.equal(withFocus('/#projects', key), '/?focus=' + key + '#projects');
@@ -103,9 +109,7 @@ for (const key of ['platform', 'commerce']) {
   for (const path of ['#relay', '/images/test.png', '//host/projects', 'https://example.com/?q=1', '/?focus=platform']) {
     assert.equal(withFocus(path, key), path);
   }
-  assert.deepEqual(Array.from(featured), key === 'platform'
-    ? ['promotion-deployment-platform', 'ai-builder', 'figma-email-builder']
-    : ['hotel-room-review-improvement', 'package-estimate-board', 'usj-ai-chatbot-ui']);
+  assert.deepEqual(Array.from(featured), expectedFeatured[key]);
   assert.equal(new Set([...featured, ...more]).size, 6);
   featured.forEach((slug) => {
     const p = projects.find(item => item.slug === slug);
@@ -120,8 +124,8 @@ for (const key of ['platform', 'commerce']) {
 }
 assert.match(services[1].spotlight.result, /4단계에서 3단계/);
 assert.match(projects.find(item => item.slug === 'daum-page-build').serviceCase.result, /재배포 없이 상품 구성 변경/);
-assert.match(projects.find(item => item.slug === 'tourvis-common-rerenewal').serviceCase.result, /3개 저장소.*위젯 1개/);
-assert.match(services[2].serviceCase.result, /Storybook.*검수/);
+assert.match(projects.find(item => item.slug === 'tourvis-common-rerenewal').spotlight.result, /3개 저장소.*위젯 1개/);
+assert.match(services[2].spotlight.result, /Storybook.*검수/);
 assert.match(services[1].outcomes.join(' '), /기획·디자인·개발·검수.*기획·디자인·검수/);
 assert.match(projects.find(item => item.slug === 'package-estimate-board').spotlight.result, /가입 없이.*답변 조회/);
 const dated = [

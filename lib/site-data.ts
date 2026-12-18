@@ -1248,7 +1248,13 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "tourvis-common-rerenewal",
-    "serviceCase": {
+    "impact": { "value": "위젯 1개", "label": "저장소 3곳의 메뉴 통합" },
+    "detailGalleryHeading": "공통 내비게이션 구조도",
+    "detailGallery": [
+      { "src": "/images/shared-navigation.svg", "alt": "세 저장소에서 따로 관리하던 메뉴를 공통 위젯 하나로 합치고 PC와 모바일에서 공유한 구조" }
+    ],
+    "spotlight": {
+      "preview": "/images/shared-navigation.svg",
       "name": "투어비스 공통 메인 · GNB 리뉴얼",
       "result": "3개 저장소의 GNB를 위젯 1개로 통합",
       "problem": "서비스마다 메뉴를 따로 수정해야 했고, 환경별로 CMS 응답 형식도 달랐습니다.",
@@ -1316,11 +1322,17 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "common-ui-design-system",
-    "serviceCase": {
-      "name": "공통 UI 디자인 시스템 구축",
+    "impact": { "value": "Storybook", "label": "디자인·개발 공동 검수" },
+    "detailGalleryHeading": "상품 카드 조합 예시",
+    "detailGallery": [
+      { "src": "/images/ui-states.svg", "alt": "같은 숙소 카드에 가격만 표시한 상태와 배지·평점까지 표시한 상태를 비교하는 예시" }
+    ],
+    "spotlight": {
+      "preview": "/images/ui-states.svg",
+      "name": "공통 UI 디자인 시스템",
       "result": "화면 연동 전 Storybook에서 공동 검수",
-      "problem": "상품 카드를 실제 화면에 연결해야 가격·배지·평점 조합에 빠진 항목이 있는지 확인할 수 있었습니다.",
-      "solution": "카드 입력값을 TypeScript로 정의하고 조합별 예시를 Storybook에 등록했습니다. 디자이너와 개발자가 같은 상태를 재현해 검수할 수 있습니다."
+      "problem": "상품 카드를 화면에 연결한 뒤에야 가격·배지·평점 조합의 누락을 확인할 수 있었습니다.",
+      "solution": "React 카드의 입력값을 TypeScript로 정의하고 조합별 예시를 Storybook에 등록해 디자이너와 함께 검수했습니다."
     },
     "company": "Tidesquare",
     "title": "공통 UI 디자인 시스템 구축",
@@ -1446,6 +1458,12 @@ export const feProjects: FeProjectItem[] = [
   {
     "type": "fe",
     "slug": "publishing-team-gulp-automation",
+    "serviceCase": {
+      "name": "투어비스 Publish — Gulp 빌드 환경 도입",
+      "result": "호텔·항공·패키지의 공통 마크업과 빌드 절차 통일",
+      "problem": "헤더와 푸터를 서비스마다 복사하다 보니 수정 사항을 빠뜨리기 쉬웠습니다.",
+      "solution": "공통 HTML을 한 곳에서 관리하고 Gulp로 조합했습니다. 작업 중에는 저장 즉시 브라우저를 갱신하고 배포할 때는 CSS 변환과 파일 압축을 자동화했습니다."
+    },
     "company": "Tidesquare",
     "title": "투어비스 Publish — Gulp 빌드 환경 도입 및 표준화",
     "summary": "여러 서비스의 정적 화면 제작과 배포 파일 생성 절차를 공통화한 개발 환경 표준화 작업입니다.",
@@ -1692,6 +1710,12 @@ export const focusSelections = {
     intro: '프리비아 호텔에서 객실 요금과 혜택을 기기별로 비교할 수 있게 했습니다. 투어비스에서는 비회원 견적 접수와 상품 상세 내 실시간 상담을 구현했습니다.',
     featured: ['hotel-room-review-improvement', 'package-estimate-board', 'usj-ai-chatbot-ui'],
     more: ['tourvis-mypage-renewal', 'daum-page-build', 'tourvis-common-rerenewal'],
+  },
+  publishing: {
+    label: '퍼블리싱·UI',
+    intro: '웹사이트 23건의 마크업과 관리자 화면을 구현하고 웹 접근성 인증 심사에 대응했습니다. 여행 서비스에서는 React로 공통 UI를 만들고 Figma 시안을 이메일 HTML로 변환하는 도구를 설계했습니다.',
+    featured: ['common-ui-design-system', 'tourvis-common-rerenewal', 'figma-email-builder'],
+    more: ['hotel-room-review-improvement', 'daum-page-build', 'publishing-team-gulp-automation'],
   },
 };
 

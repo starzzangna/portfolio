@@ -73,7 +73,7 @@ for (const url of paths) {
     if (!/^[/#]/.test(href) || href.startsWith('//')) continue;
     const [address, anchor] = href.split('#');
     const [pathname, query] = address.split('?');
-    if (query) assert.match(query, /^focus=(platform|commerce)$/);
+    if (query) assert.match(query, /^focus=(platform|commerce|publishing)$/);
     if (pathname) assert.ok(pathname.startsWith(prefix + '/'), href);
     const target = pathname ? pathname.slice(prefix.length).replace(/\/$/, '') || '/' : url;
     assert.ok(paths.includes(target), url + ' → ' + href);
@@ -101,7 +101,7 @@ featured.forEach((slug, index) => {
     assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), spotlight.preview)), slug + ' 이미지 누락');
   }
 });
-for (const key of ['platform', 'commerce']) {
+for (const key of Object.keys(readData('focusSelections'))) {
   assert.ok(home.includes('href="' + prefix + '/?focus=' + key + '"'));
 }
 for (const item of projects.filter(item => item.spotlight)) {

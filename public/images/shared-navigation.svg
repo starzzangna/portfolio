@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 735 300" width="735" height="300" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="bold" text-anchor="middle">
+  <title>세 저장소의 메뉴를 공통 위젯으로 통합한 구조</title>
+  <rect width="735" height="300" fill="#e5effa"/>
+  <path d="M201 65H233Q249 65 249 81V219Q249 235 233 235H201M201 150H300M475 150H548M584 167V202" fill="none" stroke="#4375ad" stroke-width="5"/>
+  <g fill="white" stroke="#bccfe6" stroke-width="2">
+    <rect x="34" y="33" width="168" height="64" rx="13"/>
+    <rect x="34" y="118" width="168" height="64" rx="13"/>
+    <rect x="34" y="203" width="168" height="64" rx="13"/>
+    <rect x="530" y="60" width="132" height="108" rx="12"/>
+    <rect x="611" y="107" width="84" height="134" rx="14" stroke="#668cb6" stroke-width="4"/>
+  </g>
+  <g fill="#203f61">
+    <text x="118" y="74">저장소 1</text>
+    <text x="118" y="159">저장소 2</text>
+    <text x="118" y="244">저장소 3</text>
+  </g>
+  <path stroke="#2465a6" stroke-width="8" d="M546 82H646M626 127H651M626 139H651M626 151H651M553 202H606"/>
+  <path stroke="#bfd6ed" stroke-width="10" d="M546 111H594M546 136H581M626 178H679M626 202H666"/>
+  <rect x="286" y="89" width="193" height="122" rx="20" fill="#205c99"/>
+  <text x="382" y="142" fill="white" font-size="28">공통 메뉴</text>
+  <text x="382" y="179" fill="white" font-size="28">위젯 1개</text>
+</svg>

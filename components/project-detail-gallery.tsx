@@ -29,8 +29,11 @@ export function ProjectDetailGallery({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const thumbSwiperRef = useRef<SwiperType | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
 
-  const openAt = useCallback((index: number) => {
+  const openAt = useCallback((index: number, opener: HTMLButtonElement) => {
+    openerRef.current = opener;
     setActiveIndex(index);
     setOpen(true);
   }, []);
@@ -43,7 +46,7 @@ export function ProjectDetailGallery({
     <div className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
       <h2 className="text-xl font-semibold sm:text-2xl">{heading}</h2>
       <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-        썸네일을 누르면 크게 보기에서 같은 순서로 넘길 수 있습니다.
+          {images.length === 1 ? '이미지를 선택하면 크게 볼 수 있습니다.' : '썸네일을 누르면 크게 보기에서 같은 순서로 넘길 수 있습니다.'}
       </p>
 
       <div className="mt-5 border-t border-[var(--border)] pt-5">
@@ -67,7 +70,7 @@ export function ProjectDetailGallery({
             >
               <button
                 type="button"
-                onClick={() => openAt(index)}
+                onClick={(event) => openAt(index, event.currentTarget)}
                 className={cn(
                   "relative block w-full overflow-hidden rounded-lg border-2 bg-[var(--background)] text-left transition-[border-color,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--card)]",
                   activeIndex === index
@@ -82,7 +85,7 @@ export function ProjectDetailGallery({
                     alt={img.alt ?? ""}
                     fill
                     sizes="(max-width: 640px) 132px, 160px"
-                    className="object-cover"
+                    className={img.src.endsWith(".svg") ? "object-contain" : "object-cover"}
                   />
                 </span>
               </button>
@@ -97,12 +100,21 @@ export function ProjectDetailGallery({
           <Dialog.Content
             aria-describedby={undefined}
             className="fixed left-1/2 top-1/2 z-50 max-h-[min(90vh,900px)] w-[min(94vw,56rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-2xl outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:p-6"
-            onOpenAutoFocus={(e) => e.preventDefault()}
+            onOpenAutoFocus={(event) => {
+              event.preventDefault();
+              closeRef.current?.focus();
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              openerRef.current?.focus();
+            }}
           >
             <Dialog.Title className="sr-only">{dialogTitle}</Dialog.Title>
-            <Dialog.Description className="sr-only">
-              좌우 화살표 또는 스와이프로 이미지를 넘길 수 있습니다.
-            </Dialog.Description>
+            {images.length > 1 && (
+              <Dialog.Description className="sr-only">
+                좌우 화살표 또는 스와이프로 이미지를 넘길 수 있습니다.
+              </Dialog.Description>
+            )}
 
             <div className="relative pr-10">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] [&_.swiper-button-next]:text-[var(--foreground)] [&_.swiper-button-prev]:text-[var(--foreground)]">
@@ -138,6 +150,7 @@ export function ProjectDetailGallery({
               </div>
 
               <Dialog.Close
+                ref={closeRef}
                 type="button"
                 className="absolute right-0 top-0 rounded-full p-2 text-[var(--muted-foreground)] transition hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
                 aria-label="갤러리 닫기"
