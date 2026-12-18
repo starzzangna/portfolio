@@ -11,7 +11,7 @@ const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html'
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
 const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/relay', '/projects/gittrend-studio',
-  ...projects.map(item => '/projects/fe/' + item.slug)];
+  '/projects/forma-ui', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
@@ -24,6 +24,25 @@ for (const url of paths) {
       const first = readData('featuredFeProjectSlugs')[0];
       assert.ok(profile?.includes('href="' + prefix + '/projects/fe/' + first + '"') && profile.includes('설계 과정 보기'));
       assert.ok(html.indexOf('id="other-work"') > html.indexOf('id="selected-work"') && html.indexOf('id="other-work"') < work);
+    }
+  }
+  if (['/', '/projects/fe', '/projects/forma-ui'].includes(url)) {
+    const repo = 'https://github.com/starzzangna/forma-ui';
+    const demo = 'https://starzzangna.github.io/forma-ui/';
+    const links = [repo, demo, demo + 'storybook/index.html'];
+    const files = ['stayflow.webp'];
+    if (url === '/projects/forma-ui') {
+      links.push(demo + '#examples', repo + '/blob/main/tests/forma.spec.ts', repo + '/blob/main/docs/accessibility.md', repo + '/actions/runs/50252030397');
+      files.push('canvas.webp', 'retry.webp');
+    } else {
+      links.push(prefix + '/projects/forma-ui');
+      assert.equal(html.match(/<article id="forma-ui"/g)?.length, 1);
+    }
+    for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + '에서 Forma UI 링크 누락 ' + link);
+    for (const file of files) {
+      const src = '/images/forma-ui/' + file;
+      assert.ok(html.includes(prefix + src) || html.includes(encodeURIComponent(prefix + src)), src);
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
   const detail = '/projects/gittrend-studio';

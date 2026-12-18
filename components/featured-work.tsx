@@ -1,20 +1,31 @@
 'use client';
 
 import Image from 'next/image';
+import { useEffect } from 'react';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 
 import { DocumentLink } from '@/components/document-link';
+import { FormaProject } from '@/components/forma-project';
 import { GitTrendProject } from '@/components/gittrend-project';
 import { usePortfolioFocus } from '@/components/portfolio-focus';
 import { ProjectTabs } from '@/components/project-tabs';
 import { RelayProject } from '@/components/relay-project';
 import { withBasePath } from '@/lib/app-path';
-import { portfolioFocuses, withFocus } from '@/lib/portfolio-focus';
+import { forma } from '@/lib/forma-ui';
+import { portfolioFocuses, readFocus, withFocus } from '@/lib/portfolio-focus';
 import { featuredFeProjectSlugs, feProjects, focusSelections, profile } from '@/lib/site-data';
 import type { FeProjectItem, PublishProjectItem } from '@/lib/types';
 
 export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] }) {
   const focus = usePortfolioFocus();
+  // 정적 HTML에서 분야별로 카드 순서가 바뀐 뒤 복귀 위치와 다음 Tab의 시작점을 맞춘다.
+  useEffect(() => {
+    if (window.location.hash !== '#forma-ui' || focus !== readFocus(window.location.search)) return;
+    const card = document.getElementById('forma-ui');
+    card?.focus({ preventScroll: true });
+    card?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }, [focus]);
+
   const selection = focus === 'all' ? null : focusSelections[focus];
   const slugs = selection ? [...selection.featured, ...selection.more] : featuredFeProjectSlugs;
   const projects = slugs.map(slug => feProjects.find(item => item.slug === slug))
@@ -53,12 +64,19 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
             <span className="inline-block">타이드스퀘어 개발·퍼블리싱 병행 5년 1개월</span>{' · '}
             <span className="inline-block">전체 웹 경력 12년 7개월</span>
           </p>
-          {primary?.spotlight && (
-            <DocumentLink className="all-projects mt-1" href={`/projects/fe/${primary.slug}`}>
-              {primary.spotlight.name} 설계 과정 보기
-              <ArrowRight size={16} aria-hidden="true" />
-            </DocumentLink>
-          )}
+          <div className="mt-1 flex flex-wrap gap-x-5">
+            {primary?.spotlight && (
+              <DocumentLink className="all-projects" href={`/projects/fe/${primary.slug}`}>
+                {primary.spotlight.name} 설계 과정 보기
+                <ArrowRight size={16} aria-hidden="true" />
+              </DocumentLink>
+            )}
+            {isPublishing && (
+              <DocumentLink className="all-projects" href={forma.detail}>
+                개인 프로젝트 · Forma UI 접근성 검증 <ArrowRight size={16} aria-hidden="true" />
+              </DocumentLink>
+            )}
+          </div>
         </div>
         <ul className="impact" aria-label="주요 실무 성과">
           {impacts.map(({ href, value, label }) => (
@@ -130,11 +148,13 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
         />
       </section>
 
+      {isPublishing && <div className="mt-7"><FormaProject /></div>}
       {personal.map(id => id === 'relay' ? (
         <div key={id} id="relay" tabIndex={-1} className="mt-7"><RelayProject /></div>
       ) : (
         <div key={id} className="mt-7"><GitTrendProject /></div>
       ))}
+      {!isPublishing && <div className="mt-7"><FormaProject /></div>}
     </div>
   );
 }

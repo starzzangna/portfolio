@@ -10,13 +10,19 @@ React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 
 | --- | --- | --- | --- |
 | 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, TideBuilder | Relay |
 | 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 프리비아 호텔 객실 비교, 맞춤여행 견적, USJ 상담 | GitTrend Studio |
-| 퍼블리싱·UI | [C형](https://portfolio-haseon.vercel.app/?focus=publishing) | 공통 UI 디자인 시스템, 투어비스 공통 메뉴, TideBuilder | GitTrend Studio |
+| 퍼블리싱·UI | [C형](https://portfolio-haseon.vercel.app/?focus=publishing) | 공통 UI 디자인 시스템, 투어비스 공통 메뉴, TideBuilder | Forma UI |
 
 C형은 웹 접근성 인증을 받은 두 사이트와 배포 관리자의 키보드 탐색 개선을 구분해 소개합니다. 첫 화면에서 인증 성과를 선택하면 해당 사례로 이동합니다. 상품 카드와 공통 메뉴 그림은 구현 내용을 설명하기 위한 예시와 구조도입니다. C형 이력서의 개별 프로젝트 링크에도 `?focus=publishing`을 붙여 상세 페이지에서 C형 홈으로 돌아올 수 있습니다.
 
-홈 상단의 설계 과정 링크는 각 분야의 첫 번째 실무 프로젝트로 연결됩니다. 홈과 FE 목록은 실무 사례를 먼저 보여 주며, 개인 프로젝트에는 데모와 기술 글을 함께 제공합니다. 상단에서 분야를 전환할 수 있습니다. 주소의 `focus` 값은 홈, 프로젝트 목록, 상세 화면 사이를 이동할 때 유지됩니다. 별도 설정이 없거나 값이 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
+홈 상단의 설계 과정 링크는 각 분야의 첫 번째 실무 프로젝트로 연결됩니다. 홈과 FE 목록은 실무 사례를 먼저 보여 주며, 개인 프로젝트에는 데모와 함께 기술 글이나 검증 기록을 제공합니다. 상단에서 분야를 전환할 수 있습니다. 주소의 `focus` 값은 홈, 프로젝트 목록, 상세 화면 사이를 이동할 때 유지됩니다. 별도 설정이 없거나 값이 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
 
 GitHub Pages 정적 배포와 기존 상세 주소를 함께 지원하기 위해 브라우저에서 URL을 읽습니다. 초기 HTML은 종합 화면이며 자바스크립트 실행 후 선택한 분야를 반영합니다. 이전 방문의 선택이 다른 이력서에 영향을 주지 않도록 쿠키나 로컬 저장소에는 저장하지 않습니다. 로컬에서는 `/?focus=platform`, `/?focus=commerce`, `/?focus=publishing`을 각각 열고 대표 카드, 상세 페이지의 홈 링크, 새로고침과 뒤로 가기를 확인합니다.
+
+## Forma UI · React 디자인 시스템
+
+숙소 예약과 시안 편집 예시에 공통으로 쓰는 React 컴포넌트 12종을 만들었습니다. 브랜드별 디자인 토큰을 분리하고 오류 발생 시 입력값을 유지하면서 키보드로 다시 시도할 수 있도록 구현했습니다. Playwright 테스트 33건에는 Storybook 스토리 20개가 포함됩니다. [접근성 검증 기록](https://github.com/starzzangna/forma-ui/blob/main/docs/accessibility.md)에서 자동 검사 범위와 남은 수동 검사 항목을 확인할 수 있습니다.
+
+[설계와 키보드 동작](https://portfolio-haseon.vercel.app/projects/forma-ui?focus=publishing) · [데모 실행](https://starzzangna.github.io/forma-ui/) · [Storybook](https://starzzangna.github.io/forma-ui/storybook/index.html) · [GitHub 저장소](https://github.com/starzzangna/forma-ui)
 
 ## GitTrend Studio · GitHub 주간 트렌드 비교
 
@@ -77,7 +83,7 @@ npm run build
 node scripts/verify-links.cjs
 ```
 
-일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세, GitTrend Studio와 Relay 상세 페이지의 내부 링크와 섹션 이동을 검사합니다. 두 개인 프로젝트의 외부 링크 주소와 이미지 경로도 함께 확인합니다.
+일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세, Forma UI, GitTrend Studio와 Relay 상세 페이지의 내부 링크와 섹션 이동을 검사합니다. 세 개인 프로젝트의 외부 링크 주소와 이미지 경로도 함께 확인합니다.
 
 정적 산출물은 `out/`에 생성합니다. `.github/workflows/deploy-github-pages.yml`은 main/master push 시 빌드 후 GitHub Pages에 배포합니다. 실제 배포 결과는 GitHub Actions 실행 내역에서 확인합니다.
 

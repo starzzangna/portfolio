@@ -143,6 +143,14 @@ assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvemen
 const resume = loadTs('lib/career-resume.ts', { '@/lib/career-parse': parser });
 const entries = resume.buildResumeSourceItems(careers);
 // 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
+const { forma } = loadTs('lib/forma-ui.ts');
+assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /Forma UI|forma-ui/);
+assert.equal(forma.detail, '/projects/forma-ui');
+assert.equal(forma.github, 'https://github.com/starzzangna/forma-ui');
+assert.equal(forma.demo, 'https://starzzangna.github.io/forma-ui/');
+assert.equal(forma.storybook, forma.demo + 'storybook/index.html');
+assert.equal(withFocus(forma.detail, 'publishing'), '/projects/forma-ui?focus=publishing');
+assert.equal(withFocus(forma.storybook, 'publishing'), forma.storybook);
 const { studio, savedPercent } = loadTs('lib/gittrend-studio.ts');
 assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /GitTrend Studio|76\.9%/);
 assert.equal(studio.github, 'https://github.com/starzzangna/gittrend-studio');

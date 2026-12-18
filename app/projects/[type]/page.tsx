@@ -5,6 +5,7 @@ import { DocumentLink } from '@/components/document-link';
 
 import { PublishProjectTabs } from '@/components/publish-project-tabs';
 import { ProjectCard } from '@/components/project-card';
+import { FormaProject } from '@/components/forma-project';
 import { GitTrendProject } from '@/components/gittrend-project';
 import { RelayProject } from '@/components/relay-project';
 import { SectionHeading } from '@/components/section-heading';
@@ -109,6 +110,7 @@ export default async function ProjectTypePage({
             ))}
           </div>
           <div className="mt-10 grid gap-6">
+            <FormaProject />
             <GitTrendProject />
             <RelayProject />
           </div>

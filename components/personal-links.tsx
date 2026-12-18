@@ -11,7 +11,7 @@ export function ArticleLink({ href, children }: { href: string; children: string
   );
 }
 
-export function PersonalLinks({ project }: { project: { title: string; demo: string; github: string } }) {
+export function PersonalLinks({ project }: { project: { title: string; demo: string; github: string; storybook?: string } }) {
   return (
     <div className="personal-links">
       <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={project.title + ' 데모 실행 (새 창)'}>
@@ -20,6 +20,11 @@ export function PersonalLinks({ project }: { project: { title: string; demo: str
       <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={project.title + ' GitHub (새 창)'}>
         <Github size={17} aria-hidden="true" /> GitHub
       </a>
+      {project.storybook && (
+        <a href={project.storybook} target="_blank" rel="noopener noreferrer" aria-label={project.title + ' Storybook (새 창)'}>
+          <BookOpen size={16} aria-hidden="true" /> Storybook
+        </a>
+      )}
     </div>
   );
 }
