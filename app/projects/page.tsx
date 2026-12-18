@@ -17,7 +17,7 @@ const projectEntries = [
     eyebrow: '프론트엔드',
     title: 'FE 프로젝트',
     description:
-      '여행 서비스와 업무 자동화 도구를 설계한 과정, Forma UI 디자인 시스템과 Relay·GitTrend Studio의 데모 및 기술 글을 확인할 수 있습니다.',
+      '여행 서비스와 업무 자동화 도구의 실무 사례, StayFlow 모의 예약과 Forma UI 디자인 시스템, GitTrend Studio와 Relay의 데모를 확인할 수 있습니다.',
     icon: Code2,
   },
   {

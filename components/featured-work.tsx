@@ -10,6 +10,8 @@ import { GitTrendProject } from '@/components/gittrend-project';
 import { usePortfolioFocus } from '@/components/portfolio-focus';
 import { ProjectTabs } from '@/components/project-tabs';
 import { RelayProject } from '@/components/relay-project';
+import { StayFlowProject } from '@/components/stayflow-project';
+import { stayflow } from '@/lib/stayflow';
 import { withBasePath } from '@/lib/app-path';
 import { forma } from '@/lib/forma-ui';
 import { portfolioFocuses, readFocus, withFocus } from '@/lib/portfolio-focus';
@@ -20,8 +22,9 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
   const focus = usePortfolioFocus();
   // 정적 HTML에서 분야별로 카드 순서가 바뀐 뒤 복귀 위치와 다음 Tab의 시작점을 맞춘다.
   useEffect(() => {
-    if (window.location.hash !== '#forma-ui' || focus !== readFocus(window.location.search)) return;
-    const card = document.getElementById('forma-ui');
+    const id = window.location.hash.slice(1);
+    if (!['forma-ui', 'stayflow'].includes(id) || focus !== readFocus(window.location.search)) return;
+    const card = document.getElementById(id);
     card?.focus({ preventScroll: true });
     card?.scrollIntoView({ behavior: 'instant', block: 'start' });
   }, [focus]);
@@ -69,6 +72,11 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
               <DocumentLink className="all-projects" href={`/projects/fe/${primary.slug}`}>
                 {primary.spotlight.name} 설계 과정 보기
                 <ArrowRight size={16} aria-hidden="true" />
+              </DocumentLink>
+            )}
+            {focus === 'commerce' && (
+              <DocumentLink className="all-projects" href={stayflow.detail}>
+                개인 프로젝트 · StayFlow 예약 오류 해결 <ArrowRight size={16} aria-hidden="true" />
               </DocumentLink>
             )}
             {isPublishing && (
@@ -148,6 +156,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
         />
       </section>
 
+      {focus === 'commerce' && <div className="mt-7"><StayFlowProject /></div>}
       {isPublishing && <div className="mt-7"><FormaProject /></div>}
       {personal.map(id => id === 'relay' ? (
         <div key={id} id="relay" tabIndex={-1} className="mt-7"><RelayProject /></div>
@@ -155,6 +164,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
         <div key={id} className="mt-7"><GitTrendProject /></div>
       ))}
       {!isPublishing && <div className="mt-7"><FormaProject /></div>}
+      {focus !== 'commerce' && <div className="mt-7"><StayFlowProject /></div>}
     </div>
   );
 }

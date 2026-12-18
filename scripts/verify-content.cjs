@@ -143,6 +143,13 @@ assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvemen
 const resume = loadTs('lib/career-resume.ts', { '@/lib/career-parse': parser });
 const entries = resume.buildResumeSourceItems(careers);
 // 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
+const { stayflow, photoReduction } = loadTs('lib/stayflow.ts');
+assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /StayFlow|stayflow|76\.4%/);
+assert.equal(withFocus(stayflow.detail, 'commerce'), '/projects/stayflow?focus=commerce');
+assert.equal(withFocus('/#stayflow', 'commerce'), '/?focus=commerce#stayflow');
+assert.equal(stayflow.github, 'https://github.com/starzzangna/stayflow');
+assert.equal(stayflow.demo, 'https://starzzangna.github.io/stayflow/');
+assert.equal(stayflow.photos.map(photoReduction).join(','), '76.4%,60.3%');
 const { forma } = loadTs('lib/forma-ui.ts');
 assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /Forma UI|forma-ui/);
 assert.equal(forma.detail, '/projects/forma-ui');

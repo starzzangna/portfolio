@@ -44,6 +44,7 @@ export default function FormaPage() {
           ))}
         </div>
       </section>
+      <DocumentLink href="/projects/stayflow" className="all-projects mt-4">Forma UI 8종을 적용한 StayFlow 예약 과정 보기</DocumentLink>
       <section className="my-9 grid items-center gap-6 border-y py-8 md:grid-cols-[1fr_15rem]">
         <div>
           <h2>요청에 실패해도 키보드로 다시 시도할 수 있게</h2>

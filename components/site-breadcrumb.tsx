@@ -16,6 +16,7 @@ const segmentLabels: Record<string, string> = {
   dadum: '다듬',
   projects: '프로젝트',
   relay: 'Relay',
+  stayflow: 'StayFlow',
   'forma-ui': 'Forma UI',
   'gittrend-studio': 'GitTrend Studio',
   fe: 'FE',
