@@ -83,7 +83,11 @@ export function SiteHeader() {
                 menuTarget.current = null;
                 if (target && onHome) {
                   event.preventDefault();
-                  document.getElementById(target)?.focus({ preventScroll: true });
+                  // 브라우저가 앵커로 이동한 뒤 사용자가 누른 Tab을 뒤늦게 되돌리지 않는다.
+                  const active = document.activeElement;
+                  if (!active || active === document.body || active === document.documentElement) {
+                    document.getElementById(target)?.focus({ preventScroll: true });
+                  }
                 }
               }}
             >
