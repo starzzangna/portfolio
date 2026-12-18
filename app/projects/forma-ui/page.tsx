@@ -44,7 +44,10 @@ export default function FormaPage() {
           ))}
         </div>
       </section>
-      <DocumentLink href="/projects/stayflow" className="all-projects mt-4">Forma UI 8종을 적용한 StayFlow 예약 과정 보기</DocumentLink>
+      <div className="mt-4 flex flex-wrap gap-x-6">
+        <DocumentLink href="/projects/canvas-studio" className="all-projects">Forma UI 9종을 적용한 Canvas Studio 키보드 편집 보기</DocumentLink>
+        <DocumentLink href="/projects/stayflow" className="all-projects">Forma UI 8종을 적용한 StayFlow 예약 과정 보기</DocumentLink>
+      </div>
       <section className="my-9 grid items-center gap-6 border-y py-8 md:grid-cols-[1fr_15rem]">
         <div>
           <h2>요청에 실패해도 키보드로 다시 시도할 수 있게</h2>

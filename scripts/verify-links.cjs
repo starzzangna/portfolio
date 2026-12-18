@@ -11,7 +11,7 @@ const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html'
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
 const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/relay', '/projects/gittrend-studio',
-  '/projects/forma-ui', '/projects/stayflow', ...projects.map(item => '/projects/fe/' + item.slug)];
+  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
@@ -24,6 +24,25 @@ for (const url of paths) {
       const first = readData('featuredFeProjectSlugs')[0];
       assert.ok(profile?.includes('href="' + prefix + '/projects/fe/' + first + '"') && profile.includes('설계 과정 보기'));
       assert.ok(html.indexOf('id="other-work"') > html.indexOf('id="selected-work"') && html.indexOf('id="other-work"') < work);
+    }
+  }
+  if (['/', '/projects/fe', '/projects/canvas-studio'].includes(url)) {
+    const repo = 'https://github.com/starzzangna/canvas-studio';
+    const links = [repo, 'https://starzzangna.github.io/canvas-studio/'];
+    const files = ['edited.webp'];
+    if (url === '/projects/canvas-studio') {
+      links.push(prefix + '/#canvas-studio', prefix + '/projects/forma-ui', repo + '/actions/runs/50275595370');
+      files.push('conflict.webp', 'layers.webp', 'export.webp');
+      for (const proof of ['60건', '1단계', '22건 통과', '위반 0건', 'IndexedDB', '9종']) assert.ok(html.includes(proof), proof);
+    } else {
+      links.push(prefix + '/projects/canvas-studio');
+      assert.equal(html.match(/<article id="canvas-studio"/g)?.length, 1);
+    }
+    for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + '에서 Canvas Studio 링크 누락 ' + link);
+    for (const file of files) {
+      const src = '/images/canvas-studio/' + file;
+      assert.ok(html.includes(prefix + src) || html.includes(encodeURIComponent(prefix + src)), src);
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
   if (['/', '/projects/fe', '/projects/stayflow'].includes(url)) {

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect } from 'react';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 
+import { CanvasProject } from '@/components/canvas-project';
 import { DocumentLink } from '@/components/document-link';
 import { FormaProject } from '@/components/forma-project';
 import { GitTrendProject } from '@/components/gittrend-project';
@@ -11,6 +12,7 @@ import { usePortfolioFocus } from '@/components/portfolio-focus';
 import { ProjectTabs } from '@/components/project-tabs';
 import { RelayProject } from '@/components/relay-project';
 import { StayFlowProject } from '@/components/stayflow-project';
+import { canvasStudio } from '@/lib/canvas-studio';
 import { stayflow } from '@/lib/stayflow';
 import { withBasePath } from '@/lib/app-path';
 import { forma } from '@/lib/forma-ui';
@@ -23,7 +25,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
   // 정적 HTML에서 분야별로 카드 순서가 바뀐 뒤 복귀 위치와 다음 Tab의 시작점을 맞춘다.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (!['forma-ui', 'stayflow'].includes(id) || focus !== readFocus(window.location.search)) return;
+    if (!['forma-ui', 'stayflow', 'canvas-studio'].includes(id) || focus !== readFocus(window.location.search)) return;
     const card = document.getElementById(id);
     card?.focus({ preventScroll: true });
     card?.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -72,6 +74,11 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
               <DocumentLink className="all-projects" href={`/projects/fe/${primary.slug}`}>
                 {primary.spotlight.name} 설계 과정 보기
                 <ArrowRight size={16} aria-hidden="true" />
+              </DocumentLink>
+            )}
+            {focus === 'platform' && (
+              <DocumentLink className="all-projects" href={canvasStudio.detail}>
+                개인 프로젝트 · Canvas Studio 편집 이력과 복구 <ArrowRight size={16} aria-hidden="true" />
               </DocumentLink>
             )}
             {focus === 'commerce' && (
@@ -158,6 +165,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
 
       {focus === 'commerce' && <div className="mt-7"><StayFlowProject /></div>}
       {isPublishing && <div className="mt-7"><FormaProject /></div>}
+      <div className="mt-7"><CanvasProject publishing={isPublishing} /></div>
       {personal.map(id => id === 'relay' ? (
         <div key={id} id="relay" tabIndex={-1} className="mt-7"><RelayProject /></div>
       ) : (

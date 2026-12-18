@@ -143,6 +143,15 @@ assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvemen
 const resume = loadTs('lib/career-resume.ts', { '@/lib/career-parse': parser });
 const entries = resume.buildResumeSourceItems(careers);
 // 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
+const { canvasStudio } = loadTs('lib/canvas-studio.ts');
+assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /Canvas Studio|canvas-studio/);
+assert.equal(canvasStudio.github, 'https://github.com/starzzangna/canvas-studio');
+assert.equal(canvasStudio.demo, 'https://starzzangna.github.io/canvas-studio/');
+for (const focus of ['platform', 'publishing', 'commerce']) {
+  assert.equal(withFocus(canvasStudio.detail, focus), '/projects/canvas-studio?focus=' + focus);
+  assert.equal(withFocus('/#canvas-studio', focus), '/?focus=' + focus + '#canvas-studio');
+  assert.equal(withFocus(canvasStudio.demo, focus), canvasStudio.demo);
+}
 const { stayflow, photoReduction } = loadTs('lib/stayflow.ts');
 assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /StayFlow|stayflow|76\.4%/);
 assert.equal(withFocus(stayflow.detail, 'commerce'), '/projects/stayflow?focus=commerce');
