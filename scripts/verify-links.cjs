@@ -15,6 +15,17 @@ const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
+  if (url === '/' || url === '/projects/fe') {
+    const work = html.lastIndexOf('href="' + prefix + '/projects/fe/');
+    const personal = html.indexOf('class="personal-project"');
+    assert.ok(work !== -1 && personal > work, url + '에서 모든 실무 카드를 개인 프로젝트보다 먼저 노출해야 합니다.');
+    if (url === '/') {
+      const profile = html.match(/<section id="profile"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      const first = readData('featuredFeProjectSlugs')[0];
+      assert.ok(profile?.includes('href="' + prefix + '/projects/fe/' + first + '"') && profile.includes('설계 과정 보기'));
+      assert.ok(html.indexOf('id="other-work"') > html.indexOf('id="selected-work"') && html.indexOf('id="other-work"') < work);
+    }
+  }
   const detail = '/projects/gittrend-studio';
   if (['/', '/projects/fe', detail].includes(url)) {
     const repo = 'https://github.com/starzzangna/gittrend-studio';

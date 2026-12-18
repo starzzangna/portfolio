@@ -37,17 +37,8 @@ for (const project of projects) {
   const rateSet = text => [...new Set(text.match(/\d+(?:\.\d+)?%/g) || [])].sort();
   assert.deepEqual(rateSet(group.items[4]), rateSet(project.outcomes.join(' ')), `요약·상세 성과 수치 불일치: ${project.slug}`);
   assert.ok(!/close|대조하지 못|구분해 기록|DT-\d+|RVYN-\d+/.test(JSON.stringify(project)), '공개 설명에 내부 검토 문구를 포함하면 안 됩니다.');
-  // 사용자가 비교 범위와 집계 기준을 설명한 수치만 공개 문구에 허용한다.
-  const confirmedRates = {
-    'ai-builder': ['40%'],
-    'figma-email-builder': ['15%'],
-    'package-estimate-board': ['7%'],
-    'usj-ai-chatbot-ui': ['12%'],
-    'marketing-proxy-seo': ['10%'],
-    'daum-page-build': ['60%'],
-  };
-  const rates = JSON.stringify(project).match(/\d+(?:\.\d+)?%/g) || [];
-  for (const rate of rates) assert.ok((confirmedRates[project.slug] || []).includes(rate), `집계 기준 확인이 필요한 수치: ${project.slug}/${rate}`);
+  // 전후 원자료가 없는 비율은 실무 요약과 상세에 다시 노출하지 않는다.
+  assert.doesNotMatch(JSON.stringify([project, group]), /\d+(?:\.\d+)?%/, project.slug);
   const publicCopy = [project.summary, ...Object.values(project.caseStudy).flat()].join(' ');
   assert.ok(!/HotelRoomGroup|airClassSet|wrap-bar|new-common\.js|src→dist|템플릿 ID→/.test(publicCopy), `이력서 본문에 코드 식별자 노출: ${project.slug}`);
 }
@@ -69,21 +60,20 @@ function loadTs(relative, imports = {}) {
 }
 const featured = Array.from(featuredSlugs, slug => projects.find(item => item.slug === slug));
 const highlights = featured.slice(0, 3);
-assert.deepEqual(highlights.map(item => item.slug), ['ai-builder', 'promotion-deployment-platform', 'package-estimate-board']);
-assert.deepEqual(featured.filter(item => item.impact).map(item => item.impact.value), ['약 40%', '약 7%', '약 12%']);
-assert.match(highlights[2].spotlight.result, /첫 달.*견적 문의.*비회원.*7%/);
+assert.deepEqual(highlights.map(item => item.slug), ['promotion-deployment-platform', 'ai-builder', 'hotel-room-review-improvement']);
+assert.deepEqual(highlights.map(item => item.impact.value), ['2개 브랜드', '빌드 검증', '객실 비교']);
+assert.match(highlights[0].body.join(' '), /두 브랜드/);
+assert.match(highlights[1].spotlight.solution, /생성과 반영.*빌드 검증/);
+assert.match(highlights[2].spotlight.solution, /누락된 항목.*3개 객실/);
 assert.doesNotMatch(JSON.stringify([projects, careers]), /재정 여건|전담 디자이너|프론트엔드 매니저/);
 assert.equal(readData('profile').role, careers[0].role);
 assert.equal(careers[0].role, 'Frontend Developer');
 assert.equal(careers[0].period, '2021.08 - 2026.08.31');
-for (const {spotlight, impact, outcomes, detailGallery} of highlights) {
+for (const {spotlight, impact, detailGallery} of highlights) {
   assert.ok(spotlight.problem && spotlight.solution && spotlight.result);
   assert.ok(detailGallery.some(image => image.src === spotlight.preview));
   assert.ok(fs.existsSync(path.join(root, 'public', spotlight.preview)));
-  if (impact) {
-    assert.ok(spotlight.result.includes(impact.value));
-    assert.ok(outcomes.some(text => text.includes(impact.value)));
-  }
+  assert.ok(impact.value && impact.label);
 }
 const parser = loadTs('lib/career-parse.ts');
 const legacy = parser.parseProjectGroup({ title: '기존 문제 해결 형식', items: ['이슈 : 배치 충돌', '해결 : 공통 배치 적용', '성과 : 화면 일관성 개선'] });
@@ -99,14 +89,14 @@ for (const { title, spotlight, serviceCase = spotlight, outcomes } of services) 
     assert.ok(outcomes.some(text => text.includes(rate)), title);
   }
 }
-assert.match(services[0].spotlight.result, /고객센터 문의 약 12% 감소/);
+assert.match(services[0].spotlight.result, /상품 화면.*티켓 조건/);
 const { readFocus, withFocus } = loadTs('lib/portfolio-focus.ts');
 const selections = readData('focusSelections');
 for (const search of ['', '?focus=', '?focus=unknown', '?focus=platform&focus=commerce', '?focus=constructor']) {
   assert.equal(readFocus(search), 'all');
 }
 for (const key of ['platform', 'commerce']) {
-  const { featured, more, metrics } = selections[key];
+  const { featured, more } = selections[key];
   assert.equal(readFocus('?via=resume&focus=' + key), key);
   assert.equal(withFocus('/#projects', key), '/?focus=' + key + '#projects');
   assert.equal(withFocus('/projects/fe', key), '/projects/fe?focus=' + key);
@@ -115,26 +105,25 @@ for (const key of ['platform', 'commerce']) {
   }
   assert.deepEqual(Array.from(featured), key === 'platform'
     ? ['promotion-deployment-platform', 'ai-builder', 'figma-email-builder']
-    : ['package-estimate-board', 'usj-ai-chatbot-ui', 'hotel-room-review-improvement']);
+    : ['hotel-room-review-improvement', 'package-estimate-board', 'usj-ai-chatbot-ui']);
   assert.equal(new Set([...featured, ...more]).size, 6);
-  assert.equal(metrics.length, 3);
-  featured.forEach((slug, i) => {
+  featured.forEach((slug) => {
     const p = projects.find(item => item.slug === slug);
     assert.ok(p.detailGallery.some(image => image.src === p.spotlight.preview));
     assert.ok(fs.existsSync(path.join(root, 'public', p.spotlight.preview)));
-    if (metrics[i].value.includes('%')) {
-      assert.ok(p.outcomes.some(outcome => outcome.includes(metrics[i].value)), slug);
-    }
+    assert.ok(p.impact.value && p.impact.label, slug);
   });
   for (const slug of more) {
     const item = projects.find(p => p.slug === slug);
     assert.ok(item.serviceCase || item.spotlight, slug);
   }
 }
-assert.match(services[1].spotlight.result, /4단계 → 3단계.*약 15% 단축/);
-assert.match(projects.find(item => item.slug === 'daum-page-build').serviceCase.result, /컴포넌트 파일 수 약 60% 감소/);
+assert.match(services[1].spotlight.result, /4단계에서 3단계/);
+assert.match(projects.find(item => item.slug === 'daum-page-build').serviceCase.result, /재배포 없이 상품 구성 변경/);
 assert.match(projects.find(item => item.slug === 'tourvis-common-rerenewal').serviceCase.result, /3개 저장소.*위젯 1개/);
 assert.match(services[2].serviceCase.result, /Storybook.*검수/);
+assert.match(services[1].outcomes.join(' '), /기획·디자인·개발·검수.*기획·디자인·검수/);
+assert.match(projects.find(item => item.slug === 'package-estimate-board').spotlight.result, /가입 없이.*답변 조회/);
 const dated = [
   { title: '날짜 없음', period: '' },
   { title: '먼저 시작', period: '2026.01 - 2026.06' },

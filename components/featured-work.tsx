@@ -19,9 +19,8 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
   const slugs = selection ? [...selection.featured, ...selection.more] : featuredFeProjectSlugs;
   const projects = slugs.map(slug => feProjects.find(item => item.slug === slug))
     .filter((item): item is FeProjectItem => !!item);
-  const metrics = selection
-    ? selection.metrics.map((impact, i) => ({ slug: selection.featured[i], impact }))
-    : projects.filter(item => item.impact);
+  const featured = projects.slice(0, 3);
+  const primary = featured[0];
   const personal = focus === 'platform' ? ['relay', 'gittrend-studio'] : ['gittrend-studio', 'relay'];
 
   return (
@@ -44,17 +43,15 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
             <span className="inline-block">타이드스퀘어 개발·퍼블리싱 병행 5년 1개월</span>{' · '}
             <span className="inline-block">전체 웹 경력 12년 7개월</span>
           </p>
-          <nav aria-label="개인 프로젝트 바로가기" className="personal-shortcuts mt-1 flex flex-wrap gap-x-4">
-            {personal.slice(0, selection ? 1 : 2).map(id => (
-              <a key={id} className="all-projects" href={'#' + id}>
-                {id === 'relay' ? 'Relay · 장애 복구' : 'GitTrend Studio · 검색과 비교'}
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-            ))}
-          </nav>
+          {primary?.spotlight && (
+            <DocumentLink className="all-projects mt-1" href={`/projects/fe/${primary.slug}`}>
+              {primary.spotlight.name} 설계 과정 보기
+              <ArrowRight size={16} aria-hidden="true" />
+            </DocumentLink>
+          )}
         </div>
         <ul className="impact" aria-label="주요 실무 성과">
-          {metrics.map(({ slug, impact }) => impact && (
+          {featured.map(({ slug, impact }) => impact && (
             <li key={slug}>
               <DocumentLink href={`/projects/fe/${slug}`}>
                 <strong>{impact.value}</strong>
@@ -68,13 +65,13 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
 
       <section id="projects" aria-labelledby="selected-work" tabIndex={-1}>
         <div className="flex items-center justify-between gap-2">
-          <h2 id="selected-work">대표 프로젝트</h2>
+          <h2 id="selected-work">대표 실무 프로젝트</h2>
           <DocumentLink className="all-projects" href="/projects">
             전체 프로젝트 <ArrowRight size={16} aria-hidden="true" />
           </DocumentLink>
         </div>
         <div className="work-grid">
-          {projects.slice(0, 3).map(({ slug, spotlight, period }) => spotlight && (
+          {featured.map(({ slug, spotlight, period }) => spotlight && (
             <article key={slug} className="work">
               <div className="work-preview">
                 <Image src={withBasePath(spotlight.preview)} alt="" fill
@@ -97,12 +94,6 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
         </div>
       </section>
 
-      {personal.map(id => id === 'relay' ? (
-        <div key={id} id="relay" tabIndex={-1} className="mt-7"><RelayProject /></div>
-      ) : (
-        <div key={id} className="mt-7"><GitTrendProject /></div>
-      ))}
-
       <section className="home-section" aria-labelledby="other-work">
         <h2 id="other-work">서비스 개발과 퍼블리싱</h2>
         <ProjectTabs
@@ -110,6 +101,12 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
           publishProjects={publishing}
         />
       </section>
+
+      {personal.map(id => id === 'relay' ? (
+        <div key={id} id="relay" tabIndex={-1} className="mt-7"><RelayProject /></div>
+      ) : (
+        <div key={id} className="mt-7"><GitTrendProject /></div>
+      ))}
     </div>
   );
 }

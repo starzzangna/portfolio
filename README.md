@@ -9,9 +9,9 @@ React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 
 | 분야 | 이력서 연결 주소 | 대표 실무 프로젝트 | 먼저 소개하는 개인 프로젝트 |
 | --- | --- | --- | --- |
 | 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, TideBuilder | Relay |
-| 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 맞춤여행 견적, USJ 상담, 프리비아 호텔 객실 비교 | GitTrend Studio |
+| 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 프리비아 호텔 객실 비교, 맞춤여행 견적, USJ 상담 | GitTrend Studio |
 
-상단에서 분야를 전환할 수 있습니다. 주소의 `focus` 값은 홈, 프로젝트 목록, 상세 화면 사이를 이동할 때 유지됩니다. 별도 설정이 없거나 값이 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
+홈 상단의 설계 과정 링크는 각 분야의 첫 번째 실무 프로젝트로 연결됩니다. 홈과 FE 목록은 실무 사례를 먼저 보여 주며, 개인 프로젝트에는 데모와 기술 글을 함께 제공합니다. 상단에서 분야를 전환할 수 있습니다. 주소의 `focus` 값은 홈, 프로젝트 목록, 상세 화면 사이를 이동할 때 유지됩니다. 별도 설정이 없거나 값이 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
 
 GitHub Pages 정적 배포와 기존 상세 주소를 함께 지원하기 위해 브라우저에서 URL을 읽습니다. 초기 HTML은 종합 화면이며 자바스크립트 실행 후 선택한 분야를 반영합니다. 이전 방문의 선택이 다른 이력서에 영향을 주지 않도록 쿠키나 로컬 저장소에는 저장하지 않습니다. 로컬에서는 `/?focus=platform`과 `/?focus=commerce`를 각각 열고 대표 카드, 상세 페이지의 홈 링크, 새로고침과 뒤로 가기를 확인합니다.
 
@@ -49,7 +49,7 @@ node scripts/verify-links.cjs
 npm run start -- --port 3210
 ```
 
-- 홈은 운영 도구와 고객 서비스 개발 경험을 함께 보여 주기 위해 AI Builder·프로모션 배포 관리자·맞춤여행 견적 문의를 먼저 소개합니다. 아래 프론트엔드 탭에는 USJ AI 챗봇·TideBuilder·공통 UI 디자인 시스템을 배치합니다. 두 영역은 `featuredFeProjectSlugs`의 지정 순서를 따릅니다. 퍼블리싱 탭과 전체 목록은 시작일이 최근인 순으로 정렬하고 시작일이 같으면 종료일을 비교합니다.
+- 종합 화면은 운영 도구와 고객 서비스 개발 경험을 함께 보여 주기 위해 프로모션 배포 관리자·AI Builder·프리비아 호텔 객실 비교를 먼저 소개합니다. 아래 프론트엔드 탭에는 USJ AI 챗봇·TideBuilder·공통 UI 디자인 시스템을 배치합니다. 두 영역은 `featuredFeProjectSlugs`의 지정 순서를 따릅니다. 퍼블리싱 탭과 전체 목록은 시작일이 최근인 순으로 정렬하고 시작일이 같으면 종료일을 비교합니다.
 - 경력별 주요 업무는 시작일이 최근인 순서로 표시합니다. 시작일이 같으면 종료일을 비교합니다.
 - 경력과 `/lab/resume`, `docs/resume-v2.md`는 해결 과제·담당 업무·품질 개선·성과 구성을 공유합니다. 문서 갱신은 `npm run resume:export`로 실행합니다.
 - Engineering Lab 메뉴·홈 버튼은 제거했습니다. `/lab/resume` 내부 이력서 편집 도구는 유지합니다.

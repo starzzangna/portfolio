@@ -102,15 +102,15 @@ export default async function ProjectTypePage({
         </div>
       ) : (
         <div className="mt-8">
-          <div className="grid gap-6">
-            <GitTrendProject />
-            <RelayProject />
-          </div>
-          <h2 className="mt-10 text-2xl font-bold">실무 프로젝트</h2>
+          <h2 className="text-2xl font-bold">실무 프로젝트</h2>
           <div className="mt-5 grid gap-6 md:grid-cols-2">
             {projects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
+          </div>
+          <div className="mt-10 grid gap-6">
+            <GitTrendProject />
+            <RelayProject />
           </div>
         </div>
       )}
