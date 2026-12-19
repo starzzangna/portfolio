@@ -11,7 +11,7 @@ const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html'
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
 const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/relay', '/projects/gittrend-studio',
-  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', ...projects.map(item => '/projects/fe/' + item.slug)];
+  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
@@ -37,6 +37,27 @@ for (const url of paths) {
       const first = readData('featuredFeProjectSlugs')[0];
       assert.ok(profile?.includes('href="' + prefix + '/projects/fe/' + first + '"') && profile.includes('설계 과정 보기'));
       assert.ok(html.indexOf('id="other-work"') > html.indexOf('id="selected-work"') && html.indexOf('id="other-work"') < work);
+    }
+  }
+  if (['/', '/projects/fe', '/projects/classflow'].includes(url)) {
+    const repo = 'https://github.com/starzzangna/classflow';
+    const detail = url === '/projects/classflow';
+    const links = [repo, 'https://classflow.starzzangna.chatgpt.site/', prefix + (detail ? '/#classflow' : '/projects/classflow')];
+    if (detail) {
+      for (const file of ['src/media.ts', 'src/useClass.ts', 'shared/room.ts', 'tests/recovery.spec.ts', 'tests/class.spec.ts']) {
+        links.push(repo + '/blob/e0160ae6cb5c9cbf6043010ea682a91a07a9afaf/' + file);
+      }
+      for (const term of ['16,380', '2,940', 'replaceTrack', '출석', 'D1']) assert.ok(html.includes(term), term);
+    } else {
+      assert.equal(html.match(/<article id="classflow"/g)?.length, 1);
+      assert.ok(html.indexOf('id="classflow"') > html.lastIndexOf('href="' + prefix + '/projects/fe/'));
+    }
+    for (const term of ['82.1%', '로컬', '30회', 'WebRTC', '복귀 키']) assert.ok(html.includes(term), term);
+    for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + '에서 ClassFlow 링크 누락 ' + link);
+    for (const file of detail ? ['lesson.webp', 'attendance.webp'] : ['lesson.webp']) {
+      const src = '/images/classflow/' + file;
+      assert.ok(html.includes(prefix + src) || html.includes(encodeURIComponent(prefix + src)), src);
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
     }
   }
   if (['/', '/projects/fe', '/projects/canvas-studio'].includes(url)) {

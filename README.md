@@ -8,7 +8,7 @@ React, Next.js, TypeScript로 제작한 개인 포트폴리오입니다. 여행 
 
 | 분야 | 이력서 연결 주소 | 대표 실무 프로젝트 | 먼저 소개하는 개인 프로젝트 |
 | --- | --- | --- | --- |
-| 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, TideBuilder | Canvas Studio |
+| 플랫폼·자동화 | [A형](https://portfolio-haseon.vercel.app/?focus=platform) | 프로모션 배포 관리자, AI Builder, TideBuilder | ClassFlow |
 | 여행·커머스 | [B형](https://portfolio-haseon.vercel.app/?focus=commerce) | 프리비아 호텔 객실 비교, 맞춤여행 견적, USJ 상담 | StayFlow |
 | 퍼블리싱·UI | [C형](https://portfolio-haseon.vercel.app/?focus=publishing) | 공통 UI 디자인 시스템, 투어비스 공통 메뉴, TideBuilder | Forma UI |
 
@@ -17,6 +17,12 @@ C형은 웹 접근성 인증을 받은 두 사이트와 배포 관리자의 키�
 홈 상단의 설계 과정 링크는 각 분야의 첫 번째 실무 프로젝트로 연결됩니다. 홈과 FE 목록은 실무 사례를 먼저 보여 주며, 개인 프로젝트에는 데모와 함께 기술 글이나 검증 기록을 제공합니다. 상단에서 분야를 전환할 수 있습니다. 주소의 `focus` 값은 홈, 프로젝트 목록, 상세 화면 사이를 이동할 때 유지됩니다. 별도 설정이 없거나 값이 잘못되었거나 중복되면 종합 화면을 표시합니다. 외부 데모와 GitHub 주소는 그대로 사용합니다.
 
 GitHub Pages 정적 배포와 기존 상세 주소를 함께 지원하기 위해 브라우저에서 URL을 읽습니다. 초기 HTML은 종합 화면이며 자바스크립트 실행 후 선택한 분야를 반영합니다. 이전 방문의 선택이 다른 이력서에 영향을 주지 않도록 쿠키나 로컬 저장소에는 저장하지 않습니다. 로컬에서는 `/?focus=platform`, `/?focus=commerce`, `/?focus=publishing`을 각각 열고 대표 카드, 상세 페이지의 홈 링크, 새로고침과 뒤로 가기를 확인합니다.
+
+## ClassFlow · 실시간 강의실
+
+[재접속과 판서 전송량 측정](https://portfolio-haseon.vercel.app/projects/classflow?focus=platform) · [데모 실행](https://classflow.starzzangna.chatgpt.site/) · [GitHub 저장소](https://github.com/starzzangna/classflow)
+
+WebRTC로 화상·음성과 화면을 공유하고, 재접속할 때 같은 탭의 복귀 키로 출석 기록을 이어갑니다. 로컬 Node.js 서버에서 조절점을 30회 이동했을 때 변경 메시지의 JSON 합계는 2,940바이트로, 매번 전체 상태를 보내는 기준값 16,380바이트보다 82.1% 작았습니다. 공개 데모는 버전이 바뀌면 수업 상태를 다시 받습니다.
 
 ## Canvas Studio · 배너 편집기
 
@@ -91,7 +97,7 @@ npm run build
 node scripts/verify-links.cjs
 ```
 
-일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세와 개인 프로젝트 다섯 건의 내부 링크와 섹션 이동을 검사합니다. 외부 링크 주소와 이미지 경로도 함께 확인합니다.
+일반 배포에서는 루트 경로를 사용합니다. 내부 링크와 이미지에만 빌드 설정의 접두 경로를 적용합니다. `node scripts/verify-links.cjs`는 홈, 프로젝트 목록, FE 상세와 개인 프로젝트 여섯 건의 내부 링크와 섹션 이동을 검사합니다. 외부 링크 주소와 이미지 경로도 함께 확인합니다.
 
 정적 산출물은 `out/`에 생성합니다. `.github/workflows/deploy-github-pages.yml`은 main/master push 시 빌드 후 GitHub Pages에 배포합니다. 실제 배포 결과는 GitHub Actions 실행 내역에서 확인합니다.
 

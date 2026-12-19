@@ -12,7 +12,8 @@ import { usePortfolioFocus } from '@/components/portfolio-focus';
 import { ProjectTabs } from '@/components/project-tabs';
 import { RelayProject } from '@/components/relay-project';
 import { StayFlowProject } from '@/components/stayflow-project';
-import { canvasStudio } from '@/lib/canvas-studio';
+import { ClassFlowProject } from '@/components/classflow-project';
+import { classflow } from '@/lib/classflow';
 import { stayflow } from '@/lib/stayflow';
 import { withBasePath } from '@/lib/app-path';
 import { forma } from '@/lib/forma-ui';
@@ -25,7 +26,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
   // 정적 HTML에서 분야별로 카드 순서가 바뀐 뒤 복귀 위치와 다음 Tab의 시작점을 맞춘다.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (!['forma-ui', 'stayflow', 'canvas-studio'].includes(id) || focus !== readFocus(window.location.search)) return;
+    if (!['forma-ui', 'stayflow', 'canvas-studio', 'classflow'].includes(id) || focus !== readFocus(window.location.search)) return;
     const card = document.getElementById(id);
     card?.focus({ preventScroll: true });
     card?.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -45,7 +46,7 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
     }
     return impact ? [{ ...impact, href: `/projects/fe/${slug}` }] : [];
   });
-  const sideProject = focus === 'platform' ? { href: canvasStudio.detail, title: 'Canvas Studio' }
+  const sideProject = focus === 'platform' ? { href: classflow.detail, title: 'ClassFlow · WebRTC 실시간 강의실' }
     : focus === 'commerce' ? { href: stayflow.detail, title: 'StayFlow' }
     : isPublishing ? { href: forma.detail, title: 'Forma UI' } : null;
   const personal = focus === 'platform' ? ['relay', 'gittrend-studio'] : ['gittrend-studio', 'relay'];
@@ -160,7 +161,9 @@ export function FeaturedWork({ publishing }: { publishing: PublishProjectItem[] 
 
       {focus === 'commerce' && <div className="mt-7"><StayFlowProject /></div>}
       {isPublishing && <div className="mt-7"><FormaProject /></div>}
+      {focus === 'platform' && <div className="mt-7"><ClassFlowProject /></div>}
       <div className="mt-7"><CanvasProject publishing={isPublishing} /></div>
+      {focus !== 'platform' && <div className="mt-7"><ClassFlowProject /></div>}
       {personal.map(id => id === 'relay' ? (
         <div key={id} id="relay" tabIndex={-1} className="mt-7"><RelayProject /></div>
       ) : (

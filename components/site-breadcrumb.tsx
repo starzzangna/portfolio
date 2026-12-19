@@ -15,6 +15,7 @@ const segmentLabels: Record<string, string> = {
   folio: 'Folio',
   dadum: '다듬',
   projects: '프로젝트',
+  classflow: 'ClassFlow',
   relay: 'Relay',
   'canvas-studio': 'Canvas Studio',
   stayflow: 'StayFlow',
