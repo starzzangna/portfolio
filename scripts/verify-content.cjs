@@ -149,6 +149,16 @@ assert.equal(sortProjectsByDate(projects)[5].slug, 'hotel-room-review-improvemen
 const resume = loadTs('lib/career-resume.ts', { '@/lib/career-parse': parser });
 const entries = resume.buildResumeSourceItems(careers);
 // 개인 프로젝트의 실험 결과가 회사 실적이나 경력기술서에 섞이지 않도록 검사한다.
+const { campaignLab, photos, lcp } = loadTs('lib/campaign-lab.ts');
+assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /Campaign Lab|campaign-lab/);
+assert.deepEqual([photos.before, photos.after, photos.reduction], [570870, 79300, '86.1%']);
+assert.deepEqual([lcp.before, lcp.after, lcp.reduction], [2348, 1380, '41.2%']);
+assert.deepEqual(Array.from(campaignLab.brands, b => b.name), ['Morrow', 'Nuage']);
+for (const focus of ['platform', 'publishing', 'commerce']) {
+  assert.equal(withFocus(campaignLab.detail, focus), '/projects/campaign-lab?focus=' + focus);
+  assert.equal(withFocus('/#campaign-lab', focus), '/?focus=' + focus + '#campaign-lab');
+  for (const link of [campaignLab.demo, campaignLab.github]) assert.equal(withFocus(link, focus), link);
+}
 const { classflow, boardReduction } = loadTs('lib/classflow.ts');
 assert.doesNotMatch(JSON.stringify([careers, projects, entries]), /ClassFlow|classflow|82\.1%/);
 assert.deepEqual([classflow.full, classflow.delta, boardReduction], [16380, 2940, '82.1%']);

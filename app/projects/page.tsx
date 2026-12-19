@@ -17,7 +17,7 @@ const projectEntries = [
     eyebrow: '프론트엔드',
     title: 'FE 프로젝트',
     description:
-      '여행 서비스와 업무 자동화 도구의 실무 사례를 소개합니다. ClassFlow, Canvas Studio, StayFlow, Forma UI, GitTrend Studio, Relay 데모도 확인할 수 있습니다.',
+      '여행 서비스와 업무 자동화 도구의 실무 사례를 소개합니다. Vue 3로 만든 Campaign Lab과 ClassFlow, Canvas Studio 등 개인 프로젝트의 데모도 확인할 수 있습니다.',
     icon: Code2,
   },
   {

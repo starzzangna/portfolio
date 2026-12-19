@@ -11,7 +11,7 @@ const fileFor = url => path.join(dir, pages || url === '/' ? url + '/index.html'
 const home = fs.readFileSync(fileFor('/'), 'utf8');
 const projects = readData('feProjects');
 const paths = ['/', '/projects', '/projects/fe', '/projects/publish', '/projects/relay', '/projects/gittrend-studio',
-  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', ...projects.map(item => '/projects/fe/' + item.slug)];
+  '/projects/forma-ui', '/projects/stayflow', '/projects/canvas-studio', '/projects/classflow', '/projects/campaign-lab', ...projects.map(item => '/projects/fe/' + item.slug)];
 let checked = 0;
 for (const url of paths) {
   const html = fs.readFileSync(fileFor(url), 'utf8');
@@ -37,6 +37,29 @@ for (const url of paths) {
       const first = readData('featuredFeProjectSlugs')[0];
       assert.ok(profile?.includes('href="' + prefix + '/projects/fe/' + first + '"') && profile.includes('설계 과정 보기'));
       assert.ok(html.indexOf('id="other-work"') > html.indexOf('id="selected-work"') && html.indexOf('id="other-work"') < work);
+    }
+  }
+  if (['/', '/projects/fe', '/projects/campaign-lab'].includes(url)) {
+    const repo = 'https://github.com/starzzangna/campaign-lab';
+    const detail = url === '/projects/campaign-lab';
+    const links = [repo, 'https://starzzangna.github.io/campaign-lab/', prefix + (detail ? '/#campaign-lab' : '/projects/campaign-lab')];
+    if (detail) {
+      for (const file of ['docs/measurements.json', 'scripts/measure.mjs', 'src/components/Campaign.vue', 'src/campaign.css', 'tests/editor.spec.ts']) {
+        links.push(repo + '/blob/555063dcd8e7989d97586dd6ea0d0ac0a28cba43/' + file);
+      }
+      for (const text of ['570,870', '79,300', '2,348', '1,380', 'Morrow', 'Nuage', '620px']) assert.ok(html.includes(text), text);
+    } else {
+      assert.equal(html.match(/<article id="campaign-lab"/g)?.length, 1);
+      assert.ok(html.indexOf('id="campaign-lab"') > html.lastIndexOf('href="' + prefix + '/projects/fe/'));
+    }
+    for (const text of ['86.1%', '41.2%', 'Vue 3', '로컬', '4Mbps']) assert.ok(html.includes(text), text);
+    for (const link of links) assert.ok(html.includes('href="' + link + '"'), url + '에서 Campaign Lab 링크 누락 ' + link);
+    for (const file of ['morrow-1440', 'nuage-1440', 'morrow-390', 'nuage-390']) {
+      const src = '/images/campaign-lab/' + file + '.webp';
+      assert.ok(fs.existsSync(path.join(pages ? dir : path.join(root, 'public'), src)), src);
+      if (file === 'morrow-1440' || (detail && file === 'morrow-390')) {
+        assert.ok(html.includes(prefix + src) || html.includes(encodeURIComponent(prefix + src)), src);
+      }
     }
   }
   if (['/', '/projects/fe', '/projects/classflow'].includes(url)) {
